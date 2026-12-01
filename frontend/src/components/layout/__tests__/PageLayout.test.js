@@ -244,7 +244,7 @@ describe("PageLayout Component & Header Navigation", () => {
       modalSpy.mockRestore();
     });
 
-    it("navigates to /academy/overview when clicking Explore academy from navbar or switcher modal", () => {
+    it("navigates to /academy/overview when clicking Explore the academy from navbar or switcher modal", () => {
       const modalSpy = jest.spyOn(Modal, "info").mockImplementation(() => ({
         destroy: jest.fn(),
       }));
@@ -275,7 +275,7 @@ describe("PageLayout Component & Header Navigation", () => {
       modalSpy.mockRestore();
     });
 
-    it("navigates to /academy/overview when clicking Explore academy from avatar switcher modal", () => {
+    it("navigates to /academy/overview when clicking Explore the academy from avatar switcher modal", () => {
       const modalSpy = jest.spyOn(Modal, "info").mockImplementation(() => ({
         destroy: jest.fn(),
       }));

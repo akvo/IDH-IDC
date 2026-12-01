@@ -187,7 +187,7 @@ The login flow comprises 5 distinct states defined in Figma:
 - **Compact `1280 x 720` Vertical Rhythm (`@media (max-width: 1366px), (max-height: 800px)`)**:
   - Header height `96px` $\rightarrow$ `64px` (`padding: 16px 24px`); Footer height `96px` $\rightarrow$ `52px` (`padding: 12px 24px`).
   - Form vertical gaps tightened (`32px` $\rightarrow$ `16px–20px`, field gaps `20px` $\rightarrow$ `12px–14px`, button vertical padding `12px` $\rightarrow$ `10px`) so the entire form, CTA button, helper links, inline error/warning toast, and footer fit cleanly **above the fold on `1280 x 720`** (accounting for ~`600–650px` usable browser viewport height) with zero vertical clipping or horizontal overflow.
-- **Modal Fit (`idcAccessModal.js`)**: Constrain modal width to `min(654px, 90vw)` and `max-height: 90vh` with compact padding at `<= 800px` height so `"Don't show again"`, `"Discard"`, and `"Explore academy"` remain visible without scrolling.
+- **Modal Fit (`idcAccessModal.js`)**: Constrain modal width to `min(654px, 90vw)` and `max-height: 90vh` with compact padding at `<= 800px` height so `"Don't show again"`, `"Discard"`, and `"Explore the academy"` remain visible without scrolling.
 - **Mobile (`< 768px`)**: Single-column stacked layout (form container full width, hero image hidden or compact header banner) with no `<Blocker>`.
 
 ##### Responsive Typography & Font-Size Scale (Aligned with `variables.scss` & `AcademyAccountPage.scss`)
@@ -238,12 +238,12 @@ The login flow comprises 5 distinct states defined in Figma:
    - Modal with backdrop blur (`backdrop-blur-[8px] bg-[rgba(6,27,26,0.4)]`):
      - Icon: Warning triangle inside teal circle (`#01625f`).
      - Title: *"You don’t have access to the Income Driver Calculator yet."*
-     - Body: *"Your account gives you the Living Income Academy, which you can use right away. The calculator is available by invitation: send an email to **livingincome@idhtrade.org** with your name, your organisation and what you would like to use the calculator for. IDH will get back to you personally to provide access to the IDC. You then log in with the same email address and password."*
+     - Body: *"Your account gives you access to the Living Income Academy, which you can use right away. The calculator is available by invitation: send an email to **livingincome@idhtrade.org** with your name, your organisation and what you would like to use the calculator for. IDH will get back to you personally to provide access to the IDC. You then log in with the same email address and password."*
      - Checkbox: *"Don't show again"* (stored in `localStorage.setItem("idh_dismiss_idc_access_warning", "true")`).
      - Buttons:
        - *"Discard"*: Secondary pill button, closes modal.
-       - *"Explore academy"*: Primary brand pill button (`#01625f`), navigates to `/academy/overview`.
-     - **Mobile Layout (`<= 600px`, Figma `12983:36367`, added in `#917`)**: Centered icon badge, title, and body copy; hides `"Don't show again"` checkbox on mobile; stacks full-width pill buttons vertically with `"Explore the Academy"` above `"Discard"`.
+       - *"Explore the academy"*: Primary brand pill button (`#01625f`), navigates to `/academy/overview`.
+     - **Mobile Layout (`<= 600px`, Figma `12983:36367`, added in `#917`)**: Centered icon badge, title, and body copy; hides `"Don't show again"` checkbox on mobile; stacks full-width pill buttons vertically with `"Explore the academy"` above `"Discard"`.
 
 ---
 
@@ -317,7 +317,7 @@ Deterministic test command:
   - `FE-LOG-06`: **Redirection Matrix - Any User from Academy**: navigates to `/academy/overview`.
   - `FE-LOG-07`: **Redirection Matrix - Any User from Toolkit Landing**: navigates to `/`.
   - `FE-LOG-08`: **Redirection Matrix - Academy-Only User from IDC Landing**: navigates to `/` and triggers IDC Access Modal.
-  - `FE-LOG-09`: **IDC Access Modal**: "Don't show again" persists preference to localStorage; "Explore academy" routes to `/academy/overview`.
+  - `FE-LOG-09`: **IDC Access Modal**: "Don't show again" persists preference to localStorage; "Explore the academy" routes to `/academy/overview`.
 
 Deterministic test command:
 ```bash
@@ -357,5 +357,5 @@ Deterministic test command:
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | **LOG-01** | **Backend: Auth Status Codes, 30-Day TTL & Resend API**<br>• Enhance `POST /user/login` in `user.py` to detect unverified Academy accounts (`ACCOUNT_NOT_VERIFIED` + email) and support 30-day `remember_me` TTL in `middleware.py`<br>• Add `POST /user/resend-academy-verification` endpoint reusing `MailTypeEnum.ACADEMY_VERIFY` with non-enumerating 200 OK fallback<br>• Backend tests (`test_1032_login_redirection_and_resend.py`), `pytest` regression & `flake8` | 40m | 30m | 20m | **1.5h (90m)** | P0 |
 | **LOG-02** | **Frontend: New Split-Screen Login UI & Interactive States**<br>• Rebuild `Login.js` & `login.scss` per Figma `10612-21056` (fluid 50/50 split layout targeting `1280 x 720` primary laptop & `1440 x 960` ref, proportional curved hero image, responsive mobile view, header/footer, "Remember for 30 days")<br>• Build `LoginAlertToast.js` (invalid credentials error state & unverified warning with resend action) and `VerifiedSuccessCard.js` (`?verified=true`)<br>• Extend `Login.test.js` (`FE-LOG-01`–`FE-LOG-04`) & `1280 x 720` / `1440 x 960` / mobile visual QA | 1h 30m | 55m | 35m | **3.0h (180m)** | P0 |
-| **LOG-03** | **Routing & Access Gating: Origin Tracking, Redirection Matrix & IDC Access Modal**<br>• Update post-login redirection matrix in `Login.js` (IDC landing, Academy landing/pages, Toolkit landing, deep links)<br>• Upgrade `frontend/src/components/utils/idcAccessModal.js` (Figma `12983:36368`, backdrop blur, `1280 x 720` viewport fit, "Don't show again" `localStorage` persistence, "Discard" & "Explore academy" CTAs) and trigger on `Home.js`<br>• Wire `?from=` origin links in `PageLayout.js`, `GetStarted.js`, `Jumbotron.js`, `Home.js`, and Academy landing<br>• Update existing test suites (`Login.test.js` `FE-LOG-05`–`FE-LOG-09`, `PageLayout.test.js`, `Landing.test.js`), run `yarn test:ci` / `yarn lint` & `1280 x 720` end-to-end walkthrough | 1h 25m | 55m | 40m | **3.0h (180m)** | P0 |
+| **LOG-03** | **Routing & Access Gating: Origin Tracking, Redirection Matrix & IDC Access Modal**<br>• Update post-login redirection matrix in `Login.js` (IDC landing, Academy landing/pages, Toolkit landing, deep links)<br>• Upgrade `frontend/src/components/utils/idcAccessModal.js` (Figma `12983:36368`, backdrop blur, `1280 x 720` viewport fit, "Don't show again" `localStorage` persistence, "Discard" & "Explore the academy" CTAs) and trigger on `Home.js`<br>• Wire `?from=` origin links in `PageLayout.js`, `GetStarted.js`, `Jumbotron.js`, `Home.js`, and Academy landing<br>• Update existing test suites (`Login.test.js` `FE-LOG-05`–`FE-LOG-09`, `PageLayout.test.js`, `Landing.test.js`), run `yarn test:ci` / `yarn lint` & `1280 x 720` end-to-end walkthrough | 1h 25m | 55m | 40m | **3.0h (180m)** | P0 |
 | **TOTAL** | **Full Feature Delivery (3 Grouped Tasks)** | **3h 35m** | **2h 20m** | **1h 35m** | **7.5h (450m)** | - |

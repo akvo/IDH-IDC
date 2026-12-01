@@ -47,11 +47,15 @@ describe("FE-LOG-09: idcAccessModal Component & Gating Logic", () => {
       )
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Your account gives you the Living Income Academy/i)
+      screen.getByText(
+        /Your account gives you access to the Living Income Academy, which you can use right away\./i
+      )
     ).toBeInTheDocument();
     expect(screen.getByTestId("checkbox-dont-show-again")).toBeInTheDocument();
     expect(screen.getByTestId("button-modal-discard")).toBeInTheDocument();
-    expect(screen.getByTestId("button-modal-explore")).toBeInTheDocument();
+    expect(screen.getByTestId("button-modal-explore")).toHaveTextContent(
+      "Explore the academy"
+    );
   });
 
   it("handles 'Don't show again' checkbox toggle and calls onToggleDontShowAgain", () => {
@@ -111,11 +115,11 @@ describe("FE-LOG-09: idcAccessModal Component & Gating Logic", () => {
     expect(Modal.info).toHaveBeenCalled();
   });
 
-  it("renders 'Explore the Academy' label on mobile viewports (<= 600px)", () => {
+  it("renders 'Explore the academy' label on mobile viewports (<= 600px)", () => {
     window.innerWidth = 375;
     render(<IdcAccessModalContent />);
     expect(screen.getByTestId("button-modal-explore")).toHaveTextContent(
-      "Explore the Academy"
+      "Explore the academy"
     );
     window.innerWidth = 1024;
   });

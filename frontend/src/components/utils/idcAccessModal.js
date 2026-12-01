@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Modal, Button, Checkbox } from "antd";
 import { WarningOutlined } from "@ant-design/icons";
-import { useWindowDimensions } from "../../hooks";
 import "./idcAccessModal.scss";
 
 export const IdcAccessModalContent = ({
@@ -10,7 +9,6 @@ export const IdcAccessModalContent = ({
   onToggleDontShowAgain,
 }) => {
   const [dontShowAgain, setDontShowAgain] = useState(false);
-  const { isMobile } = useWindowDimensions(601);
 
   const handleCheckboxChange = (e) => {
     const checked = e.target.checked;
@@ -43,9 +41,9 @@ export const IdcAccessModalContent = ({
             You don’t have access to the Income Driver Calculator yet.
           </h2>
           <p className="modal-description">
-            Your account gives you the Living Income Academy, which you can use
-            right away. The calculator is available by invitation: send an email
-            to{" "}
+            Your account gives you access to the Living Income Academy, which
+            you can use right away. The calculator is available by invitation:
+            send an email to{" "}
             <a
               href="mailto:livingincome@idhtrade.org"
               className="modal-email-link"
@@ -82,7 +80,7 @@ export const IdcAccessModalContent = ({
               data-testid="button-modal-explore"
               onClick={() => onExplore && onExplore(dontShowAgain)}
             >
-              {isMobile ? "Explore the Academy" : "Explore academy"}
+              Explore the academy
             </Button>
           </div>
         </div>
