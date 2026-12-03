@@ -9,10 +9,16 @@ import { LandingIDHLogo } from "../../../lib/icon";
 import { routePath } from "../../../components/route";
 import { LoadingOutlined } from "@ant-design/icons";
 import { useWindowDimensions, useSignOut } from "../../../hooks";
+import { showIdcAccessRequestModal } from "../../../components/utils";
 
 const Jumbotron = () => {
   const navigate = useNavigate();
-  const loggedIn = UserState.useState((s) => s.id);
+  const storeIsAuth = UserState.useState((s) => s.isAuthenticated);
+  const userId = UserState.useState((s) => s.id);
+  const userActive = UserState.useState((s) => s.active);
+  const rawTools = UserState.useState((s) => s.tools);
+  const isAuthenticated = Boolean(storeIsAuth || (userId && userActive));
+  const hasIdcAccess = Array.isArray(rawTools) && rawTools.includes("idc");
   const [loading, setLoading] = useState(false);
   const { isMobile } = useWindowDimensions();
   const signOut = useSignOut();
@@ -50,7 +56,7 @@ const Jumbotron = () => {
             farming partners and take data driven decisions on the most
             effective strategies, using aggregated data.
           </h3>
-          {loggedIn ? (
+          {isAuthenticated && hasIdcAccess ? (
             <Link
               onClick={() => {
                 setLoading(true);
@@ -71,6 +77,19 @@ const Jumbotron = () => {
                 "Sign out"
               )}
             </Link>
+          ) : isAuthenticated ? (
+            <button
+              type="button"
+              onClick={() =>
+                showIdcAccessRequestModal({ force: true, navigate })
+              }
+              data-testid="button-request-idc-access"
+              className="button button-yellow"
+              style={{ border: "none", cursor: "pointer" }}
+            >
+              Request access to the calculator{" "}
+              <ArrowRightOutlined style={{ fontSize: 12, fontWeight: 900 }} />
+            </button>
           ) : (
             <Link
               to={`${routePath.idc.login}?from=idc_landing`}

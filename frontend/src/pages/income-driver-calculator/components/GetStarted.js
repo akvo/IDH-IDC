@@ -2,17 +2,28 @@ import React, { useState } from "react";
 import { Image, Row, Col, Steps } from "antd";
 import "./landingcomp.scss";
 import { caseStepItems } from "../../../store/static";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { routePath } from "../../../components/route";
 import { ArrowRightOutlined } from "@ant-design/icons";
 import { useWindowDimensions } from "../../../hooks";
 import { YOUTUBE_VIDEOS } from "../../../constants/videos";
-import { YouTubePlayer } from "../../../components/utils";
+import {
+  YouTubePlayer,
+  showIdcAccessRequestModal,
+} from "../../../components/utils";
+import { UserState } from "../../../store";
 
 const showSeeDemoButton = false;
 
 const GetStarted = () => {
+  const navigate = useNavigate();
   const { isMobile } = useWindowDimensions();
+  const storeIsAuth = UserState.useState((s) => s.isAuthenticated);
+  const userId = UserState.useState((s) => s.id);
+  const userActive = UserState.useState((s) => s.active);
+  const rawTools = UserState.useState((s) => s.tools);
+  const isAuthenticated = Boolean(storeIsAuth || (userId && userActive));
+  const hasIdcAccess = Array.isArray(rawTools) && rawTools.includes("idc");
   const [currentStep, setCurrentStep] = useState(0);
   const [currentImage, setCurrentImage] = useState(caseStepItems[0].image);
 
@@ -67,13 +78,41 @@ const GetStarted = () => {
               ""
             )}
             <Col align="end">
-              <Link
-                to={`${routePath.idc.login}?from=idc_landing`}
-                className="button button-green-fill"
-              >
-                Log in to the calculator{" "}
-                <ArrowRightOutlined style={{ fontSize: 12, fontWeight: 900 }} />
-              </Link>
+              {isAuthenticated && hasIdcAccess ? (
+                <Link
+                  to={routePath.idc.dashboard}
+                  className="button button-green-fill"
+                >
+                  Go to the calculator{" "}
+                  <ArrowRightOutlined
+                    style={{ fontSize: 12, fontWeight: 900 }}
+                  />
+                </Link>
+              ) : isAuthenticated ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    showIdcAccessRequestModal({ force: true, navigate })
+                  }
+                  className="button button-green-fill"
+                  style={{ cursor: "pointer" }}
+                >
+                  Request access to the calculator{" "}
+                  <ArrowRightOutlined
+                    style={{ fontSize: 12, fontWeight: 900 }}
+                  />
+                </button>
+              ) : (
+                <Link
+                  to={`${routePath.idc.login}?from=idc_landing`}
+                  className="button button-green-fill"
+                >
+                  Log in to the calculator{" "}
+                  <ArrowRightOutlined
+                    style={{ fontSize: 12, fontWeight: 900 }}
+                  />
+                </Link>
+              )}
             </Col>
           </Row>
         </Col>
