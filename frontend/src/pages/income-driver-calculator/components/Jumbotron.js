@@ -1,24 +1,17 @@
 import React, { useState } from "react";
 import "./landingcomp.scss";
 import { Row, Col, Space } from "antd";
-import { Link } from "react-router-dom";
-import { UserState } from "../../../store";
-import { useNavigate } from "react-router-dom";
-import { ArrowRightOutlined } from "@ant-design/icons";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRightOutlined, LoadingOutlined } from "@ant-design/icons";
 import { LandingIDHLogo } from "../../../lib/icon";
 import { routePath } from "../../../components/route";
-import { LoadingOutlined } from "@ant-design/icons";
 import { useWindowDimensions, useSignOut } from "../../../hooks";
 import { showIdcAccessRequestModal } from "../../../components/utils";
+import useIdcAccessState from "./useIdcAccessState";
 
 const Jumbotron = () => {
   const navigate = useNavigate();
-  const storeIsAuth = UserState.useState((s) => s.isAuthenticated);
-  const userId = UserState.useState((s) => s.id);
-  const userActive = UserState.useState((s) => s.active);
-  const rawTools = UserState.useState((s) => s.tools);
-  const isAuthenticated = Boolean(storeIsAuth || (userId && userActive));
-  const hasIdcAccess = Array.isArray(rawTools) && rawTools.includes("idc");
+  const { isAuthenticated, hasIdcAccess } = useIdcAccessState();
   const [loading, setLoading] = useState(false);
   const { isMobile } = useWindowDimensions();
   const signOut = useSignOut();

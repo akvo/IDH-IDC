@@ -11,19 +11,14 @@ import {
   YouTubePlayer,
   showIdcAccessRequestModal,
 } from "../../../components/utils";
-import { UserState } from "../../../store";
+import useIdcAccessState from "./useIdcAccessState";
 
 const showSeeDemoButton = false;
 
 const GetStarted = () => {
   const navigate = useNavigate();
   const { isMobile } = useWindowDimensions();
-  const storeIsAuth = UserState.useState((s) => s.isAuthenticated);
-  const userId = UserState.useState((s) => s.id);
-  const userActive = UserState.useState((s) => s.active);
-  const rawTools = UserState.useState((s) => s.tools);
-  const isAuthenticated = Boolean(storeIsAuth || (userId && userActive));
-  const hasIdcAccess = Array.isArray(rawTools) && rawTools.includes("idc");
+  const { isAuthenticated, hasIdcAccess } = useIdcAccessState();
   const [currentStep, setCurrentStep] = useState(0);
   const [currentImage, setCurrentImage] = useState(caseStepItems[0].image);
 

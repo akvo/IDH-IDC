@@ -266,14 +266,6 @@
               background: #f0fcf5;
             }
           }
-
-          &.nav-item-idc-muted {
-            color: #a4a4a4 !important;
-
-            .ant-menu-title-content {
-              color: #a4a4a4;
-            }
-          }
         }
       }
 
@@ -1013,10 +1005,6 @@
       &.ant-menu-item-selected {
         border-radius: 8px;
         background: #f0fcf5;
-      }
-
-      &.nav-item-idc-muted {
-        color: #a4a4a4 !important;
       }
     }
 
