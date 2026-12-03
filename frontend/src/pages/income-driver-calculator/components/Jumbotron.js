@@ -1,18 +1,17 @@
 import React, { useState } from "react";
 import "./landingcomp.scss";
 import { Row, Col, Space } from "antd";
-import { Link } from "react-router-dom";
-import { UserState } from "../../../store";
-import { useNavigate } from "react-router-dom";
-import { ArrowRightOutlined } from "@ant-design/icons";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRightOutlined, LoadingOutlined } from "@ant-design/icons";
 import { LandingIDHLogo } from "../../../lib/icon";
 import { routePath } from "../../../components/route";
-import { LoadingOutlined } from "@ant-design/icons";
 import { useWindowDimensions, useSignOut } from "../../../hooks";
+import { showIdcAccessRequestModal } from "../../../components/utils";
+import useIdcAccessState from "./useIdcAccessState";
 
 const Jumbotron = () => {
   const navigate = useNavigate();
-  const loggedIn = UserState.useState((s) => s.id);
+  const { isAuthenticated, hasIdcAccess } = useIdcAccessState();
   const [loading, setLoading] = useState(false);
   const { isMobile } = useWindowDimensions();
   const signOut = useSignOut();
@@ -50,7 +49,7 @@ const Jumbotron = () => {
             farming partners and take data driven decisions on the most
             effective strategies, using aggregated data.
           </h3>
-          {loggedIn ? (
+          {isAuthenticated && hasIdcAccess ? (
             <Link
               onClick={() => {
                 setLoading(true);
@@ -71,6 +70,19 @@ const Jumbotron = () => {
                 "Sign out"
               )}
             </Link>
+          ) : isAuthenticated ? (
+            <button
+              type="button"
+              onClick={() =>
+                showIdcAccessRequestModal({ force: true, navigate })
+              }
+              data-testid="button-request-idc-access"
+              className="button button-yellow"
+              style={{ border: "none", cursor: "pointer" }}
+            >
+              Request access to the calculator{" "}
+              <ArrowRightOutlined style={{ fontSize: 12, fontWeight: 900 }} />
+            </button>
           ) : (
             <Link
               to={`${routePath.idc.login}?from=idc_landing`}

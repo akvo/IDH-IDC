@@ -182,7 +182,7 @@ describe("PageLayout Component & Header Navigation", () => {
       });
     });
 
-    it("renders muted IDC with lock icon in switcher and muted navbar item, triggering modal on click", () => {
+    it("renders clickable IDC navbar item without muted class while keeping locked IDC in switcher triggering modal", () => {
       const modalSpy = jest.spyOn(Modal, "info").mockImplementation(() => {});
 
       render(
@@ -193,7 +193,7 @@ describe("PageLayout Component & Header Navigation", () => {
 
       expect(
         screen.getByText("Income Driver Calculator").closest("li")
-      ).toHaveClass("nav-item-idc-muted");
+      ).not.toHaveClass("nav-item-idc-muted");
 
       fireEvent.click(screen.getByTestId("header-avatar-btn"));
 
@@ -219,7 +219,7 @@ describe("PageLayout Component & Header Navigation", () => {
       modalSpy.mockRestore();
     });
 
-    it("does not select or highlight Income Driver Calculator in header menu when clicked by unauthorized user on /", () => {
+    it("navigates to /income-driver-calculator without opening modal when Academy-only user clicks IDC in header menu", () => {
       const modalSpy = jest.spyOn(Modal, "info").mockImplementation(() => {
         return { destroy: jest.fn() };
       });
@@ -231,34 +231,20 @@ describe("PageLayout Component & Header Navigation", () => {
       );
 
       const idcNav = screen.getByText("Income Driver Calculator");
-      const idcNavItem = idcNav.closest("li");
-
-      expect(idcNavItem).not.toHaveClass("ant-menu-item-selected");
-
       fireEvent.click(idcNav);
 
-      expect(modalSpy).toHaveBeenCalled();
-      expect(idcNavItem).not.toHaveClass("ant-menu-item-selected");
-      expect(idcNavItem).not.toHaveClass("ant-menu-item-active");
+      expect(modalSpy).not.toHaveBeenCalled();
 
       modalSpy.mockRestore();
     });
 
-    it("navigates to /academy/overview when clicking Explore the academy from navbar or switcher modal", () => {
-      const modalSpy = jest.spyOn(Modal, "info").mockImplementation(() => ({
-        destroy: jest.fn(),
-      }));
-
+    it("navigates to /income-driver-calculator when clicking Income Driver Calculator in navbar as Academy-only user", () => {
       render(
         <MemoryRouter initialEntries={["/"]}>
           <Routes>
             <Route
-              path={routePath.academy.overview}
-              element={
-                <div data-testid="academy-overview-target">
-                  Academy Overview
-                </div>
-              }
+              path={routePath.idc.landing}
+              element={<div data-testid="idc-landing-target">IDC Landing</div>}
             />
             <Route path="*" element={<PageHeader isLoggedIn={true} />} />
           </Routes>
@@ -266,13 +252,7 @@ describe("PageLayout Component & Header Navigation", () => {
       );
 
       fireEvent.click(screen.getByText("Income Driver Calculator"));
-      const modalConfig = modalSpy.mock.calls[0][0];
-      const { unmount } = render(modalConfig.content);
-      fireEvent.click(screen.getByTestId("button-modal-explore"));
-      expect(screen.getByTestId("academy-overview-target")).toBeInTheDocument();
-
-      unmount();
-      modalSpy.mockRestore();
+      expect(screen.getByTestId("idc-landing-target")).toBeInTheDocument();
     });
 
     it("navigates to /academy/overview when clicking Explore the academy from avatar switcher modal", () => {

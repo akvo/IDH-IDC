@@ -1,10 +1,6 @@
-import React, { useMemo } from "react";
+import React from "react";
 import "./landing.scss";
 import { Row, Col, Card, Image } from "antd";
-import { Navigate } from "react-router-dom";
-import { UserState } from "../../store";
-import { useAuthInitializing } from "../../lib/authRefresh";
-import { routePath } from "../../components/route";
 import {
   LandingInfoHelpIcon,
   LandingInfoEstimateIcon,
@@ -179,30 +175,6 @@ const FAQSection = () => {
 
 const Landing = () => {
   const { isMobile } = useWindowDimensions();
-  const storeIsAuth = UserState.useState((s) => s.isAuthenticated);
-  const storeAuthInitializing = UserState.useState((s) => s.authInitializing);
-  const contextAuthInitializing = useAuthInitializing();
-  const userId = UserState.useState((s) => s.id);
-  const userActive = UserState.useState((s) => s.active);
-  const rawTools = UserState.useState((s) => s.tools);
-
-  const authInitializing = contextAuthInitializing || storeAuthInitializing;
-
-  const userTools = useMemo(
-    () => (Array.isArray(rawTools) ? rawTools : []),
-    [rawTools]
-  );
-  const isAuthenticated = Boolean(storeIsAuth || (userId && userActive));
-
-  if (!authInitializing && isAuthenticated && !userTools.includes("idc")) {
-    return (
-      <Navigate
-        to={routePath.academy.landing}
-        state={{ unauthorizedIDC: true }}
-        replace
-      />
-    );
-  }
 
   return (
     <div

@@ -68,7 +68,7 @@ describe("IDC Landing Tool Guard", () => {
     expect(screen.getByTestId("idc-jumbotron")).toBeInTheDocument();
   });
 
-  it("redirects authenticated Academy-only user from /income-driver-calculator to /academy with unauthorizedIDC state", () => {
+  it("allows authenticated Academy-only user to view IDC landing page without redirecting", () => {
     UserState.update((s) => {
       s.id = 201;
       s.active = 1;
@@ -76,10 +76,10 @@ describe("IDC Landing Tool Guard", () => {
     });
 
     renderLanding();
-    expect(screen.queryByTestId("idc-jumbotron")).not.toBeInTheDocument();
-    expect(screen.getByTestId("academy-redirect-probe").textContent).toBe(
-      JSON.stringify({ unauthorizedIDC: true })
-    );
+    expect(screen.getByTestId("idc-jumbotron")).toBeInTheDocument();
+    expect(
+      screen.queryByTestId("academy-redirect-probe")
+    ).not.toBeInTheDocument();
   });
 
   it("allows authenticated user with 'idc' tool access to view IDC landing page", () => {
