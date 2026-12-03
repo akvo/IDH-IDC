@@ -119,8 +119,10 @@ export const PageHeader = ({ isLoggedIn }) => {
       {
         testid: "nav-menu-idc",
         label: "Income Driver Calculator",
-        key: isLoggedIn ? routePath.idc.dashboard : routePath.idc.landing,
-        className: isLoggedIn && !hasIdcAccess ? "nav-item-idc-muted" : "",
+        key:
+          isLoggedIn && hasIdcAccess
+            ? routePath.idc.dashboard
+            : routePath.idc.landing,
       },
       {
         testid: "nav-menu-procurement-library",
@@ -148,21 +150,7 @@ export const PageHeader = ({ isLoggedIn }) => {
 
   const toggleDrawer = () => setDrawerVisible(!drawerVisible);
 
-  const handleMenuClick = ({ key, domEvent }) => {
-    if (key === routePath.idc.dashboard || key === routePath.idc.landing) {
-      if (isLoggedIn && !hasIdcAccess) {
-        if (domEvent?.preventDefault) {
-          domEvent.preventDefault();
-        }
-        if (typeof document !== "undefined" && document.activeElement?.blur) {
-          document.activeElement.blur();
-        }
-        setNavKey((prev) => prev + 1);
-        openIdcAccessModal();
-        setDrawerVisible(false);
-        return;
-      }
-    }
+  const handleMenuClick = ({ key }) => {
     navigate(key);
     setDrawerVisible(false);
   };
