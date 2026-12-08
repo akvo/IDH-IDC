@@ -8,6 +8,7 @@ import React, {
 import { useLocation, useSearchParams } from "react-router-dom";
 import { Form, Button, Skeleton, Result, Alert } from "antd";
 import UserState, { syncUserState } from "../../store/user";
+import { isIdhEmail } from "../../store/static";
 import academyService, {
   academyClient,
   isRequestCancelled,
@@ -31,6 +32,8 @@ export const MANDATORY_PROFILE_FIELDS = [
   "company_name",
   "sector",
   "region_name",
+  "countries",
+  "job_role",
   "commodities",
 ];
 
@@ -57,6 +60,9 @@ const MyProfilePage = () => {
     tools.includes("idc") && userState?.company
       ? userState?.company_name || ""
       : "";
+  const isIdhUser = Boolean(
+    userState?.internal_user || isIdhEmail(userState?.email)
+  );
 
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -88,6 +94,9 @@ const MyProfilePage = () => {
           company_type: data?.company_type || null,
           sector: data?.sector || null,
           region_name: data?.region_name || null,
+          countries: Array.isArray(data?.countries) ? data.countries : [],
+          job_role: data?.job_role || null,
+          idh_business_unit: data?.idh_business_unit || null,
           commodities: Array.isArray(data?.commodities) ? data.commodities : [],
         });
         setLoading(false);
@@ -202,6 +211,11 @@ const MyProfilePage = () => {
       const trimmedRegionName = values.region_name
         ? values.region_name.trim()
         : null;
+      const trimmedJobRole = values.job_role ? values.job_role.trim() : null;
+      const trimmedIdhBusinessUnit =
+        isIdhUser && values.idh_business_unit
+          ? values.idh_business_unit.trim()
+          : null;
 
       // Reset region_id to null when region_name changes from initial/current profile
       const regionId =
@@ -209,6 +223,9 @@ const MyProfilePage = () => {
           ? null
           : profile?.region_id ?? null;
 
+      const countriesArray = Array.isArray(values.countries)
+        ? values.countries
+        : [];
       const commoditiesArray = Array.isArray(values.commodities)
         ? values.commodities
         : [];
@@ -221,6 +238,9 @@ const MyProfilePage = () => {
         sector: trimmedSector,
         region_name: trimmedRegionName,
         region_id: regionId,
+        countries: countriesArray,
+        job_role: trimmedJobRole,
+        idh_business_unit: trimmedIdhBusinessUnit,
         commodities: commoditiesArray,
       };
 
@@ -241,6 +261,9 @@ const MyProfilePage = () => {
         company_type: updated?.company_type || null,
         sector: updated?.sector || null,
         region_name: updated?.region_name || null,
+        countries: Array.isArray(updated?.countries) ? updated.countries : [],
+        job_role: updated?.job_role || null,
+        idh_business_unit: updated?.idh_business_unit || null,
         commodities: Array.isArray(updated?.commodities)
           ? updated.commodities
           : [],
@@ -294,6 +317,9 @@ const MyProfilePage = () => {
       company_type: profile?.company_type || null,
       sector: profile?.sector || null,
       region_name: profile?.region_name || null,
+      countries: Array.isArray(profile?.countries) ? profile.countries : [],
+      job_role: profile?.job_role || null,
+      idh_business_unit: profile?.idh_business_unit || null,
       commodities: Array.isArray(profile?.commodities)
         ? profile.commodities
         : [],
@@ -499,6 +525,7 @@ const MyProfilePage = () => {
             role={userState?.role}
             idhCompanyName={idhCompanyName}
             companyRequired={!idhCompanyName}
+            isIdhUser={isIdhUser}
           />
           <SettingsLinkCard
             settingsPath={

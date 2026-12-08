@@ -5,7 +5,11 @@ import {
   PRESET_COMPANY_TYPES,
   PRESET_SECTORS,
   PRESET_REGIONS,
+  PRESET_JOB_ROLES,
+  PRESET_IDH_BUSINESS_UNITS,
+  countryNameOptions,
   getOptionsWithFallback,
+  getOptionsWithInactiveFallback,
 } from "../../../store/static";
 
 export const ROLE_TOOLTIP =
@@ -29,6 +33,7 @@ const AdditionalInfoCard = ({
   role = "",
   idhCompanyName = "",
   companyRequired = true,
+  isIdhUser = false,
 }) => {
   const companyTypeOptions = useMemo(
     () =>
@@ -45,6 +50,37 @@ const AdditionalInfoCard = ({
     () => getOptionsWithFallback(PRESET_REGIONS, currentValues?.region_name),
     [currentValues?.region_name]
   );
+
+  const jobRoleOptions = useMemo(
+    () => getOptionsWithFallback(PRESET_JOB_ROLES, currentValues?.job_role),
+    [currentValues?.job_role]
+  );
+
+  const idhBusinessUnitOptions = useMemo(
+    () =>
+      getOptionsWithFallback(
+        PRESET_IDH_BUSINESS_UNITS,
+        currentValues?.idh_business_unit
+      ),
+    [currentValues?.idh_business_unit]
+  );
+
+  const countrySelectOptions = useMemo(() => {
+    const selectedCountries = Array.isArray(currentValues?.countries)
+      ? currentValues.countries
+      : [];
+    const fallbackCountryOptions = selectedCountries
+      .filter((item) => typeof item === "string" && item.trim())
+      .map((item) => {
+        const trimmed = item.trim();
+        return { label: trimmed, value: trimmed };
+      });
+    return getOptionsWithInactiveFallback(
+      countryNameOptions,
+      fallbackCountryOptions,
+      selectedCountries
+    );
+  }, [currentValues?.countries]);
 
   return (
     <div className="academy-account-card" data-testid="additional-info-card">
@@ -75,7 +111,7 @@ const AdditionalInfoCard = ({
             data-testid="input-company-name"
           />
         </Form.Item>
-        <Form.Item label="Role" tooltip={ROLE_TOOLTIP}>
+        <Form.Item label="Account role" tooltip={ROLE_TOOLTIP}>
           <Input disabled value={formatRole(role)} data-testid="input-role" />
         </Form.Item>
         <Form.Item
@@ -95,21 +131,59 @@ const AdditionalInfoCard = ({
 
         <Form.Item
           name="region_name"
-          label="Region"
-          rules={[{ required: true, message: "Region is required" }]}
+          label="Primary region"
+          rules={[{ required: true, message: "Primary region is required" }]}
         >
           <Select
             allowClear
             showSearch
             disabled={!isEditing}
-            placeholder="Select region"
+            placeholder="Select primary region"
             data-testid="select-region"
             options={regionOptions}
           />
         </Form.Item>
         <Form.Item
+          name="countries"
+          label="Country"
+          rules={[
+            {
+              required: true,
+              type: "array",
+              min: 1,
+              message: "Select at least one country",
+            },
+          ]}
+        >
+          <Select
+            mode="multiple"
+            allowClear
+            showSearch
+            optionFilterProp="label"
+            disabled={!isEditing}
+            placeholder="Select countries"
+            data-testid="select-countries"
+            options={countrySelectOptions}
+          />
+        </Form.Item>
+        <Form.Item
+          name="job_role"
+          label="Job role"
+          rules={[{ required: true, message: "Job role is required" }]}
+        >
+          <Select
+            allowClear
+            showSearch
+            disabled={!isEditing}
+            placeholder="Select job role"
+            data-testid="select-job-role"
+            options={jobRoleOptions}
+          />
+        </Form.Item>
+
+        <Form.Item
           name="commodities"
-          label="Commodities"
+          label="Main commodity(ies)"
           rules={[
             {
               required: true,
@@ -131,6 +205,19 @@ const AdditionalInfoCard = ({
             options={companyTypeOptions}
           />
         </Form.Item>
+
+        {isIdhUser && (
+          <Form.Item name="idh_business_unit" label="IDH Business Unit">
+            <Select
+              allowClear
+              showSearch
+              disabled={!isEditing}
+              placeholder="Select IDH business unit"
+              data-testid="select-idh-business-unit"
+              options={idhBusinessUnitOptions}
+            />
+          </Form.Item>
+        )}
 
         {idhCompanyName && (
           <Form.Item label="IDH Company" tooltip={IDH_COMPANY_TOOLTIP}>

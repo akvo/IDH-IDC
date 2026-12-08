@@ -16,9 +16,15 @@ jest.mock("../../../lib/api", () => ({
   get: jest.fn(),
 }));
 
+jest.setTimeout(30000);
+
 jest.mock("../../../store/static", () => ({
   ...jest.requireActual("../../../store/static"),
   commodityNameOptions: [{ label: "Cocoa", value: "Cocoa" }],
+  countryNameOptions: [
+    { label: "Ghana", value: "Ghana" },
+    { label: "Netherlands", value: "Netherlands" },
+  ],
 }));
 
 const TOKEN = "invite-token-123";
@@ -58,11 +64,13 @@ const mockInvitation = (data = invitation) =>
 const chooseOption = async (label, optionText) => {
   const select = screen.getByLabelText(label).closest(".ant-select");
   fireEvent.mouseDown(select.querySelector(".ant-select-selector"));
-  fireEvent.click(
-    await screen.findByText(optionText, {
-      selector: ".ant-select-item-option-content",
-    })
-  );
+  const matches = await screen.findAllByText(optionText, {
+    selector: ".ant-select-item-option-content",
+  });
+  const target =
+    matches.find((el) => !el.closest(".ant-select-dropdown-hidden")) ||
+    matches[matches.length - 1];
+  fireEvent.click(target);
 };
 
 const fillForm = async () => {
@@ -70,8 +78,10 @@ const fillForm = async () => {
     target: { value: "Olam" },
   });
   await chooseOption("Sector*", "Agriculture");
-  await chooseOption("Region*", "West Africa");
-  await chooseOption("Commodities*", "Cocoa");
+  await chooseOption("Primary region*", "West Africa");
+  await chooseOption("Country*", "Ghana");
+  await chooseOption("Role*", "Research");
+  await chooseOption("Main commodity(ies)*", "Cocoa");
   fireEvent.change(screen.getByTestId("input-password"), {
     target: { value: "Password123!" },
   });
@@ -122,12 +132,15 @@ describe("InvitationRegister (IDC invited user)", () => {
       "Name*",
       "Organisation*",
       "Sector*",
-      "Region*",
-      "Commodities*",
+      "Primary region*",
+      "Country*",
+      "Role*",
+      "Main commodity(ies)*",
       "Password*",
     ].forEach((label) => {
       expect(screen.getByLabelText(label)).toBeInTheDocument();
     });
+    expect(screen.queryByTestId("select-idh-business-unit")).toBeNull();
     // The email comes from the invitation and company type is not asked
     expect(screen.queryByTestId("input-email")).toBeNull();
     expect(screen.queryByLabelText("Company type*")).toBeNull();
@@ -220,12 +233,37 @@ describe("InvitationRegister (IDC invited user)", () => {
           company_name: "Olam",
           sector: "Agriculture",
           region_name: "West Africa",
+          countries: ["Ghana"],
+          job_role: "Research",
           commodities: ["Cocoa"],
         }
       )
     );
     expect(await screen.findByTestId("login-page")).toHaveTextContent(
       "account-ready"
+    );
+  });
+
+  it("shows IDH Business Unit for internal/IDH invitations", async () => {
+    mockInvitation({
+      ...invitation,
+      email: "staff@idhtrade.org",
+      user_type: "internal",
+    });
+    renderComponent();
+    await waitForInvitation();
+    expect(screen.getByTestId("select-idh-business-unit")).toBeInTheDocument();
+
+    await chooseOption("IDH Business Unit", "Climate & Nature");
+    await completeForm();
+
+    await waitFor(() =>
+      expect(api.post).toHaveBeenCalledWith(
+        `user/complete-invitation/${TOKEN}`,
+        expect.objectContaining({
+          idh_business_unit: "Climate & Nature",
+        })
+      )
     );
   });
 

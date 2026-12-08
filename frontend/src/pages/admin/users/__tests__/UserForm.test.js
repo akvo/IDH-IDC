@@ -1230,4 +1230,76 @@ describe("UserForm Component - Grant IDC Access & Company Linkage Workflow", () 
       expect(mockNavigate).not.toHaveBeenCalled();
     });
   });
+
+  describe("Edit User - Self-Reported Organisation & Inactive Business Unit Fallbacks", () => {
+    const savedMaster = global.window.master;
+
+    afterEach(() => {
+      global.window.master = savedMaster;
+    });
+
+    it("renders Self-reported organisation in the Company card when editing a user", async () => {
+      api.get.mockResolvedValueOnce({
+        data: {
+          ...idcUser,
+          academy_company: "Learner Reported Org",
+        },
+      });
+
+      renderComponent("/admin/user/102");
+      await waitForFormReady();
+
+      expect(await screen.findByTestId("self-reported-org")).toHaveTextContent(
+        "Self-reported organisation: Learner Reported Org"
+      );
+    });
+
+    it("keeps a legacy inactive business unit visible when already assigned to the edited user", async () => {
+      global.window.master = {
+        business_units: [
+          { id: 1, name: "Legacy Inactive Assigned", is_active: false },
+          { id: 2, name: "Legacy Inactive Unassigned", is_active: false },
+          { id: 9, name: "Active Cocoa Unit", is_active: true },
+        ],
+      };
+
+      api.get.mockResolvedValueOnce({
+        data: {
+          id: 103,
+          fullname: "Internal Staff",
+          email: "internal@idhtrade.org",
+          role: "admin",
+          user_type: "internal",
+          tools: ["idc", "academy"],
+          active: true,
+          company: null,
+          business_units: [{ business_unit: 1, role: "admin" }],
+        },
+      });
+
+      renderComponent("/admin/user/103");
+      await waitForFormReady();
+
+      const buSelect = screen
+        .getByLabelText("Business Units")
+        .closest(".ant-select");
+      fireEvent.mouseDown(buSelect.querySelector(".ant-select-selector"));
+
+      expect(
+        await screen.findByText("Active Cocoa Unit", {
+          selector: ".ant-select-item-option-content",
+        })
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText("Legacy Inactive Assigned", {
+          selector: ".ant-select-item-option-content",
+        })
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByText("Legacy Inactive Unassigned", {
+          selector: ".ant-select-item-option-content",
+        })
+      ).toBeNull();
+    });
+  });
 });

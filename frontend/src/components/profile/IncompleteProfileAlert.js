@@ -61,6 +61,16 @@ export const isUserProfileIncomplete = (userState) => {
     return true;
   }
 
+  const countries = Array.isArray(profile.countries) ? profile.countries : [];
+  if (!countries.length) {
+    return true;
+  }
+
+  const jobRole = profile.job_role ? String(profile.job_role).trim() : "";
+  if (!jobRole) {
+    return true;
+  }
+
   return false;
 };
 

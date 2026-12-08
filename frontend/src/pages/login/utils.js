@@ -20,6 +20,9 @@ const PROFILE_FIELDS = [
   "company_type",
   "sector",
   "region_name",
+  "countries",
+  "job_role",
+  "idh_business_unit",
   "commodities",
 ];
 

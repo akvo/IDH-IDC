@@ -93,8 +93,10 @@ export const commodities = commodityCategories
     )
   : [];
 
+const activeCommodities = commodities.filter((c) => c.is_active !== false);
+
 // create focus/primary commodities filtered by excludeCommodityTypesFromPrimaryCrop
-export const focusCommodityOptions = commodities
+export const allFocusCommodityOptions = commodities
   .filter(
     (c) =>
       !excludeCommodityTypesFromPrimaryCrop.includes(c.category.toLowerCase())
@@ -104,19 +106,38 @@ export const focusCommodityOptions = commodities
     value: commodity.id,
   }));
 
-export const commodityOptions = commodities.map((commodity) => ({
+export const focusCommodityOptions = activeCommodities
+  .filter(
+    (c) =>
+      !excludeCommodityTypesFromPrimaryCrop.includes(c.category.toLowerCase())
+  )
+  .map((commodity) => ({
+    label: commodity.name,
+    value: commodity.id,
+  }));
+
+export const allCommodityOptions = commodities.map((commodity) => ({
+  label: commodity.name,
+  value: commodity.id,
+}));
+
+export const commodityOptions = activeCommodities.map((commodity) => ({
   label: commodity.name,
   value: commodity.id,
 }));
 
 // Commodity names for profile fields, which store names rather than ids
 export const commodityNameOptions = [
-  ...new Set(commodities.map((commodity) => commodity.name)),
-].map((name) => ({ label: name, value: name }));
+  ...new Set(
+    activeCommodities.map((commodity) => commodity.name).filter(Boolean)
+  ),
+]
+  .sort((a, b) => a.localeCompare(b))
+  .map((name) => ({ label: name, value: name }));
 
 // Profile presets shared by the Academy profile, Academy sign-up and IDC
-// invitation forms
-export const PRESET_COMPANY_TYPES = [
+// invitation forms, hydrated from window.master when available
+export const DEFAULT_PRESET_COMPANY_TYPES = [
   "Private Sector",
   "NGO",
   "Government / Public Sector",
@@ -128,7 +149,7 @@ export const PRESET_COMPANY_TYPES = [
   "Other",
 ];
 
-export const PRESET_SECTORS = [
+export const DEFAULT_PRESET_SECTORS = [
   "Agriculture",
   "Food & Beverage",
   "Apparel & Textiles",
@@ -139,7 +160,7 @@ export const PRESET_SECTORS = [
   "Other",
 ];
 
-export const PRESET_REGIONS = [
+export const DEFAULT_PRESET_REGIONS = [
   "Global",
   "West Africa",
   "East Africa",
@@ -152,6 +173,82 @@ export const PRESET_REGIONS = [
   "North America",
   "Middle East & North Africa",
 ];
+
+export const DEFAULT_PRESET_JOB_ROLES = [
+  "Sustainability / Impact",
+  "Sourcing / Procurement",
+  "Programme / Project management",
+  "Monitoring, evaluation and learning",
+  "Research",
+  "Finance",
+  "Management / Leadership",
+  "Other",
+];
+
+export const DEFAULT_PRESET_IDH_BUSINESS_UNITS = [
+  "Africa Food System Transformation",
+  "(Business) Partnerships",
+  "Climate & Nature",
+  "Cocoa",
+  "Coffee",
+  "Cotton",
+  "Dutch Action Plan",
+  "IDH Solutions",
+  "Income, Jobs & GESI",
+  "India Market",
+  "IDH Invest",
+  "Knowledge & Data",
+  "LABS",
+  "Monitoring & Evaluation",
+  "Palm",
+];
+
+export const resolveMasterList = (masterList, fallback) => {
+  if (!Array.isArray(masterList) || masterList.length === 0) {
+    return fallback;
+  }
+  const cleaned = masterList
+    .filter((item) => typeof item === "string" && item.trim())
+    .map((item) => item.trim());
+  return cleaned.length > 0 ? cleaned : fallback;
+};
+
+export const PRESET_COMPANY_TYPES = resolveMasterList(
+  window.master?.profile_company_types,
+  DEFAULT_PRESET_COMPANY_TYPES
+);
+
+export const PRESET_SECTORS = resolveMasterList(
+  window.master?.profile_sectors,
+  DEFAULT_PRESET_SECTORS
+);
+
+export const PRESET_REGIONS = resolveMasterList(
+  window.master?.profile_regions,
+  DEFAULT_PRESET_REGIONS
+);
+
+export const PRESET_JOB_ROLES = resolveMasterList(
+  window.master?.profile_job_roles,
+  DEFAULT_PRESET_JOB_ROLES
+);
+
+export const PRESET_IDH_BUSINESS_UNITS = resolveMasterList(
+  (window.master?.business_units || [])
+    .filter((bu) => bu?.is_active !== false)
+    .map((bu) => bu?.name),
+  DEFAULT_PRESET_IDH_BUSINESS_UNITS
+);
+
+export const IDH_EMAIL_DOMAINS = ["@idhtrade.org", "@idh.org"];
+
+export const isIdhEmail = (email) => {
+  if (typeof email !== "string") {
+    return false;
+  }
+  const normalized = email.trim().toLowerCase();
+  return IDH_EMAIL_DOMAINS.some((domain) => normalized.endsWith(domain));
+};
 
 // Select options for a preset list. A saved value outside the presets is
 // prepended so it still shows as selected.
@@ -171,8 +268,48 @@ export const getOptionsWithFallback = (presets, currentValue) => {
   return options;
 };
 
+// Include legacy inactive options if they are already selected on the record
+export const getOptionsWithInactiveFallback = (
+  activeOptions = [],
+  allOptions = [],
+  selectedValues = []
+) => {
+  const normalizedSelected = (
+    Array.isArray(selectedValues) ? selectedValues : [selectedValues]
+  ).filter((val) => val !== null && typeof val !== "undefined" && val !== "");
+  if (normalizedSelected.length === 0) {
+    return activeOptions;
+  }
+  const activeValues = new Set(activeOptions.map((opt) => opt.value));
+  const extras = [];
+  normalizedSelected.forEach((selectedValue) => {
+    if (
+      activeValues.has(selectedValue) ||
+      extras.some((opt) => opt.value === selectedValue)
+    ) {
+      return;
+    }
+    const match = allOptions.find((opt) => opt.value === selectedValue);
+    if (match) {
+      extras.push(match);
+    }
+  });
+  return extras.length > 0 ? [...activeOptions, ...extras] : activeOptions;
+};
+
 export const currencyOptions = window.master?.currencies || [];
 export const countryOptions = window.master?.countries || [];
+export const countryNameOptions = [
+  ...new Set(
+    (window.master?.countries || [])
+      .map((c) =>
+        (typeof c === "string" ? c : c?.label || c?.name || "").trim()
+      )
+      .filter(Boolean)
+  ),
+]
+  .sort((a, b) => a.localeCompare(b))
+  .map((name) => ({ label: name, value: name }));
 
 export const yesNoOptions = [
   {

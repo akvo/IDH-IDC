@@ -17,11 +17,17 @@ jest.mock("../../../lib/api", () => ({
   get: jest.fn(),
 }));
 
+jest.setTimeout(30000);
+
 jest.mock("../../../store/static", () => ({
   ...jest.requireActual("../../../store/static"),
   commodityNameOptions: [
     { label: "Cocoa", value: "Cocoa" },
     { label: "Coffee", value: "Coffee" },
+  ],
+  countryNameOptions: [
+    { label: "Ghana", value: "Ghana" },
+    { label: "Kenya", value: "Kenya" },
   ],
 }));
 
@@ -43,11 +49,13 @@ const type = (testId, value) =>
 const chooseOption = async (label, optionText) => {
   const select = screen.getByLabelText(label).closest(".ant-select");
   fireEvent.mouseDown(select.querySelector(".ant-select-selector"));
-  fireEvent.click(
-    await screen.findByText(optionText, {
-      selector: ".ant-select-item-option-content",
-    })
-  );
+  const matches = await screen.findAllByText(optionText, {
+    selector: ".ant-select-item-option-content",
+  });
+  const target =
+    matches.find((el) => !el.closest(".ant-select-dropdown-hidden")) ||
+    matches[matches.length - 1];
+  fireEvent.click(target);
 };
 
 const fillValidForm = async () => {
@@ -58,9 +66,11 @@ const fillValidForm = async () => {
   type("input-company-name", "Coop Western");
   await chooseOption("Company type*", "Cooperative / Farmer Organization");
   await chooseOption("Sector*", "Agriculture");
-  await chooseOption("Region*", "West Africa");
-  await chooseOption("Commodities*", "Cocoa");
-  await chooseOption("Commodities*", "Coffee");
+  await chooseOption("Primary region*", "West Africa");
+  await chooseOption("Country*", "Ghana");
+  await chooseOption("Role*", "Sustainability / Impact");
+  await chooseOption("Main commodity(ies)*", "Cocoa");
+  await chooseOption("Main commodity(ies)*", "Coffee");
   fireEvent.click(screen.getByTestId("checkbox-data-security"));
 };
 
@@ -104,11 +114,14 @@ describe("Register (Academy self sign-up)", () => {
       "Company name*",
       "Company type*",
       "Sector*",
-      "Region*",
-      "Commodities*",
+      "Primary region*",
+      "Country*",
+      "Role*",
+      "Main commodity(ies)*",
     ].forEach((label) => {
       expect(screen.getByLabelText(label)).toBeInTheDocument();
     });
+    expect(screen.queryByTestId("select-idh-business-unit")).toBeNull();
     expect(
       screen.getByRole("button", { name: "Get started" })
     ).toBeInTheDocument();
@@ -178,7 +191,9 @@ describe("Register (Academy self sign-up)", () => {
       "Please enter your organisation",
       "Please select a company type",
       "Please select a sector",
-      "Please select a region",
+      "Please select a primary region",
+      "Please select at least one country",
+      "Please select a role",
       "Please select at least one commodity",
       "Please agree to the Data Security Provision",
     ].forEach((error) => {
@@ -202,6 +217,8 @@ describe("Register (Academy self sign-up)", () => {
         company_type: "Cooperative / Farmer Organization",
         sector: "Agriculture",
         region_name: "West Africa",
+        countries: ["Ghana"],
+        job_role: "Sustainability / Impact",
         commodities: ["Cocoa", "Coffee"],
       })
     );
@@ -299,6 +316,40 @@ describe("Register (Academy self sign-up)", () => {
       )
     );
     expect(screen.queryByTestId("login-alert-warning")).toBeNull();
+  });
+
+  it("shows IDH Business Unit only for IDH emails and submits it when selected", async () => {
+    await renderComponent();
+    expect(screen.queryByTestId("select-idh-business-unit")).toBeNull();
+
+    type("input-email", "staff@idhtrade.org");
+    expect(
+      await screen.findByTestId("select-idh-business-unit")
+    ).toBeInTheDocument();
+
+    type("input-first-name", "Staff");
+    type("input-last-name", "User");
+    type("input-password", "Password123!");
+    type("input-company-name", "IDH");
+    await chooseOption("Company type*", "NGO");
+    await chooseOption("Sector*", "Agriculture");
+    await chooseOption("Primary region*", "Europe");
+    await chooseOption("Country*", "Kenya");
+    await chooseOption("Role*", "Research");
+    await chooseOption("IDH Business Unit", "Climate & Nature");
+    await chooseOption("Main commodity(ies)*", "Cocoa");
+    fireEvent.click(screen.getByTestId("checkbox-data-security"));
+    submit();
+
+    await waitFor(() =>
+      expect(api.post).toHaveBeenCalledWith(
+        "user/register-academy",
+        expect.objectContaining({
+          email: "staff@idhtrade.org",
+          idh_business_unit: "Climate & Nature",
+        })
+      )
+    );
   });
 
   it("shows the first validation message from a 422", async () => {

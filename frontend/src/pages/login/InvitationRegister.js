@@ -9,10 +9,14 @@ import ImageRight from "../../assets/images/login-right-img.jpg";
 import {
   CommoditiesField,
   CompanyNameField,
+  CountryField,
+  IdhBusinessUnitField,
+  JobRoleField,
   PasswordField,
   RegionField,
   SectorField,
 } from "./components/ProfileFormFields";
+import { isIdhEmail } from "../../store/static";
 import { getErrorDetail, toProfilePayload, useCompanyNames } from "./utils";
 
 // The design asks for one name, the backend stores first and last name
@@ -68,7 +72,10 @@ const InvitationRegister = () => {
   const { tokenId } = useParams();
   const [status, setStatus] = useState("loading");
   const [saving, setSaving] = useState(false);
+  const [inviteeEmail, setInviteeEmail] = useState("");
+  const [isInternalInvitee, setIsInternalInvitee] = useState(false);
   const companyNames = useCompanyNames();
+  const isIdhUser = isInternalInvitee || isIdhEmail(inviteeEmail);
 
   useEffect(() => {
     let active = true;
@@ -79,6 +86,8 @@ const InvitationRegister = () => {
         if (!active) {
           return;
         }
+        setInviteeEmail(data?.email || "");
+        setIsInternalInvitee(data?.user_type === "internal");
         form.setFieldsValue({
           fullname: data.fullname,
           ...(data.company_name && { company_name: data.company_name }),
@@ -92,12 +101,16 @@ const InvitationRegister = () => {
   }, [tokenId, form]);
 
   const onFinish = (values) => {
+    const payload = {
+      ...toProfilePayload(values),
+      ...splitFullname(values.fullname),
+    };
+    if (!isIdhUser) {
+      delete payload.idh_business_unit;
+    }
     setSaving(true);
     api
-      .post(`user/complete-invitation/${tokenId}`, {
-        ...toProfilePayload(values),
-        ...splitFullname(values.fullname),
-      })
+      .post(`user/complete-invitation/${tokenId}`, payload)
       .then(() => {
         navigate("/login", {
           replace: true,
@@ -166,7 +179,10 @@ const InvitationRegister = () => {
         <div className="profile-form-grid">
           <SectorField />
           <RegionField />
+          <CountryField />
+          <JobRoleField />
         </div>
+        <IdhBusinessUnitField isIdhUser={isIdhUser} form={form} />
         <CommoditiesField />
         <PasswordField />
         <Button
