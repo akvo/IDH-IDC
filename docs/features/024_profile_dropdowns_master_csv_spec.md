@@ -180,6 +180,18 @@ sequenceDiagram
 - **Migration Files**:
   1. `backend/alembic/versions/2026_12_08_0900-f6a7b8c9d0e1_create_profile_dropdown_option_table.py` (`down_revision = "e5f6a1b2c3d4"`) — idempotent `inspector.has_table("profile_dropdown_option")` guard.
   2. `backend/alembic/versions/2026_12_08_0905-a7b8c9d0e1f2_add_country_role_bu_to_user_profile.py` (`down_revision = "f6a7b8c9d0e1"`) — idempotent `inspector.get_columns(...)` checks adding `countries`, `job_role`, `idh_business_unit` to `user_profile` and `is_active` (`Boolean`, `server_default=sa.text("true")`) to `business_unit` and `commodity`.
+- **Architectural Design Rationale**:
+  1. **Why 1 unified `profile_dropdown_option` table instead of 4 separate tables**:
+     - **Identical flat schema**: `region`, `sector`, `company_type`, and `job_role` share the exact same structure (`category`, `csv_id`, `name`, `order_index`, `is_active`) with no category-specific columns or relational rules.
+     - **DRY maintainability**: Requires 1 SQLAlchemy model, 1 migration, 1 seeder (`backend/seeder/profile_dropdowns.py`), and 1 loader loop (`backend/core/config.py`) instead of 4 duplicated stacks.
+     - **Zero-migration extensibility**: Adding a future profile dropdown category only needs a new CSV file plus 1 mapping entry in `PROFILE_DROPDOWN_FILES` and `PROFILE_DROPDOWN_CONFIG_MAP`, with no new table or migration.
+     - **Clean isolation from IDC core tables**: Keeps profile `Primary region` separate from IDC's sub-national benchmark `region` table (`regions.csv`), while `business_unit` and `commodity` stay in their existing FK-referenced tables used by IDC cases and user permissions.
+     - **Author-friendly CSV separation**: Keeping 4 separate `profile_*.csv` files lets non-technical maintainers edit lists in Excel without managing a `category` column.
+     - **When to split**: Only extract a category into its own table if it later requires custom attributes, parent-child hierarchy, or mandatory relational FKs.
+  2. **Why `user_profile` stores selected values as strings / JSONB string arrays (not FKs)**:
+     - **Backwards compatibility**: Matches existing `user_profile` columns (`company_type`, `sector`, `region_name`, `commodities`) and Academy API contracts without requiring a lossy legacy data-backfill migration.
+     - **Resilience to CSV edits**: Future label updates or soft-deactivations (`is_active=false`) never break historical user profiles (`getOptionsWithFallback` and `CommodityTagSelector` preserve saved labels).
+     - **Simpler multi-select & exports**: `countries` and `commodities` stay flat JSONB arrays without extra join tables.
 
 ### 4.3 Seeders & `config.min.js` Generation
 - **Excel-Safe Seeder & `--dry-run` Contract** (shared across `profile_dropdowns.py`, `business_unit.py`, and `commodity.py`):
