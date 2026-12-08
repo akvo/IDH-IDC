@@ -1,0 +1,9 @@
+id,name,order_index,is_active
+1,Sustainability / Impact,1,true
+2,Sourcing / Procurement,2,true
+3,Programme / Project management,3,true
+4,"Monitoring, evaluation and learning",4,true
+5,Research,5,true
+6,Finance,6,true
+7,Management / Leadership,7,true
+8,Other,8,true

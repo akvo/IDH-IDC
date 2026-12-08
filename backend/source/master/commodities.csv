@@ -1,50 +1,84 @@
-id,group_id,name,group_name
-1000,100,Coffee,Crop
-1001,100,Tea,Crop
-1002,100,Wheat,Crop
-1003,100,Rice / Paddy,Crop
-1004,100,Cocoa,Crop
-1005,100,Maize,Crop
-1006,100,Cassava,Crop
-1007,101,Tilapia,Aquaculture
-1008,102,Pigs,Livestock
-1009,102,Chickens,Livestock
-1010,100,Cotton,Crop
-1011,100,Sorghum,Crop
-1012,100,Pepper,Crop
-1013,100,Pineapple,Crop
-1014,100,Cashew,Crop
-1015,100,Macadamia,Crop
-1016,100,Mango,Crop
-1017,100,Oil palm (FFB),Crop
-1018,103,Trees for timber,Timber
-1019,100,Vanilla,Crop
-1020,100,Beans,Crop
-1021,100,Chilli,Crop
-1022,100,Fonio,Crop
-1023,100,Ginger,Crop
-1024,100,Cumin,Crop
-1025,100,Millet,Crop
-1026,100,Onion,Crop
-1027,100,Potato,Crop
-1028,100,Rubber,Crop
-1029,100,Sunflower,Crop
-1030,100,Tomato,Crop
-1031,100,Mint,Crop
-1032,100,Coriander,Crop
-1033,101,Catfish,Aquaculture
-1034,100,Turmeric,Crop
-1035,100,Vegetables,Crop
-1036,100,Soybean,Crop
-1037,100,Nuts,Crop
-1038,100,Black Pepper,Crop
-1039,100,Sugar snaps,Crop
-1040,100,Corn,Crop
-1041,101,Shrimp,Aquaculture
-1042,101,Salmon,Aquaculture
-1043,102,Cattle,Livestock
-1044,102,Bees,Livestock
-1045,100,Avocado,Crop
-1046,100,Fruit trees,Crop
-1047,100,Plantain,Crop
-1048,103,NTFP,Timber
+id,group_id,name,group_name,is_active
+1000,100,Coffee,Crop,true
+1001,100,Tea,Crop,true
+1002,100,Wheat,Crop,true
+1003,100,Rice / Paddy,Crop,true
+1004,100,Cocoa,Crop,true
+1005,100,Maize,Crop,true
+1006,100,Cassava,Crop,true
+1007,101,Tilapia,Aquaculture,true
+1008,102,Pigs,Livestock,true
+1009,102,Chickens,Livestock,true
+1010,100,Cotton,Crop,true
+1011,100,Sorghum,Crop,true
+1012,100,Bell pepper / capsicum,Crop,true
+1013,100,Pineapple,Crop,true
+1014,100,Cashew,Crop,true
+1015,100,Macadamia,Crop,true
+1016,100,Mango,Crop,true
+1017,100,Oil palm (FFB),Crop,true
+1018,103,Trees for timber,Timber,true
+1019,100,Vanilla,Crop,true
+1020,100,Beans,Crop,true
+1021,100,Chilli,Crop,true
+1022,100,Fonio,Crop,true
+1023,100,Ginger,Crop,true
+1024,100,Cumin,Crop,true
+1025,100,Millet,Crop,true
+1026,100,Onion,Crop,true
+1027,100,Potato,Crop,true
+1028,100,Rubber,Crop,true
+1029,100,Sunflower,Crop,true
+1030,100,Tomato,Crop,true
+1031,100,Mint,Crop,true
+1032,100,Coriander,Crop,true
+1033,101,Catfish,Aquaculture,true
+1034,100,Turmeric,Crop,true
+1035,100,Vegetables,Crop,false
+1036,100,Soybean,Crop,true
+1037,100,Nuts,Crop,false
+1038,100,Black Pepper,Crop,true
+1039,100,"Peas (sugar snap, mangetout)",Crop,true
+1040,100,Corn,Crop,false
+1041,101,Shrimp,Aquaculture,true
+1042,101,Salmon,Aquaculture,true
+1043,102,Cattle,Livestock,true
+1044,102,Bees,Livestock,true
+1045,100,Avocado,Crop,true
+1046,100,Fruit trees,Crop,false
+1047,100,Plantain,Crop,true
+1048,103,NTFP,Timber,true
+1049,100,Banana,Crop,true
+1050,100,Barley,Crop,true
+1051,100,Berries,Crop,true
+1052,100,Cardamom,Crop,true
+1053,100,Chickpea,Crop,true
+1054,100,Cinnamon,Crop,true
+1055,100,"Citrus (orange, lemon, lime)",Crop,true
+1056,100,Cloves,Crop,true
+1057,100,Coconut,Crop,true
+1058,100,Cowpea,Crop,true
+1059,100,Cut flowers,Crop,true
+1060,100,Garlic,Crop,true
+1061,100,Grapes,Crop,true
+1062,100,Green / French beans,Crop,true
+1063,100,Groundnut / peanut,Crop,true
+1064,100,Hibiscus,Crop,true
+1065,100,Lentil,Crop,true
+1066,100,Nutmeg,Crop,true
+1067,100,Papaya,Crop,true
+1068,100,Passion fruit,Crop,true
+1069,100,Pigeon pea,Crop,true
+1070,100,Rapeseed / canola,Crop,true
+1071,100,Rooibos,Crop,true
+1072,100,Sesame,Crop,true
+1073,100,Shea,Crop,true
+1074,100,Sugarcane,Crop,true
+1075,100,Sweet potato,Crop,true
+1076,100,Teff,Crop,true
+1077,100,Yam,Crop,true
+1078,101,Pangasius,Aquaculture,true
+1079,102,Dairy / milk,Livestock,true
+1080,102,Honey,Livestock,true
+1081,102,Poultry / eggs,Livestock,true
+1082,103,Timber / forestry products,Timber,true

@@ -1,9 +1,24 @@
-id,name
-1,"Agricommodities"
-2,"Landscapes"
-3,"Strategy and Insights"
-4,"Textiles and Manufacturing"
-5,"Farmfit Business Support"
-6,"Farmfit Intelligence"
-7,"Materials"
-8,"Value Chain Transformation"
+id,name,is_active
+1,"Agricommodities",false
+2,"Landscapes",false
+3,"Strategy and Insights",false
+4,"Textiles and Manufacturing",false
+5,"Farmfit Business Support",false
+6,"Farmfit Intelligence",false
+7,"Materials",false
+8,"Value Chain Transformation",false
+9,"Africa Food System Transformation",true
+10,"(Business) Partnerships",true
+11,"Climate & Nature",true
+12,"Cocoa",true
+13,"Coffee",true
+14,"Cotton",true
+15,"Dutch Action Plan",true
+16,"IDH Solutions",true
+17,"Income, Jobs & GESI",true
+18,"India Market",true
+19,"IDH Invest",true
+20,"Knowledge & Data",true
+21,"LABS",true
+22,"Monitoring & Evaluation",true
+23,"Palm",true

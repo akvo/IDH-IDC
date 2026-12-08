@@ -1,11 +1,11 @@
 """Living Income Academy - User Profile CRUD Operations."""
 
-from typing import List, Optional
+from typing import Optional
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
 from models.region import Region
-from models.user import User
+from models.user import User, clean_string_list, is_idh_staff
 from models.user_profile import UserProfile, UserProfileUpdatePayload
 
 
@@ -106,18 +106,26 @@ def update_user_profile(
     if "region_name" in update_data:
         profile.region_name = update_data["region_name"]
 
+    if "countries" in update_data:
+        profile.countries = clean_string_list(update_data["countries"])
+
+    if "job_role" in update_data:
+        raw_role = update_data["job_role"]
+        profile.job_role = (
+            raw_role.strip() if isinstance(raw_role, str) and raw_role.strip() else None
+        )
+
+    # Server-side IDH staff guard: external users cannot store idh_business_unit
+    if not is_idh_staff(user.email, user.user_type):
+        profile.idh_business_unit = None
+    elif "idh_business_unit" in update_data:
+        raw_bu = update_data["idh_business_unit"]
+        profile.idh_business_unit = (
+            raw_bu.strip() if isinstance(raw_bu, str) and raw_bu.strip() else None
+        )
+
     if "commodities" in update_data:
-        raw_commodities = update_data["commodities"]
-        if raw_commodities is not None:
-            cleaned: List[str] = []
-            for item in raw_commodities:
-                if isinstance(item, str):
-                    c_clean = item.strip()
-                    if c_clean and c_clean not in cleaned:
-                        cleaned.append(c_clean)
-            profile.commodities = cleaned
-        else:
-            profile.commodities = []
+        profile.commodities = clean_string_list(update_data["commodities"])
 
     # Sync full name back to user model
     full_name = f"{profile.first_name or ''} {profile.last_name or ''}".strip()

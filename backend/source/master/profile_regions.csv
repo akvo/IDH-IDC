@@ -1,0 +1,12 @@
+id,name,order_index,is_active
+1,Global,1,true
+2,West Africa,2,true
+3,East Africa,3,true
+4,Southern Africa,4,true
+5,Latin America & Caribbean,5,true
+6,Southeast Asia,6,true
+7,South Asia,7,true
+8,East Asia,8,true
+9,Europe,9,true
+10,North America,10,true
+11,Middle East & North Africa,11,true
