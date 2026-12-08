@@ -69,6 +69,32 @@ class FilterUserRole(enum.Enum):
     external_advanced = "external_advanced"
 
 
+IDH_EMAIL_DOMAINS = ("@idhtrade.org", "@idh.org")
+
+
+def is_idh_staff(
+    email: Optional[str], user_type: Optional["UserType"] = None
+) -> bool:
+    """Return True if user is IDH internal staff by user_type or email domain."""
+    if user_type in (UserType.internal, UserType.internal.value):
+        return True
+    normalized = (email or "").strip().lower()
+    return any(normalized.endswith(domain) for domain in IDH_EMAIL_DOMAINS)
+
+
+def clean_string_list(items: Optional[List[str]]) -> List[str]:
+    """Strip whitespace and deduplicate string list while preserving order."""
+    if not items:
+        return []
+    cleaned: List[str] = []
+    for item in items:
+        if isinstance(item, str):
+            val = item.strip()
+            if val and val not in cleaned:
+                cleaned.append(val)
+    return cleaned
+
+
 def json_load(value: Optional[str] = None):
     if value:
         return json.loads(value)
@@ -116,6 +142,7 @@ class UserDetailDict(TypedDict):
     all_cases: bool
     active: bool
     company: Optional[int]
+    academy_company: Optional[str]
     tags: Optional[List[int]]
     business_units: Optional[List[UserBusinessUnitRoleDict]]
     cases: Optional[List[UserCasePermissionDict]]
@@ -155,6 +182,7 @@ class UserInvitation(TypedDict):
     fullname: str
     email: str
     role: UserRole
+    user_type: Optional[UserType]
     invitation_id: Optional[str]
 
 
@@ -347,6 +375,11 @@ class User(Base):
             tags = [t.tag for t in self.user_tags]
         if self.user_case_access:
             cases = [c.to_case_permission for c in self.user_case_access]
+        academy_company = (
+            self.profile.company_name
+            if (hasattr(self, "profile") and self.profile)
+            else None
+        )
         return {
             "id": self.id,
             "fullname": self.fullname,
@@ -356,6 +389,7 @@ class User(Base):
             "active": self.is_active,
             "organisation": self.organisation,
             "company": self.company,
+            "academy_company": academy_company,
             "tags": tags,
             "business_units": business_units,
             "cases": cases,
@@ -387,6 +421,7 @@ class User(Base):
             "fullname": self.fullname,
             "email": self.email,
             "role": self.role,
+            "user_type": self.user_type,
             "invitation_id": self.invitation_id,
         }
 
@@ -598,18 +633,56 @@ class ChangePasswordRequest(BaseModel):
         return validate_password_strength(v)
 
 
-class UserRegisterAcademy(BaseModel):
-    fullname: Optional[str] = None
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
-    email: EmailStr
+class _ExtendedProfileBase(BaseModel):
+    """Shared profile fields and validators for registration & invitation."""
+
     password: str
-    company_name: str
     company_type: Optional[str] = None
     sector: Optional[str] = None
     region_id: Optional[int] = None
     region_name: Optional[str] = None
+    countries: List[str] = Field(default_factory=list)
+    job_role: Optional[str] = Field(default=None, max_length=100)
+    idh_business_unit: Optional[str] = Field(default=None, max_length=125)
     commodities: List[str] = Field(default_factory=list)
+
+    @field_validator("password")
+    @classmethod
+    def validate_password_complexity(cls, v: str) -> str:
+        return validate_password_strength(v)
+
+    @field_validator("company_type", "job_role")
+    @classmethod
+    def validate_company_type(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None:
+            v = v.strip()
+            if len(v) > 100:
+                raise ValueError("Field cannot exceed 100 characters")
+            return v if v else None
+        return v
+
+    @field_validator("idh_business_unit")
+    @classmethod
+    def validate_idh_business_unit(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None:
+            v = v.strip()
+            if len(v) > 125:
+                raise ValueError("IDH Business Unit cannot exceed 125 characters")
+            return v if v else None
+        return v
+
+    @field_validator("countries")
+    @classmethod
+    def sanitize_countries(cls, v: List[str]) -> List[str]:
+        return clean_string_list(v)
+
+
+class UserRegisterAcademy(_ExtendedProfileBase):
+    fullname: Optional[str] = None
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    email: EmailStr
+    company_name: str
 
     @field_validator("fullname")
     @classmethod
@@ -652,32 +725,11 @@ class UserRegisterAcademy(BaseModel):
             raise ValueError("Company name cannot exceed 255 characters")
         return v
 
-    @field_validator("password")
-    @classmethod
-    def validate_password_complexity(cls, v: str) -> str:
-        return validate_password_strength(v)
 
-    @field_validator("company_type")
-    @classmethod
-    def validate_company_type(cls, v: Optional[str]) -> Optional[str]:
-        if v is not None:
-            v = v.strip()
-            if len(v) > 100:
-                raise ValueError("Company type cannot exceed 100 characters")
-            return v if v else None
-        return v
-
-
-class CompleteInvitationRequest(BaseModel):
-    password: str
+class CompleteInvitationRequest(_ExtendedProfileBase):
     first_name: str
     last_name: str
     company_name: Optional[str] = None
-    company_type: Optional[str] = None
-    sector: Optional[str] = None
-    region_id: Optional[int] = None
-    region_name: Optional[str] = None
-    commodities: List[str] = Field(default_factory=list)
 
     @field_validator("first_name", "last_name")
     @classmethod
@@ -687,21 +739,6 @@ class CompleteInvitationRequest(BaseModel):
             raise ValueError("Name cannot be empty")
         if len(v) > 125:
             raise ValueError("Name cannot exceed 125 characters")
-        return v
-
-    @field_validator("password")
-    @classmethod
-    def validate_password_complexity(cls, v: str) -> str:
-        return validate_password_strength(v)
-
-    @field_validator("company_type")
-    @classmethod
-    def validate_company_type(cls, v: Optional[str]) -> Optional[str]:
-        if v is not None:
-            v = v.strip()
-            if len(v) > 100:
-                raise ValueError("Company type cannot exceed 100 characters")
-            return v if v else None
         return v
 
 

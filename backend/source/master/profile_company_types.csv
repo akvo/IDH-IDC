@@ -1,0 +1,10 @@
+id,name,order_index,is_active
+1,Private Sector,1,true
+2,NGO,2,true
+3,Government / Public Sector,3,true
+4,Cooperative / Farmer Organization,4,true
+5,Research / Academia,5,true
+6,Financial Institution,6,true
+7,Multilateral / Donor,7,true
+8,Consultancy,8,true
+9,Other,9,true

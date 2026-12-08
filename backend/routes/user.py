@@ -68,6 +68,8 @@ from models.user import (
     CompleteInvitationRequest,
     CheckAcademyEmailResponse,
     validate_password_strength,
+    clean_string_list,
+    is_idh_staff,
 )
 from models.academy.academy_schemas import (
     ChangePasswordPayload,
@@ -458,6 +460,32 @@ def register(
     return user
 
 
+def _apply_extended_profile_fields(profile, payload, user: User) -> None:
+    """Apply extended profile dropdown fields with IDH-staff guard."""
+    if payload.company_type:
+        profile.company_type = payload.company_type.strip()
+    if payload.sector:
+        profile.sector = payload.sector.strip()
+    if payload.region_id is not None:
+        profile.region_id = payload.region_id
+    if payload.region_name:
+        profile.region_name = payload.region_name.strip()
+    if payload.countries is not None:
+        profile.countries = clean_string_list(payload.countries)
+    if payload.job_role:
+        profile.job_role = payload.job_role.strip()
+    if is_idh_staff(user.email, user.user_type):
+        profile.idh_business_unit = (
+            payload.idh_business_unit.strip()
+            if payload.idh_business_unit and payload.idh_business_unit.strip()
+            else None
+        )
+    else:
+        profile.idh_business_unit = None
+    if payload.commodities is not None:
+        profile.commodities = clean_string_list(payload.commodities)
+
+
 @user_route.post(
     "/user/register-academy",
     response_model=AcademyRegisterResponse,
@@ -521,16 +549,7 @@ def register_academy(
     if last_name:
         profile.last_name = last_name
     profile.company_name = payload.company_name.strip()
-    if payload.company_type:
-        profile.company_type = payload.company_type.strip()
-    if payload.sector:
-        profile.sector = payload.sector.strip()
-    if payload.region_id is not None:
-        profile.region_id = payload.region_id
-    if payload.region_name:
-        profile.region_name = payload.region_name.strip()
-    if payload.commodities is not None:
-        profile.commodities = payload.commodities
+    _apply_extended_profile_fields(profile, payload, user)
     session.commit()
 
     base_url = get_safe_base_url(req)
@@ -866,16 +885,7 @@ def complete_invitation(
     profile.last_name = last_name
     if payload.company_name:
         profile.company_name = payload.company_name.strip()
-    if payload.company_type:
-        profile.company_type = payload.company_type.strip()
-    if payload.sector:
-        profile.sector = payload.sector.strip()
-    if payload.region_id is not None:
-        profile.region_id = payload.region_id
-    if payload.region_name:
-        profile.region_name = payload.region_name.strip()
-    if payload.commodities is not None:
-        profile.commodities = payload.commodities
+    _apply_extended_profile_fields(profile, payload, user)
 
     session.commit()
     session.refresh(user)

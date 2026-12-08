@@ -4,7 +4,11 @@ from sqlalchemy.orm import relationship
 from typing import Optional, List
 from typing_extensions import TypedDict
 from pydantic import BaseModel
-from models.commodity import Commodity, SimplifiedCommodityDict
+from models.commodity import (
+    Commodity,
+    SimplifiedCommodityDict,
+    SimplifiedCommodityConfigDict,
+)
 from models.commodity_category_question import CommodityCategoryQuestion
 
 
@@ -17,6 +21,12 @@ class CommodityCategoryWithChildDict(TypedDict):
     id: int
     name: str
     commodities: Optional[List[SimplifiedCommodityDict]]
+
+
+class CommodityCategoryConfigDict(TypedDict):
+    id: int
+    name: str
+    commodities: Optional[List[SimplifiedCommodityConfigDict]]
 
 
 class CommodityCategory(Base):
@@ -59,6 +69,16 @@ class CommodityCategory(Base):
             "id": self.id,
             "name": self.name,
             "commodities": [c.simplify for c in self.commodities],
+        }
+
+    @property
+    def serialize_with_commodities_active(
+        self,
+    ) -> CommodityCategoryConfigDict:
+        return {
+            "id": self.id,
+            "name": self.name,
+            "commodities": [c.simplify_with_active for c in self.commodities],
         }
 
 

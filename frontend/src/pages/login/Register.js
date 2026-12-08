@@ -8,6 +8,7 @@ import AuthSplitLayout from "./components/AuthSplitLayout";
 import AdditionalTextBlock from "./components/AdditionalTextBlock";
 import ProfileFormFields, { TermsField } from "./components/ProfileFormFields";
 import LoginAlertToast from "./components/LoginAlertToast";
+import { isIdhEmail } from "../../store/static";
 import { getErrorDetail, toProfilePayload, useCompanyNames } from "./utils";
 
 // After a resend, the link to send another comes back after this long
@@ -33,9 +34,13 @@ const Register = () => {
 
   const onFinish = (values) => {
     const email = values.email.trim();
+    const payload = { ...toProfilePayload(values), email };
+    if (!isIdhEmail(email)) {
+      delete payload.idh_business_unit;
+    }
     setLoading(true);
     api
-      .post("user/register-academy", { ...toProfilePayload(values), email })
+      .post("user/register-academy", payload)
       .then(() => {
         form.resetFields();
         setResendSent(false);

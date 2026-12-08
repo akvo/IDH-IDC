@@ -275,6 +275,7 @@ class TestUserEndpoint:
             "business_units": [],
             "cases": [],
             "company": None,
+            "academy_company": None,
             "user_type": "internal",
             "tools": ["idc", "academy"],
         }
@@ -376,6 +377,7 @@ class TestUserEndpoint:
             "fullname": "Invited Admin",
             "invitation_id": user.invitation_id,
             "role": UserRole.admin.value,
+            "user_type": "internal",
         }
 
     @pytest.mark.asyncio
@@ -464,6 +466,7 @@ class TestUserEndpoint:
             "business_units": [{"business_unit": 1, "role": "member"}],
             "cases": [],
             "company": None,
+            "academy_company": None,
             "user_type": "internal",
             "tools": ["idc", "academy"],
         }
@@ -511,6 +514,7 @@ class TestUserEndpoint:
             "business_units": [{"business_unit": 1, "role": "member"}],
             "cases": [],
             "company": None,
+            "academy_company": None,
             "user_type": "internal",
             "tools": ["idc", "academy"],
         }

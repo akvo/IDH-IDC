@@ -1,4 +1,6 @@
+import json
 import logging
+import pandas as pd
 
 from fastapi import FastAPI, Request, Response
 from fastapi.staticfiles import StaticFiles
@@ -46,6 +48,7 @@ from models.business_unit import BusinessUnit
 from models.commodity_category import CommodityCategory
 from models.currency import Currency
 from models.country import Country
+from models.profile_dropdown_option import ProfileDropdownOption
 
 
 # Configure logging
@@ -62,6 +65,113 @@ MASTER_DIR = BASE_DIR + "/source/master/"
 
 JS_FILE = "./config.min.js"
 
+PROFILE_DROPDOWN_CONFIG_MAP = {
+    "region": ("profile_regions", "profile_regions.csv"),
+    "sector": ("profile_sectors", "profile_sectors.csv"),
+    "company_type": ("profile_company_types", "profile_company_types.csv"),
+    "job_role": ("profile_job_roles", "profile_job_roles.csv"),
+}
+
+
+def _read_profile_dropdown_csv_fallback(filename: str) -> list:
+    file_path = os.path.join(MASTER_DIR, filename)
+    if not os.path.exists(file_path):
+        return []
+    df = pd.read_csv(file_path, encoding="utf-8-sig")
+    df.columns = [str(col).strip() for col in df.columns]
+    if "name" not in df.columns:
+        return []
+    if "order_index" in df.columns:
+        df = df.sort_values(by=["order_index", "id"], kind="mergesort")
+    items = []
+    for _, row in df.iterrows():
+        raw_active = row["is_active"] if "is_active" in df.columns else True
+        if pd.notna(raw_active) and str(raw_active).strip().lower() in (
+            "false",
+            "0",
+            "no",
+            "n",
+        ):
+            continue
+        raw_name = row["name"]
+        if pd.notna(raw_name) and str(raw_name).strip():
+            items.append(str(raw_name).strip())
+    return items
+
+
+def get_profile_dropdown_master(session) -> dict:
+    """Return active profile dropdown lists ordered by order_index, id."""
+    result = {}
+    for category, (master_key, csv_name) in PROFILE_DROPDOWN_CONFIG_MAP.items():
+        has_any_rows = (
+            session.query(ProfileDropdownOption.id)
+            .filter(ProfileDropdownOption.category == category)
+            .first()
+            is not None
+        )
+        if has_any_rows:
+            rows = (
+                session.query(ProfileDropdownOption)
+                .filter(
+                    ProfileDropdownOption.category == category,
+                    ProfileDropdownOption.is_active.is_(True),
+                )
+                .order_by(
+                    ProfileDropdownOption.order_index.asc(),
+                    ProfileDropdownOption.id.asc(),
+                )
+                .all()
+            )
+            result[master_key] = [row.name for row in rows]
+        else:
+            result[master_key] = _read_profile_dropdown_csv_fallback(csv_name)
+    return result
+
+
+def build_master_config_dict(session) -> dict:
+    """Build window.master payload dictionary."""
+    business_units = (
+        session.query(BusinessUnit).order_by(BusinessUnit.id.asc()).all()
+        or []
+    )
+    session.flush()
+    business_units_payload = (
+        [bu.serialize_with_active for bu in business_units]
+        if business_units
+        else []
+    )
+    commodity_categories = session.query(CommodityCategory).all() or []
+    session.flush()
+    commodity_categories_payload = (
+        [cc.serialize_with_commodities_active for cc in commodity_categories]
+        if commodity_categories
+        else []
+    )
+    currencies = (
+        session.query(Currency.abbreviation, Currency.country).distinct() or []
+    )
+    session.flush()
+    currencies_payload = (
+        [{"value": c[0], "label": c[0], "country": c[1]} for c in currencies]
+        if currencies
+        else []
+    )
+    countries = (
+        session.query(Country).filter(Country.parent.is_(None)).all()
+        or []  # noqa
+    )
+    session.flush()
+    countries_payload = (
+        [c.to_dropdown for c in countries] if countries else []
+    )
+    return {
+        "business_units": business_units_payload,
+        "commodity_categories": commodity_categories_payload,
+        "currencies": currencies_payload,
+        "countries": countries_payload,
+        **get_profile_dropdown_master(session),
+    }
+
 
 def generate_config_file() -> None:
     if os.environ.get("TESTING"):
@@ -70,53 +180,24 @@ def generate_config_file() -> None:
 
     print("[START] Generating config")
     session = SessionLocal()
-    env_js = "var __ENV__={"
-    env_js += 'client_id:"{}"'.format(os.environ["CLIENT_ID"])
-    env_js += ', client_secret:"{}"'.format(os.environ["CLIENT_SECRET"])
-    env_js += "};"
-    topojson = "var topojson={};".format(
-        open(f"{MASTER_DIR}/world_map.geojson").read()
-    )
-    min_js = jsmin("".join([env_js, topojson, ""]))
-    business_units = session.query(BusinessUnit).all() or []
-    session.flush()
-    if business_units:
-        business_units = [bu.serialize for bu in business_units]
-    commodity_categories = session.query(CommodityCategory).all() or []
-    session.flush()
-    if commodity_categories:
-        commodity_categories = [
-            cc.serialize_with_commodities for cc in commodity_categories
-        ]
-    currencies = (
-        session.query(Currency.abbreviation, Currency.country).distinct() or []
-    )
-    session.flush()
-    if currencies:
-        currencies = [
-            {"value": c[0], "label": c[0], "country": c[1]} for c in currencies
-        ]
-    countries = (
-        session.query(Country).filter(Country.parent.is_(None)).all()
-        or []  # noqa
-    )
-    session.flush()
-    if countries:
-        countries = [c.to_dropdown for c in countries]
-    min_js += "var master={};".format(
-        str(
-            {
-                "business_units": business_units,
-                "commodity_categories": commodity_categories,
-                "currencies": currencies,
-                "countries": countries,
-            }
+    try:
+        env_js = "var __ENV__={"
+        env_js += 'client_id:"{}"'.format(os.environ["CLIENT_ID"])
+        env_js += ', client_secret:"{}"'.format(os.environ["CLIENT_SECRET"])
+        env_js += "};"
+        topojson = "var topojson={};".format(
+            open(f"{MASTER_DIR}/world_map.geojson").read()
         )
-    )
-    with open(JS_FILE, "w") as jsfile:
-        jsfile.write(min_js)
-    print("[DONE] Config generated")
-    session.close()
+        min_js = jsmin("".join([env_js, topojson, ""]))
+        master_payload = build_master_config_dict(session)
+        min_js += "var master={};".format(
+            json.dumps(master_payload, ensure_ascii=False)
+        )
+        with open(JS_FILE, "w", encoding="utf-8") as jsfile:
+            jsfile.write(min_js)
+        print("[DONE] Config generated")
+    finally:
+        session.close()
 
 
 app = FastAPI(

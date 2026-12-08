@@ -18,3 +18,6 @@ python -m seeder.procurement_library_v2
 
 # academy seeder
 python -m seeder.academy
+
+# profile dropdowns seeder
+python -m seeder.profile_dropdowns

@@ -89,6 +89,8 @@ describe("IncompleteProfileAlert & isUserProfileIncomplete", () => {
       company_name: "Coffee Innovators",
       sector: "Agriculture",
       region_name: "West Africa",
+      countries: ["Ghana"],
+      job_role: "Research",
       commodities: ["Cocoa"],
     };
 
@@ -167,7 +169,7 @@ describe("IncompleteProfileAlert & isUserProfileIncomplete", () => {
       ).toBe(false);
     });
 
-    it("returns true when profile is missing sector, region, or commodities", () => {
+    it("returns true when profile is missing sector, region, countries, job_role, or commodities", () => {
       // Missing sector
       expect(
         isUserProfileIncomplete({
@@ -231,6 +233,26 @@ describe("IncompleteProfileAlert & isUserProfileIncomplete", () => {
           fullname: "Learner",
           company_name: "Company",
           user_profile: { ...completeProfile, commodities: null },
+        })
+      ).toBe(true);
+
+      // Missing countries
+      expect(
+        isUserProfileIncomplete({
+          id: 3,
+          fullname: "Learner",
+          company_name: "Company",
+          user_profile: { ...completeProfile, countries: [] },
+        })
+      ).toBe(true);
+
+      // Missing job_role
+      expect(
+        isUserProfileIncomplete({
+          id: 3,
+          fullname: "Learner",
+          company_name: "Company",
+          user_profile: { ...completeProfile, job_role: "  " },
         })
       ).toBe(true);
     });
@@ -308,6 +330,8 @@ describe("IncompleteProfileAlert & isUserProfileIncomplete", () => {
         company_name: "Full Organization",
         sector: "Agriculture",
         region_name: "West Africa",
+        countries: ["Ghana"],
+        job_role: "Research",
         commodities: ["Cocoa"],
       },
       active: true,

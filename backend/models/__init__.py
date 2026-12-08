@@ -1,6 +1,9 @@
 # IMPORTANT: import all models here
 from models.user import User  # noqa
 from models.user_profile import UserProfile  # noqa
+from models.profile_dropdown_option import ProfileDropdownOption  # noqa
+from models.business_unit import BusinessUnit  # noqa
+from models.commodity import Commodity  # noqa
 from models.academy import (  # noqa
     AcademyTag,
     AcademyResource,

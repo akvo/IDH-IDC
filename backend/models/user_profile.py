@@ -9,6 +9,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     func,
+    text,
 )
 import sqlalchemy.dialects.postgresql as pg
 from sqlalchemy.orm import relationship, backref
@@ -33,6 +34,9 @@ class UserProfileDict(TypedDict, total=False):
     sector: Optional[str]
     region_id: Optional[int]
     region_name: Optional[str]
+    countries: List[str]
+    job_role: Optional[str]
+    idh_business_unit: Optional[str]
     commodities: List[str]
     created_at: Optional[datetime]
     updated_at: Optional[datetime]
@@ -57,12 +61,22 @@ class UserProfile(Base):
     company_name = Column(String(255), nullable=True)
     company_type = Column(String(100), nullable=True)
     sector = Column(String(100), nullable=True)
+    # Legacy/unused FK to sub-national benchmark region.id; profile
+    # Primary Region is stored in region_name.
     region_id = Column(
         Integer,
         ForeignKey("region.id", ondelete="SET NULL"),
         nullable=True,
     )
     region_name = Column(String(125), nullable=True)
+    countries = Column(
+        pg.JSONB,
+        nullable=False,
+        default=list,
+        server_default=text("'[]'::jsonb"),
+    )
+    job_role = Column(String(100), nullable=True)
+    idh_business_unit = Column(String(125), nullable=True)
     commodities = Column(pg.JSONB, nullable=False, default=list)
     created_at = Column(
         DateTime,
@@ -92,6 +106,9 @@ class UserProfile(Base):
         sector: Optional[str] = None,
         region_id: Optional[int] = None,
         region_name: Optional[str] = None,
+        countries: Optional[List[str]] = None,
+        job_role: Optional[str] = None,
+        idh_business_unit: Optional[str] = None,
         commodities: Optional[List[str]] = None,
     ):
         self.user_id = user_id
@@ -102,6 +119,9 @@ class UserProfile(Base):
         self.sector = sector
         self.region_id = region_id
         self.region_name = region_name
+        self.countries = countries if countries is not None else []
+        self.job_role = job_role
+        self.idh_business_unit = idh_business_unit
         self.commodities = commodities if commodities is not None else []
 
     def to_dict(self) -> UserProfileDict:
@@ -115,6 +135,9 @@ class UserProfile(Base):
             "sector": self.sector,
             "region_id": self.region_id,
             "region_name": self.region_name,
+            "countries": self.countries or [],
+            "job_role": self.job_role,
+            "idh_business_unit": self.idh_business_unit,
             "commodities": self.commodities or [],
             "created_at": self.created_at,
             "updated_at": self.updated_at,
@@ -136,6 +159,9 @@ class UserProfileBase(BaseSchema):
     sector: Optional[str] = Field(default=None, max_length=100)
     region_id: Optional[int] = None
     region_name: Optional[str] = Field(default=None, max_length=125)
+    countries: List[str] = Field(default_factory=list)
+    job_role: Optional[str] = Field(default=None, max_length=100)
+    idh_business_unit: Optional[str] = Field(default=None, max_length=125)
     commodities: List[str] = Field(default_factory=list)
 
 
@@ -151,6 +177,9 @@ class UserProfileUpdatePayload(BaseSchema):
     sector: Optional[str] = Field(default=None, max_length=100)
     region_id: Optional[int] = None
     region_name: Optional[str] = Field(default=None, max_length=125)
+    countries: Optional[List[str]] = None
+    job_role: Optional[str] = Field(default=None, max_length=100)
+    idh_business_unit: Optional[str] = Field(default=None, max_length=125)
     commodities: Optional[List[str]] = None
 
 

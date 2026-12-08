@@ -1,0 +1,9 @@
+id,name,order_index,is_active
+1,Agriculture,1,true
+2,Food & Beverage,2,true
+3,Apparel & Textiles,3,true
+4,Retail & Consumer Goods,4,true
+5,Financial Services,5,true
+6,Development & Philanthropy,6,true
+7,Technology & Data,7,true
+8,Other,8,true

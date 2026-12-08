@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import "./user.scss";
 import { useNavigate, useParams } from "react-router-dom";
 import { ContentLayout } from "../../../components/layout";
@@ -25,6 +25,7 @@ import {
   nonAdminRole,
   adminRole,
   LINK_TO_CASE_PROD,
+  getOptionsWithInactiveFallback,
 } from "../../../store/static";
 import upperFirst from "lodash/upperFirst";
 import { UserState, UIState } from "../../../store";
@@ -94,7 +95,9 @@ const UserForm = () => {
   const [grantingConflict, setGrantingConflict] = useState(false);
   // Add user: the typed email belongs to an Academy user without IDC access
   const [academyMatch, setAcademyMatch] = useState(null);
+  const [selfReportedOrg, setSelfReportedOrg] = useState(null);
   const watchedEmail = Form.useWatch("email", form);
+  const watchedBusinessUnits = Form.useWatch("business_units", form);
 
   const currentUserId = UserState.useState((s) => s.id);
 
@@ -102,10 +105,24 @@ const UserForm = () => {
   const companyOptions = UIState.useState((s) => s.companyOptions);
   const companyList = companyOptions;
 
-  const businessUnitOptions = window.master.business_units?.map((x) => ({
-    label: x.name,
-    value: x.id,
-  }));
+  const businessUnitOptions = useMemo(() => {
+    const rawUnits = window.master?.business_units || [];
+    const allOptions = rawUnits.map((x) => ({
+      label: x.name,
+      value: x.id,
+    }));
+    const activeOptions = rawUnits
+      .filter((x) => x.is_active !== false)
+      .map((x) => ({
+        label: x.name,
+        value: x.id,
+      }));
+    return getOptionsWithInactiveFallback(
+      activeOptions,
+      allOptions,
+      watchedBusinessUnits ?? initValues?.business_units
+    );
+  }, [watchedBusinessUnits, initValues?.business_units]);
   const roleOptions = transformToSelectOptions(
     userRole === "super_admin" ? allUserRole : nonAdminRole
   );
@@ -119,6 +136,7 @@ const UserForm = () => {
           const { data } = res;
           setSelectedRole(data?.role || null);
           setIsUserActive(data.active);
+          setSelfReportedOrg(data?.academy_company || null);
           const tools = Array.isArray(data?.tools) ? data.tools : [];
           setUserTools(tools);
           setBaseUserSnapshot({
@@ -165,6 +183,7 @@ const UserForm = () => {
           }, 500);
         });
     } else {
+      setSelfReportedOrg(null);
       setInitValues(defFormListValue);
       setLoading(false);
     }
@@ -960,13 +979,15 @@ const UserForm = () => {
                       options={companyOptions}
                     />
                   </Form.Item>
-                  {academyMatch?.academy_company && (
+                  {(academyMatch?.academy_company || selfReportedOrg) && (
                     <p
                       className="self-reported-org"
                       data-testid="self-reported-org"
                     >
                       Self-reported organisation:{" "}
-                      <strong>{academyMatch.academy_company}</strong>
+                      <strong>
+                        {academyMatch?.academy_company || selfReportedOrg}
+                      </strong>
                     </p>
                   )}
                 </Card>

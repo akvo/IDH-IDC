@@ -22,8 +22,11 @@ import {
 import { ExclamationCircleOutlined } from "@ant-design/icons";
 import {
   countryOptions,
+  allFocusCommodityOptions,
   focusCommodityOptions,
+  allCommodityOptions,
   commodityOptions,
+  getOptionsWithInactiveFallback,
   yesNoOptions,
   currencyOptions,
 } from "../../../store/static";
@@ -75,6 +78,16 @@ const SecondaryForm = ({
 }) => {
   const form = Form.useFormInstance();
   const caseUI = CaseUIState.useState((s) => s);
+  const watchedCommodity = Form.useWatch(`${index}-commodity`, form);
+  const secondaryCommodityOptions = useMemo(
+    () =>
+      getOptionsWithInactiveFallback(
+        commodityOptions,
+        allCommodityOptions,
+        watchedCommodity
+      ),
+    [watchedCommodity]
+  );
 
   const updateCaseUI = (key, value) => {
     CaseUIState.update((s) => ({
@@ -141,7 +154,7 @@ const SecondaryForm = ({
           <Select
             placeholder={`Add your ${indexLabel} Commodity`}
             disabled={disabled}
-            options={commodityOptions}
+            options={secondaryCommodityOptions}
             onChange={handleOnChangeCommodity}
             {...selectProps}
           />
@@ -215,6 +228,16 @@ const CaseForm = ({
 
   const segments = Form.useWatch("segments", form);
   const importId = Form.useWatch("import_id", form);
+  const focusCommodity = Form.useWatch("focus_commodity", form);
+  const focusCommoditySelectOptions = useMemo(
+    () =>
+      getOptionsWithInactiveFallback(
+        focusCommodityOptions,
+        allFocusCommodityOptions,
+        focusCommodity
+      ),
+    [focusCommodity]
+  );
 
   const isAtMaxSegments = (segments?.length || 0) >= MAX_SEGMENT;
 
@@ -649,7 +672,7 @@ const CaseForm = ({
               >
                 <Select
                   placeholder="Select primary commodity"
-                  options={focusCommodityOptions}
+                  options={focusCommoditySelectOptions}
                   {...selectProps}
                   disabled={!enableEditCase}
                 />

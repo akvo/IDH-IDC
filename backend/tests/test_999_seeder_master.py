@@ -35,7 +35,14 @@ class TestSeederMaster:
     async def test_seeder_master(self, session: Session) -> None:
         commodity_categories = session.query(CommodityCategory).all()
         commodity_categories = [
-            val.serialize_with_commodities for val in commodity_categories
+            {
+                **val.serialize_with_commodities,
+                "commodities": sorted(
+                    val.serialize_with_commodities["commodities"],
+                    key=lambda x: x["id"],
+                ),
+            }
+            for val in commodity_categories
         ]
         assert commodity_categories == [
             {
@@ -69,7 +76,7 @@ class TestSeederMaster:
                     {"id": 1006, "name": "Cassava"},
                     {"id": 1010, "name": "Cotton"},
                     {"id": 1011, "name": "Sorghum"},
-                    {"id": 1012, "name": "Pepper"},
+                    {"id": 1012, "name": "Bell pepper / capsicum"},
                     {"id": 1013, "name": "Pineapple"},
                     {"id": 1014, "name": "Cashew"},
                     {"id": 1015, "name": "Macadamia"},
@@ -94,11 +101,40 @@ class TestSeederMaster:
                     {"id": 1036, "name": "Soybean"},
                     {"id": 1037, "name": "Nuts"},
                     {"id": 1038, "name": "Black Pepper"},
-                    {"id": 1039, "name": "Sugar snaps"},
+                    {"id": 1039, "name": "Peas (sugar snap, mangetout)"},
                     {"id": 1040, "name": "Corn"},
                     {"id": 1045, "name": "Avocado"},
                     {"id": 1046, "name": "Fruit trees"},
                     {"id": 1047, "name": "Plantain"},
+                    {"id": 1049, "name": "Banana"},
+                    {"id": 1050, "name": "Barley"},
+                    {"id": 1051, "name": "Berries"},
+                    {"id": 1052, "name": "Cardamom"},
+                    {"id": 1053, "name": "Chickpea"},
+                    {"id": 1054, "name": "Cinnamon"},
+                    {"id": 1055, "name": "Citrus (orange, lemon, lime)"},
+                    {"id": 1056, "name": "Cloves"},
+                    {"id": 1057, "name": "Coconut"},
+                    {"id": 1058, "name": "Cowpea"},
+                    {"id": 1059, "name": "Cut flowers"},
+                    {"id": 1060, "name": "Garlic"},
+                    {"id": 1061, "name": "Grapes"},
+                    {"id": 1062, "name": "Green / French beans"},
+                    {"id": 1063, "name": "Groundnut / peanut"},
+                    {"id": 1064, "name": "Hibiscus"},
+                    {"id": 1065, "name": "Lentil"},
+                    {"id": 1066, "name": "Nutmeg"},
+                    {"id": 1067, "name": "Papaya"},
+                    {"id": 1068, "name": "Passion fruit"},
+                    {"id": 1069, "name": "Pigeon pea"},
+                    {"id": 1070, "name": "Rapeseed / canola"},
+                    {"id": 1071, "name": "Rooibos"},
+                    {"id": 1072, "name": "Sesame"},
+                    {"id": 1073, "name": "Shea"},
+                    {"id": 1074, "name": "Sugarcane"},
+                    {"id": 1075, "name": "Sweet potato"},
+                    {"id": 1076, "name": "Teff"},
+                    {"id": 1077, "name": "Yam"},
                 ],
             },
             {
@@ -109,6 +145,7 @@ class TestSeederMaster:
                     {"id": 1033, "name": "Catfish"},
                     {"id": 1041, "name": "Shrimp"},
                     {"id": 1042, "name": "Salmon"},
+                    {"id": 1078, "name": "Pangasius"},
                 ],
             },
             {
@@ -119,6 +156,9 @@ class TestSeederMaster:
                     {"id": 1009, "name": "Chickens"},
                     {"id": 1043, "name": "Cattle"},
                     {"id": 1044, "name": "Bees"},
+                    {"id": 1079, "name": "Dairy / milk"},
+                    {"id": 1080, "name": "Honey"},
+                    {"id": 1081, "name": "Poultry / eggs"},
                 ],
             },
             {
@@ -127,6 +167,7 @@ class TestSeederMaster:
                 "commodities": [
                     {"id": 1018, "name": "Trees for timber"},
                     {"id": 1048, "name": "NTFP"},
+                    {"id": 1082, "name": "Timber / forestry products"},
                 ],
             },
         ]

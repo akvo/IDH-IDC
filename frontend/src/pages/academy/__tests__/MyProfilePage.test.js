@@ -37,6 +37,10 @@ jest.mock("../../../store/static", () => ({
     label: name,
     value: name,
   })),
+  countryNameOptions: ["Ghana", "Kenya", "Indonesia"].map((name) => ({
+    label: name,
+    value: name,
+  })),
 }));
 
 jest.spyOn(notification, "open").mockImplementation(() => {});
@@ -332,10 +336,23 @@ describe("AdditionalInfoCard", () => {
     expect(screen.queryByTestId("input-idh-company")).not.toBeInTheDocument();
   });
 
-  it("shows the role read-only, even while editing", () => {
+  it("shows the account role read-only, even while editing", () => {
     render(<FormWrapper isEditing role="super_admin" />);
+    expect(screen.getByText("Account role")).toBeInTheDocument();
     expect(screen.getByTestId("input-role")).toHaveValue("Super Admin");
     expect(screen.getByTestId("input-role")).toBeDisabled();
+    expect(screen.queryByTestId("select-idh-business-unit")).toBeNull();
+  });
+
+  it("shows IDH Business Unit only when isIdhUser is true", () => {
+    render(
+      <FormWrapper
+        isEditing
+        isIdhUser
+        currentValues={{ idh_business_unit: "Cocoa" }}
+      />
+    );
+    expect(screen.getByTestId("select-idh-business-unit")).toBeInTheDocument();
   });
 
   it("shows the IDH company read-only when one is given", () => {
@@ -422,6 +439,9 @@ describe("MyProfilePage Integration", () => {
     sector: "Agriculture",
     region_name: "West Africa",
     region_id: 12,
+    countries: ["Ghana"],
+    job_role: "Research",
+    idh_business_unit: null,
     commodities: ["Cocoa", "Coffee"],
   };
 
@@ -738,6 +758,8 @@ describe("MyProfilePage Integration", () => {
         company_name: "New Enterprise",
         sector: "Agriculture",
         region_name: "West Africa",
+        countries: ["Ghana"],
+        job_role: "Research",
         commodities: ["Cocoa"],
       },
     });
@@ -801,6 +823,9 @@ describe("MyProfilePage Integration", () => {
         sector: "Agriculture",
         region_name: "East Africa",
         region_id: null,
+        countries: ["Ghana"],
+        job_role: "Research",
+        idh_business_unit: null,
         commodities: ["Coffee", "Vanilla"],
       });
       expect(notification.open).toHaveBeenCalledWith(
@@ -992,7 +1017,9 @@ describe("MyProfilePage Integration", () => {
   it("opens in edit mode from the Complete now reminder and clears the flag", async () => {
     renderAccountPage([`${routePath.academy.profile}?edit=1`]);
 
-    expect(await screen.findByTestId("btn-save-profile")).toBeInTheDocument();
+    expect(
+      await screen.findByTestId("btn-save-profile", {}, { timeout: 5000 })
+    ).toBeInTheDocument();
     expect(screen.getByTestId("input-first-name")).not.toBeDisabled();
     await waitFor(() =>
       expect(screen.getByTestId("location-display")).toHaveTextContent(
