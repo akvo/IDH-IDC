@@ -157,6 +157,7 @@ def seed_profile_dropdowns(
             opt = by_csv_id.get(csv_id)
             if opt:
                 prev_name = opt.name
+                prev_active = opt.is_active
                 changed = (
                     opt.name != item["name"]
                     or opt.order_index != item["order_index"]
@@ -165,7 +166,13 @@ def seed_profile_dropdowns(
                 opt.name = item["name"]
                 opt.order_index = item["order_index"]
                 opt.is_active = item["is_active"]
-                if changed:
+                if prev_active and not item["is_active"]:
+                    summary["deactivated"] += 1
+                    cat_summary["deactivated"] += 1
+                    cat_details["deactivated"].append(
+                        f"{csv_id}:{item['name']}"
+                    )
+                elif changed:
                     summary["updated"] += 1
                     cat_summary["updated"] += 1
                     label = (

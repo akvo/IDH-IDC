@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import "./user.scss";
 import { useNavigate, useParams } from "react-router-dom";
 import { ContentLayout } from "../../../components/layout";
@@ -105,23 +105,24 @@ const UserForm = () => {
   const companyOptions = UIState.useState((s) => s.companyOptions);
   const companyList = companyOptions;
 
-  const allBusinessUnitOptions = (window.master?.business_units || []).map(
-    (x) => ({
-      label: x.name,
-      value: x.id,
-    })
-  );
-  const activeBusinessUnitOptions = (window.master?.business_units || [])
-    .filter((x) => x.is_active !== false)
-    .map((x) => ({
+  const businessUnitOptions = useMemo(() => {
+    const rawUnits = window.master?.business_units || [];
+    const allOptions = rawUnits.map((x) => ({
       label: x.name,
       value: x.id,
     }));
-  const businessUnitOptions = getOptionsWithInactiveFallback(
-    activeBusinessUnitOptions,
-    allBusinessUnitOptions,
-    watchedBusinessUnits ?? initValues?.business_units
-  );
+    const activeOptions = rawUnits
+      .filter((x) => x.is_active !== false)
+      .map((x) => ({
+        label: x.name,
+        value: x.id,
+      }));
+    return getOptionsWithInactiveFallback(
+      activeOptions,
+      allOptions,
+      watchedBusinessUnits ?? initValues?.business_units
+    );
+  }, [watchedBusinessUnits, initValues?.business_units]);
   const roleOptions = transformToSelectOptions(
     userRole === "super_admin" ? allUserRole : nonAdminRole
   );

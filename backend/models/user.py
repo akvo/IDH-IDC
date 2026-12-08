@@ -76,7 +76,7 @@ def is_idh_staff(
     email: Optional[str], user_type: Optional["UserType"] = None
 ) -> bool:
     """Return True if user is IDH internal staff by user_type or email domain."""
-    if user_type == UserType.internal:
+    if user_type in (UserType.internal, UserType.internal.value):
         return True
     normalized = (email or "").strip().lower()
     return any(normalized.endswith(domain) for domain in IDH_EMAIL_DOMAINS)
@@ -633,13 +633,10 @@ class ChangePasswordRequest(BaseModel):
         return validate_password_strength(v)
 
 
-class UserRegisterAcademy(BaseModel):
-    fullname: Optional[str] = None
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
-    email: EmailStr
+class _ExtendedProfileBase(BaseModel):
+    """Shared profile fields and validators for registration & invitation."""
+
     password: str
-    company_name: str
     company_type: Optional[str] = None
     sector: Optional[str] = None
     region_id: Optional[int] = None
@@ -648,6 +645,44 @@ class UserRegisterAcademy(BaseModel):
     job_role: Optional[str] = Field(default=None, max_length=100)
     idh_business_unit: Optional[str] = Field(default=None, max_length=125)
     commodities: List[str] = Field(default_factory=list)
+
+    @field_validator("password")
+    @classmethod
+    def validate_password_complexity(cls, v: str) -> str:
+        return validate_password_strength(v)
+
+    @field_validator("company_type", "job_role")
+    @classmethod
+    def validate_company_type(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None:
+            v = v.strip()
+            if len(v) > 100:
+                raise ValueError("Field cannot exceed 100 characters")
+            return v if v else None
+        return v
+
+    @field_validator("idh_business_unit")
+    @classmethod
+    def validate_idh_business_unit(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None:
+            v = v.strip()
+            if len(v) > 125:
+                raise ValueError("IDH Business Unit cannot exceed 125 characters")
+            return v if v else None
+        return v
+
+    @field_validator("countries")
+    @classmethod
+    def sanitize_countries(cls, v: List[str]) -> List[str]:
+        return clean_string_list(v)
+
+
+class UserRegisterAcademy(_ExtendedProfileBase):
+    fullname: Optional[str] = None
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    email: EmailStr
+    company_name: str
 
     @field_validator("fullname")
     @classmethod
@@ -690,50 +725,11 @@ class UserRegisterAcademy(BaseModel):
             raise ValueError("Company name cannot exceed 255 characters")
         return v
 
-    @field_validator("password")
-    @classmethod
-    def validate_password_complexity(cls, v: str) -> str:
-        return validate_password_strength(v)
 
-    @field_validator("company_type", "job_role")
-    @classmethod
-    def validate_company_type(cls, v: Optional[str]) -> Optional[str]:
-        if v is not None:
-            v = v.strip()
-            if len(v) > 100:
-                raise ValueError("Field cannot exceed 100 characters")
-            return v if v else None
-        return v
-
-    @field_validator("idh_business_unit")
-    @classmethod
-    def validate_idh_business_unit(cls, v: Optional[str]) -> Optional[str]:
-        if v is not None:
-            v = v.strip()
-            if len(v) > 125:
-                raise ValueError("IDH Business Unit cannot exceed 125 characters")
-            return v if v else None
-        return v
-
-    @field_validator("countries")
-    @classmethod
-    def sanitize_countries(cls, v: List[str]) -> List[str]:
-        return clean_string_list(v)
-
-
-class CompleteInvitationRequest(BaseModel):
-    password: str
+class CompleteInvitationRequest(_ExtendedProfileBase):
     first_name: str
     last_name: str
     company_name: Optional[str] = None
-    company_type: Optional[str] = None
-    sector: Optional[str] = None
-    region_id: Optional[int] = None
-    region_name: Optional[str] = None
-    countries: List[str] = Field(default_factory=list)
-    job_role: Optional[str] = Field(default=None, max_length=100)
-    idh_business_unit: Optional[str] = Field(default=None, max_length=125)
-    commodities: List[str] = Field(default_factory=list)
 
     @field_validator("first_name", "last_name")
     @classmethod
@@ -744,36 +740,6 @@ class CompleteInvitationRequest(BaseModel):
         if len(v) > 125:
             raise ValueError("Name cannot exceed 125 characters")
         return v
-
-    @field_validator("password")
-    @classmethod
-    def validate_password_complexity(cls, v: str) -> str:
-        return validate_password_strength(v)
-
-    @field_validator("company_type", "job_role")
-    @classmethod
-    def validate_company_type(cls, v: Optional[str]) -> Optional[str]:
-        if v is not None:
-            v = v.strip()
-            if len(v) > 100:
-                raise ValueError("Field cannot exceed 100 characters")
-            return v if v else None
-        return v
-
-    @field_validator("idh_business_unit")
-    @classmethod
-    def validate_idh_business_unit(cls, v: Optional[str]) -> Optional[str]:
-        if v is not None:
-            v = v.strip()
-            if len(v) > 125:
-                raise ValueError("IDH Business Unit cannot exceed 125 characters")
-            return v if v else None
-        return v
-
-    @field_validator("countries")
-    @classmethod
-    def sanitize_countries(cls, v: List[str]) -> List[str]:
-        return clean_string_list(v)
 
 
 class CheckAcademyEmailResponse(BaseModel):
