@@ -139,7 +139,10 @@ export const PasswordField = () => {
 };
 
 // Free text, with existing companies offered as suggestions
-export const CompanyNameField = ({ label = "Company name*", companyNames }) => {
+export const CompanyNameField = ({
+  label = "Organisation name*",
+  companyNames,
+}) => {
   const companyOptions = useMemo(() => toOptions(companyNames), [companyNames]);
   return (
     <Form.Item
@@ -333,14 +336,16 @@ const ProfileFormFields = ({ companyNames = [] }) => {
       <div className="profile-form-grid">
         <CompanyNameField companyNames={companyNames} />
         <Form.Item
-          label="Company type*"
+          label="Organisation type*"
           name="company_type"
-          rules={[{ required: true, message: "Please select a company type" }]}
+          rules={[
+            { required: true, message: "Please select an organisation type" },
+          ]}
         >
           <Select
             size="large"
             showSearch
-            placeholder="Select a company type"
+            placeholder="Select an organisation type"
             options={companyTypeOptions}
             data-testid="select-company-type"
           />

@@ -64,7 +64,7 @@ const fillValidForm = async () => {
   type("input-email", " jane@coop.org ");
   type("input-password", "Password123!");
   type("input-company-name", "Coop Western");
-  await chooseOption("Company type*", "Cooperative / Farmer Organization");
+  await chooseOption("Organisation type*", "Cooperative / Farmer Organization");
   await chooseOption("Sector*", "Agriculture");
   await chooseOption("Primary region*", "West Africa");
   await chooseOption("Country*", "Ghana");
@@ -111,8 +111,8 @@ describe("Register (Academy self sign-up)", () => {
       "Last name*",
       "Email*",
       "Password*",
-      "Company name*",
-      "Company type*",
+      "Organisation name*",
+      "Organisation type*",
       "Sector*",
       "Primary region*",
       "Country*",
@@ -189,7 +189,7 @@ describe("Register (Academy self sign-up)", () => {
       "Please enter a valid email address",
       "The password doesn’t meet the rules",
       "Please enter your organisation",
-      "Please select a company type",
+      "Please select an organisation type",
       "Please select a sector",
       "Please select a primary region",
       "Please select at least one country",
@@ -331,7 +331,7 @@ describe("Register (Academy self sign-up)", () => {
     type("input-last-name", "User");
     type("input-password", "Password123!");
     type("input-company-name", "IDH");
-    await chooseOption("Company type*", "NGO");
+    await chooseOption("Organisation type*", "NGO");
     await chooseOption("Sector*", "Agriculture");
     await chooseOption("Primary region*", "Europe");
     await chooseOption("Country*", "Kenya");

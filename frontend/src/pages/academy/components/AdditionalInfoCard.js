@@ -1,15 +1,15 @@
 import React, { useMemo } from "react";
 import { Form, Input, Select } from "antd";
-import CommodityTagSelector from "./CommodityTagSelector";
+import MultiTagSelector from "./MultiTagSelector";
 import {
   PRESET_COMPANY_TYPES,
   PRESET_SECTORS,
   PRESET_REGIONS,
   PRESET_JOB_ROLES,
   PRESET_IDH_BUSINESS_UNITS,
+  commodityNameOptions,
   countryNameOptions,
   getOptionsWithFallback,
-  getOptionsWithInactiveFallback,
 } from "../../../store/static";
 
 export const ROLE_TOOLTIP =
@@ -28,7 +28,7 @@ export const formatRole = (role) =>
 
 const AdditionalInfoCard = ({
   isEditing = false,
-  companyPlaceholder = "Fill in your company or organisation",
+  companyPlaceholder = "Fill in your organisation name",
   currentValues = {},
   role = "",
   idhCompanyName = "",
@@ -65,23 +65,6 @@ const AdditionalInfoCard = ({
     [currentValues?.idh_business_unit]
   );
 
-  const countrySelectOptions = useMemo(() => {
-    const selectedCountries = Array.isArray(currentValues?.countries)
-      ? currentValues.countries
-      : [];
-    const fallbackCountryOptions = selectedCountries
-      .filter((item) => typeof item === "string" && item.trim())
-      .map((item) => {
-        const trimmed = item.trim();
-        return { label: trimmed, value: trimmed };
-      });
-    return getOptionsWithInactiveFallback(
-      countryNameOptions,
-      fallbackCountryOptions,
-      selectedCountries
-    );
-  }, [currentValues?.countries]);
-
   return (
     <div className="academy-account-card" data-testid="additional-info-card">
       <div className="academy-account-card__header">
@@ -94,12 +77,12 @@ const AdditionalInfoCard = ({
       <div className="academy-account-card__grid academy-account-card__grid--3">
         <Form.Item
           name="company_name"
-          label="Company/Organisation name"
+          label="Organisation name"
           rules={[
             {
               required: companyRequired,
               whitespace: true,
-              message: "Company/Organisation name is required",
+              message: "Organisation name is required",
             },
             { max: 255, message: "Max 255 characters" },
           ]}
@@ -155,15 +138,12 @@ const AdditionalInfoCard = ({
             },
           ]}
         >
-          <Select
-            mode="multiple"
-            allowClear
-            showSearch
-            optionFilterProp="label"
+          <MultiTagSelector
             disabled={!isEditing}
+            optionList={countryNameOptions}
             placeholder="Select countries"
-            data-testid="select-countries"
-            options={countrySelectOptions}
+            testId="select-countries"
+            tagTestIdPrefix="country-tag"
           />
         </Form.Item>
         <Form.Item
@@ -193,14 +173,20 @@ const AdditionalInfoCard = ({
             },
           ]}
         >
-          <CommodityTagSelector disabled={!isEditing} />
+          <MultiTagSelector
+            disabled={!isEditing}
+            optionList={commodityNameOptions}
+            placeholder="Select commodities"
+            testId="commodity-tag-selector"
+            tagTestIdPrefix="commodity-tag"
+          />
         </Form.Item>
-        <Form.Item name="company_type" label="Company type">
+        <Form.Item name="company_type" label="Organisation type">
           <Select
             allowClear
             showSearch
             disabled={!isEditing}
-            placeholder="Select company type"
+            placeholder="Select organisation type"
             data-testid="select-company-type"
             options={companyTypeOptions}
           />

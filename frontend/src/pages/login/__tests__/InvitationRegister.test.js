@@ -130,7 +130,7 @@ describe("InvitationRegister (IDC invited user)", () => {
     expect(api.get).toHaveBeenCalledWith(`user/invitation/${TOKEN}`);
     [
       "Name*",
-      "Organisation*",
+      "Organisation name*",
       "Sector*",
       "Primary region*",
       "Country*",
@@ -141,9 +141,9 @@ describe("InvitationRegister (IDC invited user)", () => {
       expect(screen.getByLabelText(label)).toBeInTheDocument();
     });
     expect(screen.queryByTestId("select-idh-business-unit")).toBeNull();
-    // The email comes from the invitation and company type is not asked
+    // The email comes from the invitation and organisation type is not asked
     expect(screen.queryByTestId("input-email")).toBeNull();
-    expect(screen.queryByLabelText("Company type*")).toBeNull();
+    expect(screen.queryByLabelText("Organisation type*")).toBeNull();
     expect(screen.queryByTestId("checkbox-data-security")).toBeNull();
   });
 

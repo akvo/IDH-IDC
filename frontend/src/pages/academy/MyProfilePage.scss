@@ -313,8 +313,8 @@
     }
   }
 
-  // Commodity multi-select: selected commodities as tags (Figma 13017:14627)
-  .commodity-tag-selector.ant-select {
+  // Multi-select tag inputs (Country & Commodities): selected items as tags (Figma 13017:14627)
+  .multi-tag-selector.ant-select {
     width: 100%;
 
     .ant-select-selector {
@@ -322,7 +322,7 @@
       padding: 2px 8px;
     }
 
-    .commodity-tag {
+    .multi-tag {
       display: inline-flex;
       align-items: center;
       gap: 4px;

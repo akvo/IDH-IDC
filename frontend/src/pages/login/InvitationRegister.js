@@ -175,7 +175,10 @@ const InvitationRegister = () => {
             data-testid="input-fullname"
           />
         </Form.Item>
-        <CompanyNameField label="Organisation*" companyNames={companyNames} />
+        <CompanyNameField
+          label="Organisation name*"
+          companyNames={companyNames}
+        />
         <div className="profile-form-grid">
           <SectorField />
           <RegionField />

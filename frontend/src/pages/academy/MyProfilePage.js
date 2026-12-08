@@ -183,7 +183,7 @@ const MyProfilePage = () => {
       profile?.company_name ||
       userState?.company_name ||
       userState?.user_profile?.company_name ||
-      "Fill in your company or organisation"
+      "Fill in your organisation name"
     );
   }, [
     profile?.company_name,
@@ -438,7 +438,7 @@ const MyProfilePage = () => {
                 <Skeleton.Input active block />
               </div>
               <div className="academy-account-card__commodities">
-                <div className="commodity-tag-selector">
+                <div className="multi-tag-selector">
                   <Skeleton.Button active size="small" />
                   <Skeleton.Button active size="small" />
                   <Skeleton.Button active size="small" />

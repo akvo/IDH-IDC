@@ -15,7 +15,8 @@ import MyProfilePage from "../MyProfilePage";
 import AccountHeroBanner from "../components/AccountHeroBanner";
 import PersonalInfoCard from "../components/PersonalInfoCard";
 import AdditionalInfoCard from "../components/AdditionalInfoCard";
-import CommodityTagSelector from "../components/CommodityTagSelector";
+import MultiTagSelector from "../components/MultiTagSelector";
+import { commodityNameOptions } from "../../../store/static";
 import SettingsLinkCard from "../components/SettingsLinkCard";
 import { getProfileAlertStorageKey } from "../../../components/profile";
 import { routePath } from "../../../components/route";
@@ -331,9 +332,21 @@ describe("AdditionalInfoCard", () => {
     expect(screen.getByTestId("input-company-name")).toBeDisabled();
     expect(screen.getByTestId("input-company-name")).toHaveAttribute(
       "placeholder",
-      "Fill in your company or organisation"
+      "Fill in your organisation name"
     );
+    expect(screen.getByLabelText("Organisation name")).toBeInTheDocument();
+    expect(screen.getByLabelText("Organisation type")).toBeInTheDocument();
     expect(screen.queryByTestId("input-idh-company")).not.toBeInTheDocument();
+  });
+
+  it("renders Country using checkbox tag selector", () => {
+    render(
+      <FormWrapper isEditing={true} currentValues={{ countries: ["Ghana"] }} />
+    );
+    expect(screen.getByTestId("select-countries")).toHaveClass(
+      "multi-tag-selector"
+    );
+    expect(screen.getByTestId("country-tag-Ghana")).toHaveTextContent("Ghana");
   });
 
   it("shows the account role read-only, even while editing", () => {
@@ -362,69 +375,108 @@ describe("AdditionalInfoCard", () => {
   });
 });
 
-describe("CommodityTagSelector", () => {
+describe("MultiTagSelector", () => {
   it("renders tags in view mode without close icons", () => {
     const { container } = render(
-      <CommodityTagSelector value={["Coffee", "Cocoa"]} disabled={true} />
+      <MultiTagSelector
+        optionList={commodityNameOptions}
+        value={["Coffee", "Cocoa"]}
+        disabled={true}
+      />
     );
 
-    expect(screen.getByTestId("commodity-tag-Coffee")).toHaveTextContent(
-      "Coffee"
-    );
-    expect(screen.getByTestId("commodity-tag-Cocoa")).toHaveTextContent(
-      "Cocoa"
-    );
+    expect(screen.getByTestId("multi-tag-Coffee")).toHaveTextContent("Coffee");
+    expect(screen.getByTestId("multi-tag-Cocoa")).toHaveTextContent("Cocoa");
     expect(container.querySelectorAll(".ant-tag-close-icon")).toHaveLength(0);
   });
 
-  it("removes a commodity with the tag's close icon", () => {
+  it("removes a tag with its close icon", () => {
     const onChange = jest.fn();
     render(
-      <CommodityTagSelector value={["Coffee", "Rice"]} onChange={onChange} />
+      <MultiTagSelector
+        optionList={commodityNameOptions}
+        value={["Coffee", "Rice"]}
+        onChange={onChange}
+      />
     );
 
     fireEvent.click(
       screen
-        .getByTestId("commodity-tag-Coffee")
+        .getByTestId("multi-tag-Coffee")
         .querySelector(".ant-tag-close-icon")
     );
     expect(onChange).toHaveBeenCalledWith(["Rice"], expect.anything());
   });
 
-  it("lists the commodities with a checkbox each, checked when selected", () => {
-    render(<CommodityTagSelector value={["Cocoa"]} onChange={jest.fn()} />);
-    openSelect("commodity-tag-selector");
+  it("lists options with a checkbox each, checked when selected", () => {
+    render(
+      <MultiTagSelector
+        optionList={commodityNameOptions}
+        value={["Cocoa"]}
+        onChange={jest.fn()}
+      />
+    );
+    openSelect("multi-tag-selector");
 
     const checkboxes = document.querySelectorAll(
-      ".commodity-tag-selector-dropdown .ant-checkbox-input"
+      ".multi-tag-selector-dropdown .ant-checkbox-input"
     );
     expect(checkboxes).toHaveLength(4);
     const cocoa = screen.getByText("Cocoa", {
-      selector: ".commodity-tag-selector-dropdown .ant-checkbox + span",
+      selector: ".multi-tag-selector-dropdown .ant-checkbox + span",
     });
     expect(cocoa.parentElement.querySelector("input")).toBeChecked();
   });
 
-  it("adds a commodity when its option is clicked", () => {
+  it("adds an option when clicked", () => {
     const onChange = jest.fn();
-    render(<CommodityTagSelector value={["Cocoa"]} onChange={onChange} />);
-    openSelect("commodity-tag-selector");
+    render(
+      <MultiTagSelector
+        optionList={commodityNameOptions}
+        value={["Cocoa"]}
+        onChange={onChange}
+      />
+    );
+    openSelect("multi-tag-selector");
 
     fireEvent.click(
       screen.getByText("Rice", {
-        selector: ".commodity-tag-selector-dropdown .ant-checkbox + span",
+        selector: ".multi-tag-selector-dropdown .ant-checkbox + span",
       })
     );
     expect(onChange).toHaveBeenCalledWith(["Cocoa", "Rice"], expect.anything());
   });
 
-  it("keeps a saved commodity that is not in the list", () => {
-    render(<CommodityTagSelector value={["Saffron"]} onChange={jest.fn()} />);
-    expect(screen.getByTestId("commodity-tag-Saffron")).toBeInTheDocument();
-    openSelect("commodity-tag-selector");
+  it("keeps a saved value that is not in the list", () => {
+    render(
+      <MultiTagSelector
+        optionList={commodityNameOptions}
+        value={["Saffron"]}
+        onChange={jest.fn()}
+      />
+    );
+    expect(screen.getByTestId("multi-tag-Saffron")).toBeInTheDocument();
+    openSelect("multi-tag-selector");
     expect(
       screen.getByText("Saffron", {
-        selector: ".commodity-tag-selector-dropdown .ant-checkbox + span",
+        selector: ".multi-tag-selector-dropdown .ant-checkbox + span",
+      })
+    ).toBeInTheDocument();
+  });
+
+  it("handles non-array optionList gracefully while preserving saved tags", () => {
+    render(
+      <MultiTagSelector
+        optionList={null}
+        value={["Saffron"]}
+        onChange={jest.fn()}
+      />
+    );
+    expect(screen.getByTestId("multi-tag-Saffron")).toBeInTheDocument();
+    openSelect("multi-tag-selector");
+    expect(
+      screen.getByText("Saffron", {
+        selector: ".multi-tag-selector-dropdown .ant-checkbox + span",
       })
     ).toBeInTheDocument();
   });
@@ -793,7 +845,7 @@ describe("MyProfilePage Integration", () => {
     openSelect("commodity-tag-selector");
     fireEvent.click(
       screen.getByText("Vanilla", {
-        selector: ".commodity-tag-selector-dropdown .ant-checkbox + span",
+        selector: ".multi-tag-selector-dropdown .ant-checkbox + span",
       })
     );
 
