@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api } from "../../lib";
+import api from "../../lib/api";
 
 export const getErrorDetail = (err, fallback) => {
   const detail = err?.response?.data?.detail;
@@ -35,20 +35,50 @@ export const toProfilePayload = (values) =>
     return payload;
   }, {});
 
+// Ensure "IDH" is always offered in Organisation name autocomplete even if
+// the IDC `company` table does not have an "IDH" row, and deduplicate entries.
+export const ensureIdhCompanyOption = (names = []) => {
+  const seen = new Set();
+  const list = [];
+  const append = (raw) => {
+    if (typeof raw !== "string") {
+      return;
+    }
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      return;
+    }
+    const key = trimmed.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      list.push(trimmed);
+    }
+  };
+  (Array.isArray(names) ? names : []).forEach(append);
+  append("IDH");
+  return list;
+};
+
 // Existing company names, suggested in the free-text Organisation field
 export const useCompanyNames = () => {
-  const [companyNames, setCompanyNames] = useState([]);
+  const [companyNames, setCompanyNames] = useState(() =>
+    ensureIdhCompanyOption([])
+  );
   useEffect(() => {
     let active = true;
-    api
-      .get("company/options")
-      .then(({ data }) => {
-        if (active && Array.isArray(data)) {
-          setCompanyNames(data.map((company) => company.label));
-        }
-      })
-      // Suggestions are optional; the field still accepts any text
-      .catch(() => {});
+    const request = api?.get?.("company/options");
+    if (request && typeof request.then === "function") {
+      request
+        .then(({ data } = {}) => {
+          if (active && Array.isArray(data)) {
+            setCompanyNames(
+              ensureIdhCompanyOption(data.map((company) => company.label))
+            );
+          }
+        })
+        // Suggestions still include "IDH" if the endpoint fails
+        .catch(() => {});
+    }
     return () => {
       active = false;
     };

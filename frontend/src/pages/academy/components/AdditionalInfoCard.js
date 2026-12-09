@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { Form, Input, Select } from "antd";
+import { AutoComplete, Form, Input, Select } from "antd";
 import MultiTagSelector from "./MultiTagSelector";
 import {
   PRESET_COMPANY_TYPES,
@@ -26,9 +26,15 @@ export const formatRole = (role) =>
         .join(" ")
     : "";
 
+const matchesCompanySearch = (inputValue, option) =>
+  String(option?.value || "")
+    .toLowerCase()
+    .includes(String(inputValue || "").toLowerCase());
+
 const AdditionalInfoCard = ({
   isEditing = false,
   companyPlaceholder = "Fill in your organisation name",
+  companyNames = [],
   currentValues = {},
   role = "",
   idhCompanyName = "",
@@ -54,6 +60,14 @@ const AdditionalInfoCard = ({
   const jobRoleOptions = useMemo(
     () => getOptionsWithFallback(PRESET_JOB_ROLES, currentValues?.job_role),
     [currentValues?.job_role]
+  );
+
+  const companyOptions = useMemo(
+    () =>
+      (Array.isArray(companyNames) ? companyNames : []).map((name) => ({
+        value: name,
+      })),
+    [companyNames]
   );
 
   const idhBusinessUnitOptions = useMemo(
@@ -87,12 +101,17 @@ const AdditionalInfoCard = ({
             { max: 255, message: "Max 255 characters" },
           ]}
         >
-          <Input
-            maxLength={255}
+          <AutoComplete
+            options={companyOptions}
+            filterOption={matchesCompanySearch}
             disabled={!isEditing}
-            placeholder={companyPlaceholder}
-            data-testid="input-company-name"
-          />
+          >
+            <Input
+              disabled={!isEditing}
+              placeholder={companyPlaceholder}
+              data-testid="input-company-name"
+            />
+          </AutoComplete>
         </Form.Item>
         <Form.Item label="Account role" tooltip={ROLE_TOOLTIP}>
           <Input disabled value={formatRole(role)} data-testid="input-role" />

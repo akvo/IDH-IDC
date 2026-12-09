@@ -241,6 +241,7 @@ export const PRESET_IDH_BUSINESS_UNITS = resolveMasterList(
 );
 
 export const IDH_EMAIL_DOMAINS = ["@idhtrade.org", "@idh.org"];
+export const IDH_ORGANISATION_NAMES = ["idh"];
 
 export const isIdhEmail = (email) => {
   if (typeof email !== "string") {
@@ -249,6 +250,22 @@ export const isIdhEmail = (email) => {
   const normalized = email.trim().toLowerCase();
   return IDH_EMAIL_DOMAINS.some((domain) => normalized.endsWith(domain));
 };
+
+// Exact (trimmed, case-insensitive) match so partner orgs like "IDH Partner"
+// or "Siddharth" do not trigger IDH Business Unit selection.
+export const isIdhOrganisation = (companyName) => {
+  if (typeof companyName !== "string") {
+    return false;
+  }
+  return IDH_ORGANISATION_NAMES.includes(companyName.trim().toLowerCase());
+};
+
+export const isIdhLearner = ({
+  email = "",
+  internalUser = false,
+  companyName = "",
+} = {}) =>
+  Boolean(internalUser || isIdhEmail(email) || isIdhOrganisation(companyName));
 
 // Select options for a preset list. A saved value outside the presets is
 // prepended so it still shows as selected.

@@ -267,6 +267,40 @@ describe("InvitationRegister (IDC invited user)", () => {
     );
   });
 
+  it("shows IDH Business Unit for external invitees when Organisation name is IDH", async () => {
+    renderComponent();
+    await waitForInvitation();
+    expect(screen.queryByTestId("select-idh-business-unit")).toBeNull();
+
+    fireEvent.change(screen.getByTestId("input-company-name"), {
+      target: { value: "IDH" },
+    });
+    expect(
+      await screen.findByTestId("select-idh-business-unit")
+    ).toBeInTheDocument();
+
+    await chooseOption("IDH Business Unit", "Climate & Nature");
+    await chooseOption("Sector*", "Agriculture");
+    await chooseOption("Primary region*", "West Africa");
+    await chooseOption("Country*", "Ghana");
+    await chooseOption("Role*", "Research");
+    await chooseOption("Main commodity(ies)*", "Cocoa");
+    fireEvent.change(screen.getByTestId("input-password"), {
+      target: { value: "Password123!" },
+    });
+    submit();
+
+    await waitFor(() =>
+      expect(api.post).toHaveBeenCalledWith(
+        `user/complete-invitation/${TOKEN}`,
+        expect.objectContaining({
+          company_name: "IDH",
+          idh_business_unit: "Climate & Nature",
+        })
+      )
+    );
+  });
+
   it("switches to the expired message when the token dies before submit", async () => {
     api.post.mockRejectedValueOnce({ response: { status: 404 } });
     renderComponent();

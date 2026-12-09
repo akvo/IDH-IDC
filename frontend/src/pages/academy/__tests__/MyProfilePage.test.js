@@ -10,6 +10,7 @@ import {
 import { MemoryRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Form, notification } from "antd";
 import UserState, { defaultUserState } from "../../../store/user";
+import api from "../../../lib/api";
 import academyService from "../services/academy";
 import MyProfilePage from "../MyProfilePage";
 import AccountHeroBanner from "../components/AccountHeroBanner";
@@ -21,6 +22,10 @@ import SettingsLinkCard from "../components/SettingsLinkCard";
 import { getProfileAlertStorageKey } from "../../../components/profile";
 import { routePath } from "../../../components/route";
 import ProfileSavedToast from "../../../components/common/ProfileSavedToast";
+
+jest.mock("../../../lib/api", () => ({
+  get: jest.fn(() => Promise.resolve({ data: [{ label: "Olam", value: 1 }] })),
+}));
 
 jest.mock("../services/academy", () => ({
   __esModule: true,
@@ -499,6 +504,7 @@ describe("MyProfilePage Integration", () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    api.get.mockResolvedValue({ data: [{ label: "Olam", value: 1 }] });
     act(() => {
       UserState.update(() => ({
         ...defaultUserState,
@@ -1078,6 +1084,82 @@ describe("MyProfilePage Integration", () => {
         /^\/academy\/profile$/
       )
     );
+  });
+
+  it("suggests IDH in Organisation autocomplete, shows IDH Business Unit for IDH, and clears it when switched away", async () => {
+    academyService.updateProfile.mockResolvedValueOnce({
+      ...mockProfile,
+      company_name: "IDH",
+      idh_business_unit: "Cocoa",
+    });
+
+    renderAccountPage();
+    await waitFor(() => {
+      expect(screen.getByTestId("btn-edit-profile")).toBeInTheDocument();
+    });
+    expect(
+      screen.queryByTestId("select-idh-business-unit")
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("btn-edit-profile"));
+
+    const orgInput = screen.getByTestId("input-company-name");
+    fireEvent.focus(orgInput);
+    fireEvent.change(orgInput, { target: { value: "IDH" } });
+
+    expect(
+      await screen.findByText("IDH", {
+        selector: ".ant-select-item-option-content",
+      })
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByTestId("select-idh-business-unit")
+    ).toBeInTheDocument();
+
+    openSelect("select-idh-business-unit");
+    fireEvent.click(
+      await screen.findByText("Cocoa", {
+        selector: ".ant-select-item-option-content",
+      })
+    );
+
+    // Save with company_name="IDH" -> idh_business_unit persisted
+    fireEvent.click(screen.getByTestId("btn-save-profile"));
+    await waitFor(() => {
+      expect(academyService.updateProfile).toHaveBeenCalledWith(
+        expect.objectContaining({
+          company_name: "IDH",
+          idh_business_unit: "Cocoa",
+        })
+      );
+    });
+
+    // Switch Organisation name to "Olam" -> IDH Business Unit hides and clears
+    academyService.updateProfile.mockResolvedValueOnce({
+      ...mockProfile,
+      company_name: "Olam",
+      idh_business_unit: null,
+    });
+    fireEvent.click(await screen.findByTestId("btn-edit-profile"));
+    fireEvent.change(screen.getByTestId("input-company-name"), {
+      target: { value: "Olam" },
+    });
+
+    await waitFor(() => {
+      expect(
+        screen.queryByTestId("select-idh-business-unit")
+      ).not.toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByTestId("btn-save-profile"));
+    await waitFor(() => {
+      expect(academyService.updateProfile).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          company_name: "Olam",
+          idh_business_unit: null,
+        })
+      );
+    });
   });
 });
 

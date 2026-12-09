@@ -121,6 +121,42 @@ describe("store/static profile presets and legacy fallbacks", () => {
     expect(staticModule.isIdhEmail("partner@notidhtrade.org")).toBe(false);
     expect(staticModule.isIdhEmail("partner@example.com")).toBe(false);
     expect(staticModule.isIdhEmail(null)).toBe(false);
+
+    expect(staticModule.isIdhOrganisation("IDH")).toBe(true);
+    expect(staticModule.isIdhOrganisation("  idh ")).toBe(true);
+    expect(staticModule.isIdhOrganisation("Siddharth Farms")).toBe(false);
+    expect(staticModule.isIdhOrganisation("IDH Partner")).toBe(false);
+    expect(staticModule.isIdhOrganisation("Olam")).toBe(false);
+    expect(staticModule.isIdhOrganisation(null)).toBe(false);
+
+    expect(
+      staticModule.isIdhLearner({
+        email: "ext@coop.org",
+        internalUser: false,
+        companyName: "IDH",
+      })
+    ).toBe(true);
+    expect(
+      staticModule.isIdhLearner({
+        email: "ext@coop.org",
+        internalUser: false,
+        companyName: "IDH Partner",
+      })
+    ).toBe(false);
+    expect(
+      staticModule.isIdhLearner({
+        email: "staff@idhtrade.org",
+        internalUser: false,
+        companyName: "Olam",
+      })
+    ).toBe(true);
+    expect(
+      staticModule.isIdhLearner({
+        email: "ext@coop.org",
+        internalUser: true,
+        companyName: "Olam",
+      })
+    ).toBe(true);
   });
 
   it("includes inactive selected values without duplicates via getOptionsWithInactiveFallback", () => {

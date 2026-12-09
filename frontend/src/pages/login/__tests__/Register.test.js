@@ -156,6 +156,14 @@ describe("Register (Academy self sign-up)", () => {
         selector: ".ant-select-item-option-content",
       })
     ).toBeNull();
+
+    // "IDH" is always offered in autocomplete even when /company/options omits it
+    type("input-company-name", "idh");
+    expect(
+      await screen.findByText("IDH", {
+        selector: ".ant-select-item-option-content",
+      })
+    ).toBeInTheDocument();
   });
 
   it("updates the password hint as the user types", async () => {
@@ -346,6 +354,47 @@ describe("Register (Academy self sign-up)", () => {
         "user/register-academy",
         expect.objectContaining({
           email: "staff@idhtrade.org",
+          idh_business_unit: "Climate & Nature",
+        })
+      )
+    );
+  });
+
+  it("shows IDH Business Unit for external emails when Organisation name is exact IDH", async () => {
+    await renderComponent();
+    type("input-email", "learner@gmail.com");
+    expect(screen.queryByTestId("select-idh-business-unit")).toBeNull();
+
+    // Prefix/partial partner names must not trigger IDH Business Unit
+    type("input-company-name", "IDH Partner");
+    await settle();
+    expect(screen.queryByTestId("select-idh-business-unit")).toBeNull();
+
+    // Exact "IDH" unlocks IDH Business Unit and includes it on submit
+    type("input-company-name", "IDH");
+    expect(
+      await screen.findByTestId("select-idh-business-unit")
+    ).toBeInTheDocument();
+
+    type("input-first-name", "External");
+    type("input-last-name", "Learner");
+    type("input-password", "Password123!");
+    await chooseOption("Organisation type*", "NGO");
+    await chooseOption("Sector*", "Agriculture");
+    await chooseOption("Primary region*", "Europe");
+    await chooseOption("Country*", "Kenya");
+    await chooseOption("Role*", "Research");
+    await chooseOption("IDH Business Unit", "Climate & Nature");
+    await chooseOption("Main commodity(ies)*", "Cocoa");
+    fireEvent.click(screen.getByTestId("checkbox-data-security"));
+    submit();
+
+    await waitFor(() =>
+      expect(api.post).toHaveBeenCalledWith(
+        "user/register-academy",
+        expect.objectContaining({
+          email: "learner@gmail.com",
+          company_name: "IDH",
           idh_business_unit: "Climate & Nature",
         })
       )

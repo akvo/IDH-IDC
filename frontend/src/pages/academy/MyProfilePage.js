@@ -8,12 +8,13 @@ import React, {
 import { useLocation, useSearchParams } from "react-router-dom";
 import { Form, Button, Skeleton, Result, Alert } from "antd";
 import UserState, { syncUserState } from "../../store/user";
-import { isIdhEmail } from "../../store/static";
+import { isIdhLearner, isIdhOrganisation } from "../../store/static";
 import academyService, {
   academyClient,
   isRequestCancelled,
 } from "./services/academy";
 import { getUserInitials } from "./utils";
+import { useCompanyNames } from "../login/utils";
 import { routePath } from "../../components/route";
 import {
   getProfileAlertStorageKey,
@@ -60,9 +61,7 @@ const MyProfilePage = () => {
     tools.includes("idc") && userState?.company
       ? userState?.company_name || ""
       : "";
-  const isIdhUser = Boolean(
-    userState?.internal_user || isIdhEmail(userState?.email)
-  );
+  const companyNames = useCompanyNames();
 
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -147,6 +146,19 @@ const MyProfilePage = () => {
   }, [form, userState?.email]);
 
   const formValues = Form.useWatch([], form) || {};
+  const watchedCompanyName = formValues.company_name ?? profile?.company_name;
+  const isIdhUser =
+    isIdhLearner({
+      email: userState?.email,
+      internalUser: userState?.internal_user,
+      companyName: watchedCompanyName,
+    }) || isIdhOrganisation(idhCompanyName);
+
+  useEffect(() => {
+    if (isEditing && !isIdhUser) {
+      form.setFieldValue("idh_business_unit", null);
+    }
+  }, [isEditing, isIdhUser, form]);
 
   const displayFirstName = isEditing
     ? formValues.first_name ?? profile?.first_name
@@ -521,6 +533,7 @@ const MyProfilePage = () => {
           <AdditionalInfoCard
             isEditing={isEditing}
             companyPlaceholder={companyPlaceholder}
+            companyNames={companyNames}
             currentValues={formValues}
             role={userState?.role}
             idhCompanyName={idhCompanyName}

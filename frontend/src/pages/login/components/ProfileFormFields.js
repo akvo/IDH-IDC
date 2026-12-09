@@ -12,7 +12,7 @@ import {
   PRESET_IDH_BUSINESS_UNITS,
   commodityNameOptions,
   countryNameOptions,
-  isIdhEmail,
+  isIdhLearner,
 } from "../../../store/static";
 
 const toOptions = (items) =>
@@ -297,7 +297,11 @@ export const CommoditiesField = () => (
 const ProfileFormFields = ({ companyNames = [] }) => {
   const form = Form.useFormInstance();
   const watchedEmail = Form.useWatch("email", form);
-  const isIdhUser = isIdhEmail(watchedEmail);
+  const watchedCompanyName = Form.useWatch("company_name", form);
+  const isIdhUser = isIdhLearner({
+    email: watchedEmail,
+    companyName: watchedCompanyName,
+  });
 
   return (
     <>

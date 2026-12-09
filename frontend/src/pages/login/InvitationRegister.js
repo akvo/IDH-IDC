@@ -16,7 +16,7 @@ import {
   RegionField,
   SectorField,
 } from "./components/ProfileFormFields";
-import { isIdhEmail } from "../../store/static";
+import { isIdhLearner } from "../../store/static";
 import { getErrorDetail, toProfilePayload, useCompanyNames } from "./utils";
 
 // The design asks for one name, the backend stores first and last name
@@ -75,7 +75,12 @@ const InvitationRegister = () => {
   const [inviteeEmail, setInviteeEmail] = useState("");
   const [isInternalInvitee, setIsInternalInvitee] = useState(false);
   const companyNames = useCompanyNames();
-  const isIdhUser = isInternalInvitee || isIdhEmail(inviteeEmail);
+  const watchedCompanyName = Form.useWatch("company_name", form);
+  const isIdhUser = isIdhLearner({
+    email: inviteeEmail,
+    internalUser: isInternalInvitee,
+    companyName: watchedCompanyName,
+  });
 
   useEffect(() => {
     let active = true;
@@ -105,7 +110,13 @@ const InvitationRegister = () => {
       ...toProfilePayload(values),
       ...splitFullname(values.fullname),
     };
-    if (!isIdhUser) {
+    if (
+      !isIdhLearner({
+        email: inviteeEmail,
+        internalUser: isInternalInvitee,
+        companyName: payload.company_name,
+      })
+    ) {
       delete payload.idh_business_unit;
     }
     setSaving(true);
