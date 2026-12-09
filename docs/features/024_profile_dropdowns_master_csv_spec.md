@@ -24,7 +24,7 @@ Incorporates partner (IDH / Jildemarie Brouwer) email feedback and master dropdo
 - **Who**:
   - *IDH Knowledge / Platform Managers*: Maintaining the 4 `profile_*.csv` templates, `business_unit.csv`, and `commodities.csv` via clean CSV updates without editing code or breaking existing IDC cases/permissions.
   - *IDH Platform Administrators*: Matching Academy learners' self-reported organisations to official IDC `Company` records on both Add User and Edit User.
-  - *IDH Internal Staff Learners (`@idhtrade.org`, `@idh.org`, or `user_type == "internal"`)*: Optionally selecting their **IDH Business Unit** during registration, invitation completion, or profile editing.
+  - *IDH Internal Staff Learners (`@idhtrade.org`, `@idh.org`, `user_type == "internal"`, or self-reported `Organisation name == "IDH"` exact case-insensitive)*: Optionally selecting their **IDH Business Unit** during registration, invitation completion, or profile editing.
   - *External Academy Learners & IDC Invitees*: Completing mandatory profile fields (**Organisation name**, **Organisation type**, **Sector**, **Primary region**, **Country**, **Main commodity(ies)**, **Job role**) with **IDH Business Unit** hidden and rejected server-side.
 - **What**:
   1. **4 Master Profile CSVs + Updated `business_unit.csv` & `commodities.csv`** under `backend/source/master/`:
@@ -65,7 +65,7 @@ Incorporates partner (IDH / Jildemarie Brouwer) email feedback and master dropdo
 | **Profile Dropdown Option** | `ProfileDropdownOption` (`profile_dropdown_option` table) | Master lookup options for `category` ∈ `{"region", "sector", "company_type", "job_role"}`. |
 | **Profile Country** | `UserProfile.countries` (`JSONB`, from `countries.csv`) | Multi-select country names (`209` countries from IDC); **never** filtered by `region_name`. |
 | **Job Role vs. System Role** | `UserProfile.job_role` vs. `User.role` | Functional role (`Sustainability / Impact`, `Finance`, etc.) vs. RBAC permission role (`super_admin`, `admin`, `user`). Never conflate. |
-| **IDH Staff Learner** | `is_idh_staff(email, user_type)` | `user_type == "internal"` OR email ends with `@idhtrade.org` or `@idh.org` (case-insensitive). Only IDH staff may view/persist `idh_business_unit`. |
+| **IDH Staff Learner** | `is_idh_staff(email, user_type, company_name)` / `isIdhLearner(...)` | `user_type == "internal"` OR email ends with `@idhtrade.org` or `@idh.org` OR exact trimmed case-insensitive `company_name == "IDH"` (never grants RBAC permissions; controls only `idh_business_unit` profile eligibility). |
 | **Self-Reported Organisation** | `UserProfile.company_name` (`academy_company` in Admin DTOs) | Free-text string typed by the user on sign-up/profile; **never** creates rows in `company`. |
 | **Official IDC Company** | `Company` (`company` table, `User.company` FK) | Tenant entity owning IDC cases and permissions, linked exclusively by IDH Admins. |
 
@@ -217,23 +217,33 @@ sequenceDiagram
     - `profile_job_roles: string[]`
 
 ### 4.4 API Routes, Validation & Security Guards
-- **IDH Staff Helper (`backend/models/user.py` or `backend/utils/auth_helpers.py`)**:
+- **IDH Staff Helper (`backend/models/user.py`)**:
   ```python
   IDH_EMAIL_DOMAINS = ("@idhtrade.org", "@idh.org")
+  IDH_ORGANISATION_NAMES = ("idh",)
 
-  def is_idh_staff(email: Optional[str], user_type: Optional[UserType] = None) -> bool:
-      if user_type == UserType.internal:
+  def is_idh_organisation(company_name: Optional[str]) -> bool:
+      return (company_name or "").strip().lower() in IDH_ORGANISATION_NAMES
+
+  def is_idh_staff(
+      email: Optional[str],
+      user_type: Optional[UserType] = None,
+      company_name: Optional[str] = None,
+  ) -> bool:
+      if user_type in (UserType.internal, UserType.internal.value):
           return True
       normalized = (email or "").strip().lower()
-      return any(normalized.endswith(domain) for domain in IDH_EMAIL_DOMAINS)
+      if any(normalized.endswith(domain) for domain in IDH_EMAIL_DOMAINS):
+          return True
+      return is_idh_organisation(company_name)
   ```
-- **Registration & Invitation (`backend/models/user.py`, `backend/routes/user.py`)**:
+- **Registration & Invitation (`backend/models/user.py`, `frontend/src/pages/login/`, `backend/routes/user.py`)**:
   - Extend `UserRegisterAcademy` and invitation profile completion payload with:
     - `countries: List[str]` (stripped, deduplicated)
     - `job_role: Optional[str]` (stripped, max 100)
-    - `idh_business_unit: Optional[str]` (accepted/stored **only** if `is_idh_staff(email, user_type)` is `True`; forced to `None` otherwise `[SEC]`).
+    - `idh_business_unit: Optional[str]` (accepted/stored **only** if `is_idh_staff(email, user_type, company_name=profile.company_name)` is `True`; forced to `None` otherwise `[SEC]`).
 - **Profile Update (`PUT /academy/profile` in `backend/db/academy/crud_profile.py`)**:
-  - Persist cleaned `countries` (stripped, deduplicated list), `job_role`, and `idh_business_unit` (forced to `None` / cleared if `not is_idh_staff(user.email, user.user_type)` `[SEC]`).
+  - Persist cleaned `countries` (stripped, deduplicated list), `job_role`, and `idh_business_unit` (forced to `None` / cleared if `not is_idh_staff(user.email, user.user_type, company_name=profile.company_name)` `[SEC]`).
 - **Admin User Detail (`GET /user/{user_id}` in `backend/models/user.py`)**:
   - Add `academy_company: Optional[str]` to `UserDetailDict` and `User.to_user_detail` populated from `self.profile.company_name if (hasattr(self, "profile") and self.profile) else None`.
 
@@ -249,7 +259,8 @@ sequenceDiagram
   - Keep full `commodities` array for legacy Case label lookup, derive `activeCommodities = commodities.filter((c) => c.is_active !== false)`, and update `focusCommodityOptions`, `commodityOptions`, and sorted unique `commodityNameOptions` to use `activeCommodities` (so Profile `"Main commodity(ies)"` and IDC Create Case share one single source of truth)
   - Export `getOptionsWithInactiveFallback(activeOptions, allOptions, selectedValues)` returning `activeOptions` plus any inactive option whose `value` is in `selectedValues` (used by `UserForm.js` for legacy inactive `business_units` and `CaseForm.js` for legacy inactive `commodities` when editing historical records)
   - `countryNameOptions` (from `window.master?.countries`, unique sorted country names `{ label, value }`)
-- Export `isIdhEmail(email)` checking `@idhtrade.org` / `@idh.org` (case-insensitive) for live form conditional visibility.
+- Export `isIdhEmail(email)`, `isIdhOrganisation(companyName)` (exact trimmed case-insensitive `"IDH"` match), and `isIdhLearner({ email, internalUser, companyName })` for live form conditional visibility across Sign-up, Invitation, and My Profile.
+- Update `useCompanyNames()` (`ensureIdhCompanyOption`) in `frontend/src/pages/login/utils.js` so `"IDH"` is always included in Organisation name `AutoComplete` suggestions (even if missing from `/company/options`).
 
 ### 5.2 Registration, Invitation & Profile Forms
 - **Sign-Up & Invitation (`frontend/src/pages/login/components/ProfileFormFields.js`, `frontend/src/pages/login/utils.js`, `frontend/src/pages/login/InvitationRegister.js`)**:
@@ -262,11 +273,11 @@ sequenceDiagram
   - Add fields:
     - `countries` → `"Country*"` (`Select mode="multiple"`, `countryNameOptions`, required min 1, **not** filtered by `Primary region`)
     - `job_role` → `"Role*"` (`Select`, `PRESET_JOB_ROLES`, required)
-    - `idh_business_unit` → `"IDH Business Unit"` (`Select allowClear`, `PRESET_IDH_BUSINESS_UNITS`, **optional**, rendered ONLY when `isIdhUser` is true via watched `email` or `internal_user`). When `isIdhUser` turns false, clear `idh_business_unit` so stale values are never submitted.
+    - `idh_business_unit` → `"IDH Business Unit"` (`Select allowClear`, `PRESET_IDH_BUSINESS_UNITS`, **optional**, rendered ONLY when `isIdhUser` is true via watched `email`, watched `company_name`, or `internal_user`). When `isIdhUser` turns false, clear `idh_business_unit` so stale values are never submitted.
 - **Shared Profile (`frontend/src/pages/academy/components/AdditionalInfoCard.js`, `MultiTagSelector.js`, `MyProfilePage.js`, `frontend/src/components/profile/IncompleteProfileAlert.js`)**:
-  - Rename `"Company name"` → `"Organisation name"`, `"Company type"` → `"Organisation type"`, `"Region"` → `"Primary region"`, and `"Commodities"` → `"Main commodity(ies)"`.
+  - Rename `"Company name"` → `"Organisation name"` (backed by `AutoComplete` with `useCompanyNames()` including `"IDH"`), `"Company type"` → `"Organisation type"`, `"Region"` → `"Primary region"`, and `"Commodities"` → `"Main commodity(ies)"`.
   - Render both `"Country"` (`countryNameOptions`, required min 1) and `"Main commodity(ies)"` (`commodityNameOptions`, required min 1) with the generalized `MultiTagSelector` component (checkbox + removable tags, preserving any legacy saved values missing from `optionList`).
-  - Add `"Job role"` (single-select, required) and conditional `"IDH Business Unit"` (optional, visible when `isIdhUser`).
+  - Add `"Job role"` (single-select, required) and conditional `"IDH Business Unit"` (optional, visible when `isIdhLearner(...)` or official `idhCompanyName == "IDH"`). Clear `idh_business_unit` while editing when eligibility drops.
   - Rename the existing read-only RBAC `role` input label to `"Account role"` so it does not collide visually with `"Job role"`.
   - Keep `getOptionsWithFallback` for all single-selects.
   - Include `countries`, `job_role`, `idh_business_unit` in `MyProfilePage.js` form population, incomplete-profile detection (`MANDATORY_PROFILE_FIELDS` in `MyProfilePage.js` + `isUserProfileIncomplete` in `IncompleteProfileAlert.js` for `countries` and `job_role`), and `PUT /academy/profile` save payload.
@@ -292,7 +303,7 @@ sequenceDiagram
 
 ### User Acceptance Criteria (UAC)
 - [ ] **UAC-1.1**: Sign-up (`/register`), Invitation (`/invitation/:token`), and My Profile (`/profile`, `/academy/profile`) display `"Organisation name"`, `"Organisation type"` (Sign-up & My Profile), `"Primary region"` (single choice), `"Country"` (multi-select from all 209 IDC countries, unfiltered by region — matching the `"Main commodity(ies)"` `MultiTagSelector` on My Profile), `"Main commodity(ies)"` (multi-select without cap using the 79 active commodities from `commodities.csv`), `"Role"` / `"Job role"` (8 partner roles), and `"Sector"`.
-- [ ] **UAC-1.2**: `"IDH Business Unit"` (15 active partner units, optional) is visible **only** to IDH internal learners (`internal_user` or `@idhtrade.org` / `@idh.org` email) and hidden for external users.
+- [ ] **UAC-1.2**: `"IDH Business Unit"` (15 active partner units, optional) is visible **only** to IDH internal/matching learners (`internal_user`, `@idhtrade.org` / `@idh.org` email, or exact `"IDH"` Organisation name) and hidden for external users.
 - [ ] **UAC-1.3**: Updating any of the 4 `backend/source/master/profile_*.csv` files, `business_unit.csv` (`is_active`), or `commodities.csv` (`is_active`) and running the seeders updates the live dropdown options without touching React code or breaking existing IDC cases/business units; legacy saved user values still render via fallback.
 - [ ] **UAC-1.4**: On **Edit User** (`/admin/user/:id`) and **Edit Case**, legacy inactive items (`business_units` or `commodities` with `is_active=false`) already saved on the record continue to display their human-readable names, while new selections only show active options; `UserForm.js` also displays `Self-reported organisation: <name>` in the `Company` card.
 
