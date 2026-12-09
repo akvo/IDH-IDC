@@ -14,7 +14,14 @@ from middleware import generate_user_token, get_password_hash
 from models.business_unit import BusinessUnit
 from models.commodity import Commodity
 from models.profile_dropdown_option import ProfileDropdownOption
-from models.user import ToolType, User, UserRole, UserType
+from models.user import (
+    ToolType,
+    User,
+    UserRole,
+    UserType,
+    is_idh_organisation,
+    is_idh_staff,
+)
 from models.user_profile import UserProfile
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -583,3 +590,160 @@ class TestExtendedProfileAndIdhGuard:
         assert int_db.profile.countries == ["Netherlands"]
         assert int_db.profile.job_role == "Programme / Project management"
         assert int_db.profile.idh_business_unit == "Cocoa"
+
+    def test_is_idh_organisation_and_hybrid_staff_helper(self) -> None:
+        assert is_idh_organisation("IDH") is True
+        assert is_idh_organisation("  idh ") is True
+        assert is_idh_organisation("Idh") is True
+        assert is_idh_organisation("Siddharth Farms") is False
+        assert is_idh_organisation("IDH Partner") is False
+        assert is_idh_organisation("IDH Grantee") is False
+        assert is_idh_organisation("Olam") is False
+        assert is_idh_organisation(None) is False
+        assert is_idh_organisation("") is False
+
+        assert is_idh_staff("ext@coop.org", UserType.external_regular, "IDH") is True
+        assert (
+            is_idh_staff("ext@coop.org", UserType.external_regular, " idh ")
+            is True
+        )
+        assert (
+            is_idh_staff("ext@coop.org", UserType.external_regular, "IDH Partner")
+            is False
+        )
+        assert is_idh_staff("staff@idhtrade.org", None, "Olam") is True
+        assert is_idh_staff("ext@coop.org", UserType.internal, "Olam") is True
+
+    @pytest.mark.asyncio
+    async def test_register_and_profile_idh_organisation_unlocks_business_unit(
+        self,
+        app: FastAPI,
+        session: Session,
+        client: AsyncClient,
+        clean_test_users,
+    ) -> None:
+        # 1. External email + company_name="IDH" retains idh_business_unit
+        idh_org_payload = {
+            "first_name": "Org",
+            "last_name": "Match",
+            "email": "ext.idh.org1038@gmail.com",
+            "password": "StrongPassword123!",
+            "company_name": " idh ",
+            "company_type": "NGO",
+            "sector": "Agriculture",
+            "region_name": "Europe",
+            "countries": ["Netherlands"],
+            "job_role": "Research",
+            "idh_business_unit": "Cocoa",
+            "commodities": ["Cocoa"],
+        }
+        res_reg = await client.post(
+            app.url_path_for("user:register_academy"),
+            json=idh_org_payload,
+        )
+        assert res_reg.status_code == 201
+        reg_user = (
+            session.query(User)
+            .filter(User.email == "ext.idh.org1038@gmail.com")
+            .first()
+        )
+        assert reg_user is not None
+        clean_test_users(reg_user.id)
+        assert reg_user.profile.company_name == "idh"
+        assert reg_user.profile.idh_business_unit == "Cocoa"
+        # Must never elevate user_type to internal
+        assert reg_user.user_type != UserType.internal
+
+        # 2. External email + company_name="IDH Partner" must strip idh_business_unit
+        partner_payload = {
+            **idh_org_payload,
+            "email": "ext.partner1038@gmail.com",
+            "company_name": "IDH Partner",
+        }
+        res_partner = await client.post(
+            app.url_path_for("user:register_academy"),
+            json=partner_payload,
+        )
+        assert res_partner.status_code == 201
+        partner_user = (
+            session.query(User)
+            .filter(User.email == "ext.partner1038@gmail.com")
+            .first()
+        )
+        assert partner_user is not None
+        clean_test_users(partner_user.id)
+        assert partner_user.profile.idh_business_unit is None
+
+        # 3. PUT /academy/profile: sets on "IDH", preserves on partial update,
+        #    and clears when company_name changes to "Olam"
+        partner_user.is_active = 1
+        session.commit()
+        token = generate_user_token(partner_user)
+        res_set = await client.put(
+            app.url_path_for("academy:update_profile"),
+            headers={"Authorization": f"Bearer {token}"},
+            json={"company_name": "IDH", "idh_business_unit": "LABS"},
+        )
+        assert res_set.status_code == 200
+        assert res_set.json()["idh_business_unit"] == "LABS"
+
+        res_partial = await client.put(
+            app.url_path_for("academy:update_profile"),
+            headers={"Authorization": f"Bearer {token}"},
+            json={"job_role": "Finance"},
+        )
+        assert res_partial.status_code == 200
+        assert res_partial.json()["idh_business_unit"] == "LABS"
+
+        res_clear = await client.put(
+            app.url_path_for("academy:update_profile"),
+            headers={"Authorization": f"Bearer {token}"},
+            json={"company_name": "Olam", "idh_business_unit": "LABS"},
+        )
+        assert res_clear.status_code == 200
+        assert res_clear.json()["idh_business_unit"] is None
+
+    @pytest.mark.asyncio
+    async def test_complete_invitation_idh_organisation_unlocks_business_unit(
+        self,
+        app: FastAPI,
+        session: Session,
+        client: AsyncClient,
+        clean_test_users,
+    ) -> None:
+        org = default_organisation(session=session, name="IDH")
+        ext_invitee = User(
+            fullname="Ext Invitee IDH",
+            email="ext.invite.idh1038@gmail.com",
+            password=get_password_hash("TempPassword123!"),
+            organisation=org.id,
+            role=UserRole.user,
+            is_active=0,
+            invitation_id="invite_idh_org_token_1038",
+            tools=[ToolType.idc.value, ToolType.academy.value],
+        )
+        ext_invitee.user_type = UserType.external_regular
+        session.add(ext_invitee)
+        session.commit()
+        session.refresh(ext_invitee)
+        clean_test_users(ext_invitee.id)
+
+        res = await client.post(
+            "/user/complete-invitation/invite_idh_org_token_1038",
+            json={
+                "first_name": "Ext",
+                "last_name": "IDH",
+                "password": "StrongPassword123!",
+                "company_name": "IDH",
+                "sector": "Agriculture",
+                "region_name": "Europe",
+                "countries": ["Netherlands"],
+                "job_role": "Research",
+                "idh_business_unit": "Cocoa",
+                "commodities": ["Cocoa"],
+            },
+        )
+        assert res.status_code == 200
+        session.expire_all()
+        db_user = session.query(User).filter(User.id == ext_invitee.id).first()
+        assert db_user.profile.idh_business_unit == "Cocoa"

@@ -116,7 +116,9 @@ def update_user_profile(
         )
 
     # Server-side IDH staff guard: external users cannot store idh_business_unit
-    if not is_idh_staff(user.email, user.user_type):
+    if not is_idh_staff(
+        user.email, user.user_type, company_name=profile.company_name
+    ):
         profile.idh_business_unit = None
     elif "idh_business_unit" in update_data:
         raw_bu = update_data["idh_business_unit"]

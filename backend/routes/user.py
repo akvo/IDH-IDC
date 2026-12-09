@@ -474,7 +474,7 @@ def _apply_extended_profile_fields(profile, payload, user: User) -> None:
         profile.countries = clean_string_list(payload.countries)
     if payload.job_role:
         profile.job_role = payload.job_role.strip()
-    if is_idh_staff(user.email, user.user_type):
+    if is_idh_staff(user.email, user.user_type, company_name=profile.company_name):
         profile.idh_business_unit = (
             payload.idh_business_unit.strip()
             if payload.idh_business_unit and payload.idh_business_unit.strip()

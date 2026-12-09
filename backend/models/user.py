@@ -70,16 +70,31 @@ class FilterUserRole(enum.Enum):
 
 
 IDH_EMAIL_DOMAINS = ("@idhtrade.org", "@idh.org")
+IDH_ORGANISATION_NAMES = ("idh",)
+
+
+def is_idh_organisation(company_name: Optional[str]) -> bool:
+    """Return True for an exact (case-insensitive, trimmed) IDH organisation name."""
+    normalized = (company_name or "").strip().lower()
+    return normalized in IDH_ORGANISATION_NAMES
 
 
 def is_idh_staff(
-    email: Optional[str], user_type: Optional["UserType"] = None
+    email: Optional[str],
+    user_type: Optional["UserType"] = None,
+    company_name: Optional[str] = None,
 ) -> bool:
-    """Return True if user is IDH internal staff by user_type or email domain."""
+    """Return True if user is eligible for IDH Business Unit profile metadata.
+
+    NOTE: company_name eligibility applies solely to profile metadata
+    (user_profile.idh_business_unit) and must never grant RBAC/internal rights.
+    """
     if user_type in (UserType.internal, UserType.internal.value):
         return True
     normalized = (email or "").strip().lower()
-    return any(normalized.endswith(domain) for domain in IDH_EMAIL_DOMAINS)
+    if any(normalized.endswith(domain) for domain in IDH_EMAIL_DOMAINS):
+        return True
+    return is_idh_organisation(company_name)
 
 
 def clean_string_list(items: Optional[List[str]]) -> List[str]:
