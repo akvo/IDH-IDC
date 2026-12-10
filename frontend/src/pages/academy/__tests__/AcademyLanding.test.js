@@ -19,7 +19,7 @@ describe("AcademyLanding Component", () => {
   it("renders the Hero section with headline and CTA button", () => {
     renderComponent();
     expect(
-      screen.getByText(/expertise what drives living income impact/i)
+      screen.getByText(/expertise that drives living income impact/i)
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /explore the academy/i })
@@ -46,7 +46,7 @@ describe("AcademyLanding Component", () => {
   });
 
   it("renders the Roadmap on Living Income section with 5 stages", () => {
-    renderComponent();
+    const { container } = renderComponent();
     expect(
       screen.getByRole("heading", { name: /roadmap on living income/i })
     ).toBeInTheDocument();
@@ -57,6 +57,17 @@ describe("AcademyLanding Component", () => {
     expect(
       screen.getByText(/reporting [&+] sharing insights/i)
     ).toBeInTheDocument();
+
+    const markers = container.querySelectorAll(".connector-marker");
+    const illustrations = container.querySelectorAll(".step-illustration");
+    expect(markers).toHaveLength(5);
+    expect(illustrations).toHaveLength(5);
+    markers.forEach((marker) => {
+      expect(marker.getAttribute("src")).toBeTruthy();
+    });
+    illustrations.forEach((illustration) => {
+      expect(illustration.getAttribute("src")).toBeTruthy();
+    });
   });
 
   it("renders the CTA Banner section with Start Learning button", () => {

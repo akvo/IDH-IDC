@@ -58,7 +58,7 @@ PageLayout (Sticky Header with Academy Navigation)
   └── AcademyLanding Container
         ├── 1. AcademyHero
         │      ├── Hero Background with authentic agricultural imagery & subtle radial mask
-        │      ├── Roc Grotesk Headline: "Expertise What Drives Living Income Impact"
+        │      ├── Roc Grotesk Headline: "Expertise That Drives Living Income Impact"
         │      ├── Sub-headline narrative & value proposition
         │      └── Yellow CTA Button: "Explore the Academy" (scrolls or navigates to library)
         │
@@ -74,7 +74,7 @@ PageLayout (Sticky Header with Academy Navigation)
         ├── 3. AcademyRoadmap ("Roadmap on Living Income")
         │      ├── Deep Teal Structural Canvas (#005953 / #01625F)
         │      ├── Concentric Radar Graphic (SVG Vector)
-        │      └── 5 Interactive Roadmap Nodes with Illustrations & Callouts:
+        │      └── 5 Interactive Roadmap Nodes with 64px SVG Markers & Vector Illustrations:
         │            • Node 1: Laying the Groundwork (Step 1)
         │            • Node 2: Measuring + Analysis (Step 2)
         │            • Node 3: Building the Business Case (Step 3)
@@ -185,7 +185,7 @@ sequenceDiagram
 - `[CREATE]` `frontend/src/pages/academy/components/AcademyToolsResources.js` — tools & resources section.
 - `[CREATE]` `frontend/src/pages/academy/components/AcademyPartners.js` — collaboration partners section.
 - `[CREATE]` `frontend/src/pages/academy/__tests__/AcademyLanding.test.js` — unit test suite.
-- `[CREATE]` `frontend/src/assets/images/academy/` — dedicated assets for academy landing.
+- `[CREATE]` `frontend/src/assets/images/academy/` & `frontend/src/assets/icons/academy/` — dedicated vector & image assets for academy landing (`roadmap-step1..5.svg`, `roadmap-marker-step1..5.svg`).
 - `[MODIFY]` `frontend/src/components/route/paths.js` — declare `routePath.academy.landing = "/academy"`.
 - `[MODIFY]` `frontend/src/App.js` — mount `<Route exact path="/academy" element={<AcademyLanding />} />`.
 - `[MODIFY]` `frontend/src/components/layout/PageLayout.js` — add Academy menu item `{ testid: "nav-menu-academy", label: "Academy", key: "/academy", isPublic: true, role: [] }`.

@@ -360,7 +360,13 @@
       width: 100%;
       max-width: 1440px;
       margin: 0 auto;
-      min-height: 846px;
+      min-height: 840px;
+
+      @media (min-width: 1200px) and (max-width: 1279px) {
+        transform: scale(0.94);
+        transform-origin: top center;
+        margin-bottom: -50px;
+      }
 
       @media (max-width: 1199px) {
         min-height: auto;
@@ -371,9 +377,9 @@
 
       .radar-center-wrapper {
         position: absolute;
-        top: 106px;
-        left: 50%;
-        transform: translateX(-50%);
+        top: 126px;
+        left: calc(50% - 320.5px);
+        transform: none;
         width: 595px;
         height: 577px;
         z-index: 1;
@@ -419,75 +425,53 @@
           @media (max-width: 1199px) {
             position: static !important;
             width: 100% !important;
+            height: auto !important;
             left: auto !important;
             right: auto !important;
             top: auto !important;
           }
 
-          // Desktop positioning
-          &.roadmap-step-1 {
-            left: calc(50% - 591px);
-            top: 152px;
-            width: 480px;
-          }
-
-          &.roadmap-step-2 {
-            right: calc(50% - 591px);
-            top: 63px;
-            width: 479px;
-          }
-
-          &.roadmap-step-3 {
-            right: calc(50% - 591px);
-            top: 300px;
-            width: 396px;
-          }
-
-          &.roadmap-step-4 {
-            right: calc(50% - 591px);
-            top: 558px;
-            width: 479px;
-          }
-
-          &.roadmap-step-5 {
-            left: calc(50% - 591px);
-            top: 420px;
-            width: 443px;
-          }
-
           .step-illustration-wrapper {
+            position: relative;
+            z-index: 2;
             margin-bottom: 8px;
             display: flex;
 
             .step-illustration {
-              height: 64px;
+              height: 150px;
               width: auto;
               object-fit: contain;
               display: block;
+
+              @media (max-width: 1199px) {
+                height: 112px;
+              }
             }
           }
 
           .step-connector-row {
+            position: relative;
+            z-index: 1;
             display: flex;
             align-items: center;
             width: 100%;
-            height: 2px;
-            margin: 12px 0 8px;
-            position: relative;
+            height: 64px;
+            margin: 0;
 
             @media (max-width: 1199px) {
+              position: static !important;
+              width: 100% !important;
               height: auto;
               gap: 12px;
               margin: 10px 0 8px;
             }
 
             .connector-marker {
-              width: 48px;
-              height: 48px;
+              width: 67px;
+              height: 64px;
               flex-shrink: 0;
               display: block;
-              border-radius: 50%;
-              overflow: hidden;
+              object-fit: contain;
               transition: transform 200ms ease;
 
               &:hover {
@@ -495,8 +479,8 @@
               }
 
               @media (max-width: 1199px) {
-                width: 40px;
-                height: 40px;
+                width: 56px;
+                height: 54px;
               }
             }
 
@@ -509,11 +493,17 @@
           }
 
           .step-content-wrapper {
+            position: relative;
+            z-index: 2;
             display: flex;
             margin-top: 4px;
 
             .step-content {
               max-width: 324px;
+
+              @media (max-width: 1199px) {
+                max-width: 100% !important;
+              }
 
               .step-title {
                 font-family: "RocGroteskBold", "RocGrotesk",
@@ -536,32 +526,174 @@
             }
           }
 
-          // Side-specific alignments
-          &.side-left {
-            .step-illustration-wrapper {
-              justify-content: flex-start;
+          // Desktop positioning per Figma Group 237838 with overlap-free vertical clearance
+          @media (min-width: 1200px) {
+            .step-illustration-wrapper,
+            .step-connector-row,
+            .step-content-wrapper {
+              position: absolute;
+              margin: 0;
             }
 
-            .step-content-wrapper {
-              justify-content: flex-start;
+            .step-connector-row {
+              height: 64px;
+            }
+
+            &.roadmap-step-1 {
+              left: calc(50% - 614px);
+              top: 88px;
+              width: 496px;
+              height: 295px;
+
+              .step-illustration-wrapper {
+                left: 0;
+                top: 0;
+              }
+
+              .step-connector-row {
+                left: 0;
+                top: 135px;
+                width: 496px;
+              }
+
+              .step-content-wrapper {
+                left: 0;
+                top: 184px;
+
+                .step-content {
+                  width: 324px;
+                  max-width: 324px;
+                }
+              }
+            }
+
+            &.roadmap-step-2 {
+              left: calc(50% + 89px);
+              top: 0;
+              width: 525px;
+              height: 316px;
+
+              .step-illustration-wrapper {
+                left: 268px;
+                top: 0;
+
+                .step-illustration {
+                  height: 146px;
+                }
+              }
+
+              .step-connector-row {
+                left: 0;
+                top: 134px;
+                width: 525px;
+              }
+
+              .step-content-wrapper {
+                left: 197px;
+                top: 178px;
+
+                .step-content {
+                  width: 328px;
+                  max-width: 328px;
+                }
+              }
+            }
+
+            &.roadmap-step-3 {
+              left: calc(50% + 156px);
+              top: 324px;
+              width: 458px;
+              height: 280px;
+
+              .step-illustration-wrapper {
+                right: 0;
+                top: 0;
+
+                .step-illustration {
+                  height: 128px;
+                }
+              }
+
+              .step-connector-row {
+                left: 0;
+                top: 85px;
+                width: 458px;
+              }
+
+              .step-content-wrapper {
+                left: 130px;
+                top: 136px;
+
+                .step-content {
+                  width: 328px;
+                  max-width: 328px;
+                }
+              }
+            }
+
+            &.roadmap-step-4 {
+              left: calc(50% + 11px);
+              top: 586px;
+              width: 603px;
+              height: 250px;
+
+              .step-connector-row {
+                left: 10px;
+                top: 0;
+                width: 593px;
+              }
+
+              .step-content-wrapper {
+                left: 275px;
+                top: 48px;
+
+                .step-content {
+                  width: 328px;
+                  max-width: 328px;
+                }
+              }
+
+              .step-illustration-wrapper {
+                left: 0;
+                top: 92px;
+              }
+            }
+
+            &.roadmap-step-5 {
+              left: calc(50% - 614px);
+              top: 484px;
+              width: 459px;
+              height: 342px;
+
+              .step-connector-row {
+                left: 0;
+                top: 0;
+                width: 459px;
+              }
+
+              .step-content-wrapper {
+                left: 0;
+                top: 55px;
+
+                .step-content {
+                  width: 324px;
+                  max-width: 324px;
+                }
+              }
+
+              .step-illustration-wrapper {
+                left: 218px;
+                top: 192px;
+              }
             }
           }
 
-          &.side-right {
-            .step-illustration-wrapper {
-              justify-content: flex-end;
-
-              @media (max-width: 1199px) {
-                justify-content: flex-start;
-              }
-            }
-
+          // Mobile/tablet flow alignments
+          @media (max-width: 1199px) {
+            .step-illustration-wrapper,
             .step-content-wrapper {
-              justify-content: flex-end;
-
-              @media (max-width: 1199px) {
-                justify-content: flex-start;
-              }
+              position: static !important;
+              justify-content: flex-start;
             }
           }
         }
