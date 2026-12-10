@@ -365,6 +365,7 @@
       @media (min-width: 1200px) and (max-width: 1279px) {
         transform: scale(0.94);
         transform-origin: top center;
+        margin-bottom: -50px;
       }
 
       @media (max-width: 1199px) {
@@ -527,6 +528,17 @@
 
           // Desktop positioning per Figma Group 237838 with overlap-free vertical clearance
           @media (min-width: 1200px) {
+            .step-illustration-wrapper,
+            .step-connector-row,
+            .step-content-wrapper {
+              position: absolute;
+              margin: 0;
+            }
+
+            .step-connector-row {
+              height: 64px;
+            }
+
             &.roadmap-step-1 {
               left: calc(50% - 614px);
               top: 88px;
@@ -534,25 +546,19 @@
               height: 295px;
 
               .step-illustration-wrapper {
-                position: absolute;
                 left: 0;
                 top: 0;
-                margin: 0;
               }
 
               .step-connector-row {
-                position: absolute;
                 left: 0;
                 top: 135px;
                 width: 496px;
-                height: 64px;
               }
 
               .step-content-wrapper {
-                position: absolute;
                 left: 0;
                 top: 184px;
-                margin: 0;
 
                 .step-content {
                   width: 324px;
@@ -568,10 +574,8 @@
               height: 316px;
 
               .step-illustration-wrapper {
-                position: absolute;
                 left: 268px;
                 top: 0;
-                margin: 0;
 
                 .step-illustration {
                   height: 146px;
@@ -579,18 +583,14 @@
               }
 
               .step-connector-row {
-                position: absolute;
                 left: 0;
                 top: 134px;
                 width: 525px;
-                height: 64px;
               }
 
               .step-content-wrapper {
-                position: absolute;
                 left: 197px;
                 top: 178px;
-                margin: 0;
 
                 .step-content {
                   width: 328px;
@@ -606,10 +606,8 @@
               height: 280px;
 
               .step-illustration-wrapper {
-                position: absolute;
                 right: 0;
                 top: 0;
-                margin: 0;
 
                 .step-illustration {
                   height: 128px;
@@ -617,18 +615,14 @@
               }
 
               .step-connector-row {
-                position: absolute;
                 left: 0;
                 top: 85px;
                 width: 458px;
-                height: 64px;
               }
 
               .step-content-wrapper {
-                position: absolute;
                 left: 130px;
                 top: 136px;
-                margin: 0;
 
                 .step-content {
                   width: 328px;
@@ -644,18 +638,14 @@
               height: 250px;
 
               .step-connector-row {
-                position: absolute;
                 left: 10px;
                 top: 0;
                 width: 593px;
-                height: 64px;
               }
 
               .step-content-wrapper {
-                position: absolute;
                 left: 275px;
                 top: 48px;
-                margin: 0;
 
                 .step-content {
                   width: 328px;
@@ -664,10 +654,8 @@
               }
 
               .step-illustration-wrapper {
-                position: absolute;
                 left: 0;
                 top: 92px;
-                margin: 0;
               }
             }
 
@@ -678,18 +666,14 @@
               height: 342px;
 
               .step-connector-row {
-                position: absolute;
                 left: 0;
                 top: 0;
                 width: 459px;
-                height: 64px;
               }
 
               .step-content-wrapper {
-                position: absolute;
                 left: 0;
                 top: 55px;
-                margin: 0;
 
                 .step-content {
                   width: 324px;
@@ -698,10 +682,8 @@
               }
 
               .step-illustration-wrapper {
-                position: absolute;
                 left: 218px;
                 top: 192px;
-                margin: 0;
               }
             }
           }
