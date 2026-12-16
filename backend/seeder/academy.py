@@ -294,13 +294,16 @@ DEFAULT_GLOSSARY_TERMS: List[Dict[str, Any]] = [
     },
 ]
 
+
 # ============================================================
-# 4. DEFAULT DATA: 6 MODULES, 27 CHAPTERS
+# 4. DEFAULT DATA: 6 MODULES, 19 CHAPTERS
 # ============================================================
-# Course structure of the Living Income Academy prototype (Claude Design).
-# Chapter content is a placeholder built from the design's chapter blurb
-# until the designed chapter screens are ported. Tags reuse the 10 catalog
-# tags above (by id) so the course filters stay the same.
+# Course structure of the Living Income Academy prototype (Claude Design):
+# one chapter per designed chapter page, titled as on the page. Chapter
+# content is a placeholder built from the page's "In this chapter" intro
+# until the designed screens are ported. Reading times come from the
+# design's module list; the pages do not state them. Tags reuse the 10
+# catalog tags above (by id) so the course filters stay the same.
 CURRICULUM: List[Dict[str, Any]] = [
     {
         "title": "The concept of Living Income",
@@ -312,38 +315,52 @@ CURRICULUM: List[Dict[str, Any]] = [
         "tag_ids": [1, 2],
         "chapters": [
             {
-                "title": "Why living income matters to farmers and companies",
+                "title": "Why living income matters",
                 "minutes": 6,
-                "blurb": (
-                    "The case from both sides: household viability for "
-                    "farmers, supply security for companies."
+                "intro": (
+                    "Before building a strategy, it helps to understand why "
+                    "living income is urgent for farmers, and why it matters "
+                    "to your business and other stakeholders. This chapter "
+                    "answers four questions."
                 ),
                 "tag_ids": [2],
             },
             {
-                "title": "What is living income and why is it useful?",
+                "title": (
+                    "What is a “living income” and why is it useful?"
+                ),
                 "minutes": 5,
-                "blurb": (
-                    "The definition, how it differs from minimum wage and "
-                    "poverty lines, and what it lets you measure."
+                "intro": (
+                    "Living income gives companies a shared, measurable goal. "
+                    "This chapter defines it, explains why benchmarks matter, "
+                    "and shows how the income gap is measured. It answers "
+                    "four questions."
                 ),
                 "tag_ids": [1],
             },
             {
                 "title": "Living income and other impact areas",
                 "minutes": 6,
-                "blurb": (
-                    "How income interacts with child labour, deforestation "
-                    "and gender outcomes."
+                "intro": (
+                    "Living income is not the only goal and outcome of "
+                    "investments in smallholder supply chains. Joint "
+                    "household decision making, norms and values that "
+                    "promote women/children/minority rights, health, and "
+                    "environmental resilience are examples of other "
+                    "important aspects which can be enabled by a living "
+                    "income but are not guaranteed."
                 ),
                 "tag_ids": [5, 10],
             },
             {
                 "title": "The living income movement",
                 "minutes": 5,
-                "blurb": (
-                    "Who set the agenda, which commitments exist, and where "
-                    "the sector is heading."
+                "intro": (
+                    "A growing movement of companies, governments, sector "
+                    "platforms, NGOs and researchers is working to close "
+                    "income gaps. This chapter shows how the movement has "
+                    "evolved, who is involved, and the role each actor "
+                    "plays. It answers four questions."
                 ),
                 "tag_ids": [],
             },
@@ -360,20 +377,22 @@ CURRICULUM: List[Dict[str, Any]] = [
         "tag_ids": [4],
         "chapters": [
             {
-                "title": "Where to start (materiality)",
+                "title": "Materiality: How to prioritize where to start",
                 "minutes": 6,
-                "blurb": (
-                    "Work out where living income risk is material to your "
-                    "business before committing resources."
+                "intro": (
+                    "Before you act on living income, you need to know where "
+                    "it matters most in your supply chain. This chapter "
+                    "answers six questions."
                 ),
                 "tag_ids": [4],
             },
             {
-                "title": "Internal buy-in",
+                "title": "Internal alignment",
                 "minutes": 8,
-                "blurb": (
-                    "Who needs to agree, what they each care about, and how "
-                    "to get procurement in the room."
+                "intro": (
+                    "Internal alignment is essential for designing and "
+                    "implementing a living income strategy. This chapter "
+                    "answers three questions."
                 ),
                 "tag_ids": [6],
             },
@@ -389,60 +408,80 @@ CURRICULUM: List[Dict[str, Any]] = [
         "tag_ids": [1, 3, 9],
         "chapters": [
             {
-                "title": "Intro",
+                "title": "Basics of income measurement",
                 "minutes": 4,
-                "blurb": (
-                    "What a defensible gap figure needs, and the sequence "
-                    "this module follows."
+                "intro": (
+                    "Before you collect any data, it helps to be clear on "
+                    "what living income measurement involves. This chapter "
+                    "introduces household income, income drivers and the gap "
+                    "to a benchmark, and shows how your materiality "
+                    "assessment and use case shape your measurement "
+                    "approach. It answers four questions."
                 ),
                 "tag_ids": [1],
             },
             {
-                "title": "Identify the living income benchmark",
-                "minutes": 8,
-                "blurb": (
-                    "Find an existing benchmark for your region, or decide "
-                    "when a new study is warranted."
+                "title": (
+                    "Step 1A: Data collection: portfolio-wide measurement"
                 ),
-                "tag_ids": [3],
-            },
-            {
-                "title": "Design and conduct a baseline study",
-                "minutes": 12,
-                "blurb": (
-                    "Sampling, instruments and fieldwork choices that keep "
-                    "your data usable."
+                # Not in the design's module list, which gives no time
+                "minutes": 5,
+                "intro": (
+                    "For origin-raw material combinations where you will not "
+                    "run a baseline study, you can still build a clear "
+                    "picture of living income risk. This chapter shows how "
+                    "to use existing data, stakeholder engagement and "
+                    "modelling to estimate household income and compare it "
+                    "to a benchmark. It answers four questions."
                 ),
                 "tag_ids": [1, 9],
             },
             {
-                "title": "Adjust benchmark",
-                "minutes": 6,
-                "blurb": (
-                    "Bring an older benchmark to the current year with a "
-                    "credible national index."
+                "title": (
+                    "Step 1B: Data collection: design and conduct a baseline "
+                    "study"
+                ),
+                "minutes": 12,
+                "intro": (
+                    "If you plan to design and implement a living income "
+                    "programme, a baseline study tells you the income gap "
+                    "and what drives it. This chapter takes you from your "
+                    "use case to a study design you can agree with a "
+                    "research partner, and through to fieldwork. It answers "
+                    "four questions."
+                ),
+                "tag_ids": [1, 9],
+            },
+            {
+                "title": (
+                    "Step 2: Identify and adjust the living income benchmark"
+                ),
+                # "Identify" (8) and "Adjust" (6) in the design's module list
+                "minutes": 14,
+                "intro": (
+                    "Before you can measure an income gap, you need to know "
+                    "what income a household needs. This chapter shows where "
+                    "to find a credible living income benchmark, how to "
+                    "check it fits your study area, what to do if none "
+                    "exists, and how to adjust it for household size and "
+                    "inflation. It answers four questions."
                 ),
                 "tag_ids": [3],
             },
             {
                 "title": (
-                    "Analysis: assessing the income gap and current challenges"
+                    "Step 3: Analysis: assessing the income gap and current "
+                    "challenges"
                 ),
                 "minutes": 12,
-                "blurb": (
-                    "Compare actual household income to the benchmark and "
-                    "read what drives the gap."
+                "intro": (
+                    "With a benchmark and income data in hand, you can now "
+                    "measure the gap. This chapter shows how to calculate "
+                    "and report the living income gap inclusively, how to "
+                    "visualise it, and which indicators to track. It answers "
+                    "four questions."
                 ),
                 "tag_ids": [2],
-            },
-            {
-                "title": "Verify and Align Stakeholders",
-                "minutes": 8,
-                "blurb": (
-                    "Test your numbers with suppliers and partners before "
-                    "you build a programme on them."
-                ),
-                "tag_ids": [4],
             },
         ],
     },
@@ -456,31 +495,14 @@ CURRICULUM: List[Dict[str, Any]] = [
         "tag_ids": [4, 6],
         "chapters": [
             {
-                "title": "Align stakeholders on the value proposition",
-                "minutes": 8,
-                "blurb": (
-                    "Bring internal and external stakeholders behind the "
-                    "strategic priorities before asking for budget."
-                ),
-                "tag_ids": [],
-            },
-            {
                 "title": "Building the Business Case",
                 "minutes": 10,
-                "blurb": (
-                    "Turn living income from a compliance topic into a "
-                    "commercial argument leadership recognises."
+                "intro": (
+                    "A credible business case starts from where your company "
+                    "is: the goals it already holds, its place in the chain "
+                    "and its market. This chapter answers five questions."
                 ),
                 "tag_ids": [6],
-            },
-            {
-                "title": "Design your strategy and mobilise resources",
-                "minutes": 10,
-                "blurb": (
-                    "Turn the business case into a resourced living income "
-                    "strategy with owners and milestones."
-                ),
-                "tag_ids": [],
             },
         ],
     },
@@ -497,9 +519,10 @@ CURRICULUM: List[Dict[str, Any]] = [
             {
                 "title": "Address challenges based on due diligence assessment",
                 "minutes": 8,
-                "blurb": (
-                    "Translate your salient risks into a shortlist of things "
-                    "worth acting on."
+                "intro": (
+                    "For commodities and origins where your company is only "
+                    "doing due diligence, not designing a specific living "
+                    "income program. This chapter answers two questions."
                 ),
                 "tag_ids": [4],
             },
@@ -509,65 +532,44 @@ CURRICULUM: List[Dict[str, Any]] = [
                     "challenges and narrow the gap"
                 ),
                 "minutes": 14,
-                "blurb": (
-                    "Compare interventions on cost, evidence and time to "
-                    "effect, then sequence them."
+                "intro": (
+                    "This chapter follows the five process steps for "
+                    "understanding and selecting interventions."
                 ),
-                "tag_ids": [8],
+                "tag_ids": [6, 8],
             },
             {
-                "title": "Procurement",
-                "minutes": 10,
-                "blurb": (
-                    "Contracts, premiums and sourcing terms that move "
-                    "household income."
-                ),
-                "tag_ids": [6, 7],
-            },
-            {
-                "title": "Scale Solutions",
+                "title": "Scale solutions",
                 "minutes": 8,
-                "blurb": (
-                    "What has to be true before a pilot is worth scaling "
-                    "across your supply base."
+                "intro": (
+                    "Determine which mechanisms for living income can be "
+                    "scaled across the portfolio of your company’s raw "
+                    "material sourcing. This chapter answers four questions."
                 ),
                 "tag_ids": [],
             },
             {
                 "title": "Policy advocacy / systemic shifts",
                 "minutes": 8,
-                "blurb": (
-                    "Where company action stops and sector or policy change "
-                    "has to take over."
+                "intro": (
+                    "Living income is a systemic problem, and it requires "
+                    "systemic solutions. No single actor can close the "
+                    "income gap alone. This chapter answers four questions."
                 ),
                 "tag_ids": [],
             },
             {
                 "title": "Track progress",
                 "minutes": 6,
-                "blurb": (
-                    "The small set of indicators worth following between "
-                    "full measurement rounds."
+                "intro": (
+                    "Once actions and programmes are under way, you need to "
+                    "know whether they are on track. This chapter covers how "
+                    "to monitor company actions and income drivers, choose "
+                    "indicators that are feasible to collect, and build "
+                    "inclusion into what you track. It answers two "
+                    "questions."
                 ),
                 "tag_ids": [1],
-            },
-            {
-                "title": "Pilot / programme monitoring and evaluation",
-                "minutes": 10,
-                "blurb": (
-                    "Design evaluation into the pilot so you can tell effect "
-                    "from coincidence."
-                ),
-                "tag_ids": [1],
-            },
-            {
-                "title": "Scaled monitoring",
-                "minutes": 8,
-                "blurb": (
-                    "Keep measurement affordable once the programme covers "
-                    "thousands of households."
-                ),
-                "tag_ids": [9],
             },
         ],
     },
@@ -582,48 +584,50 @@ CURRICULUM: List[Dict[str, Any]] = [
         "tag_ids": [2, 4],
         "chapters": [
             {
-                "title": "Due diligence reporting",
+                "title": "Reporting and sharing insights",
                 "minutes": 8,
-                "blurb": (
-                    "What CSDDD and comparable regimes expect you to be able "
-                    "to show."
+                "intro": (
+                    "Monitoring results only create value when they are "
+                    "used. This chapter covers how to turn your results into "
+                    "a clear, honest story for internal decision-makers, how "
+                    "to report progress against your targets, and how to "
+                    "make your results comparable with others. It answers "
+                    "three questions."
                 ),
                 "tag_ids": [4],
             },
             {
                 "title": "Sustainability reports",
                 "minutes": 8,
-                "blurb": (
-                    "Report income progress honestly, including what has not "
-                    "worked yet."
+                "intro": (
+                    "Public reporting shows stakeholders what you are doing "
+                    "on living income and what it is achieving. This chapter "
+                    "covers what to include in a credible public disclosure, "
+                    "which high-level indicators to report, and other "
+                    "benchmarks to report against. It answers three "
+                    "questions."
                 ),
                 "tag_ids": [],
             },
             {
                 "title": "Lessons learned / sector insights",
                 "minutes": 6,
-                "blurb": (
-                    "Which findings are worth sharing beyond your own supply "
-                    "chain."
+                "intro": (
+                    "Sharing what worked, and what did not, helps the whole "
+                    "sector move faster towards living incomes. This chapter "
+                    "covers why and how to share learnings, a simple case "
+                    "study template, and key considerations for your type "
+                    "of company. It answers three questions."
                 ),
                 "tag_ids": [],
-            },
-            {
-                "title": "DD Summary",
-                "minutes": 6,
-                "blurb": (
-                    "A one-page summary of your due diligence position for "
-                    "internal sign-off."
-                ),
-                "tag_ids": [4],
             },
         ],
     },
 ]
 
 
-def _placeholder_html(title: str, blurb: str) -> str:
-    return f"<h2>{escape(title)}</h2><p>{escape(blurb)}</p>"
+def _placeholder_html(title: str, intro: str) -> str:
+    return f"<h2>{escape(title)}</h2><p>{escape(intro)}</p>"
 
 
 def _build_curriculum(
@@ -668,7 +672,7 @@ def _build_curriculum(
                     "chapter_number": number,
                     "title": chapter["title"],
                     "content_html": _placeholder_html(
-                        chapter["title"], chapter["blurb"]
+                        chapter["title"], chapter["intro"]
                     ),
                     "estimated_minutes": chapter["minutes"],
                 }
