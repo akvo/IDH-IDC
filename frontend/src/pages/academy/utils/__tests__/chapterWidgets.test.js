@@ -68,6 +68,26 @@ describe("chapter widgets", () => {
       expect(root.querySelector('[data-tab-panel="a"]').hidden).toBe(false);
     });
 
+    it("marks the tabs before the selected one as past", () => {
+      const root = mount(`
+        <div data-tabs="steps">
+          <button data-tab="1">1</button>
+          <button data-tab="2">2</button>
+          <button data-tab="3">3</button>
+        </div>`);
+      initChapterWidgets(root);
+      const past = () =>
+        Array.from(root.querySelectorAll("[data-tab]")).map((tab) =>
+          tab.hasAttribute("data-tab-past")
+        );
+
+      expect(past()).toEqual([false, false, false]);
+      click(root, '[data-tab="3"]');
+      expect(past()).toEqual([true, true, false]);
+      click(root, '[data-tab="2"]');
+      expect(past()).toEqual([true, false, false]);
+    });
+
     it("keeps nested tab groups independent", () => {
       const root = mount(`
         <div data-tabs id="outer">

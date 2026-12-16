@@ -5,15 +5,18 @@
 // - `data-go-screen="3"`: opens screen 3 of the chapter (1-based)
 // - `data-flip`: flips the card; its `data-flip-inner` child rotates
 // - `data-tabs`: a tab group; each `data-tab="key"` shows the
-//   `data-tab-panel="key"` with the same key and hides the others
+//   `data-tab-panel="key"` with the same key and hides the others. Tabs
+//   before the selected one get `data-tab-past`, for step-by-step groups
+//   (`data-tabs="steps"` or `"progress"`, styled by the learning page).
 
 const select = (tabs, key) => {
+  let past = true;
   tabs.querySelectorAll("[data-tab]").forEach((tab) => {
     if (tab.closest("[data-tabs]") === tabs) {
-      tab.setAttribute(
-        "aria-selected",
-        String(tab.getAttribute("data-tab") === key)
-      );
+      const selected = tab.getAttribute("data-tab") === key;
+      past = past && !selected;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.toggleAttribute("data-tab-past", past);
     }
   });
   tabs.querySelectorAll("[data-tab-panel]").forEach((panel) => {

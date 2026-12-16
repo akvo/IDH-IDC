@@ -644,6 +644,23 @@ describe("ModuleLearningPage", () => {
       ).toHaveAttribute("aria-current", "step");
     });
 
+    it("leaves out the white card for screens that draw their own", async () => {
+      academyService.getChapter.mockResolvedValue({
+        id: 101,
+        content_html:
+          '<section data-screen-label="Intro"><p>Framed</p></section>' +
+          '<section data-screen-label="Story" data-screen-frame="none"><p>Own cards</p></section>',
+      });
+      renderPage();
+      const card = () => screen.getByRole("article");
+
+      await screen.findByText("Framed");
+      expect(card()).not.toHaveClass("academy-learning-card--bare");
+      fireEvent.click(screen.getByRole("button", { name: "Next step" }));
+      expect(screen.getByText("Own cards")).toBeVisible();
+      expect(card()).toHaveClass("academy-learning-card--bare");
+    });
+
     it("completes the module on the last screen of the last chapter", async () => {
       renderPage("/academy/modules/11?chapter=103");
       await screen.findByText("Chapter 103 screen 1");

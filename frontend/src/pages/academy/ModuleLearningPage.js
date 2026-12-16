@@ -474,6 +474,10 @@ const ModuleLearningPage = () => {
         <article
           className={`academy-learning-card${
             hasScreens ? " academy-learning-card--screen" : ""
+          }${
+            hasScreens && !chapterScreens[screenIndex].framed
+              ? " academy-learning-card--bare"
+              : ""
           }`}
           aria-labelledby="academy-learning-title"
         >

@@ -11,10 +11,29 @@ describe("splitChapterScreens", () => {
       "In this chapter",
       "Essentials",
     ]);
+    expect(screens.map(({ framed }) => framed)).toEqual([true, true]);
     // The whole section is kept, so its own layout styles still apply
     expect(screens[0].html).toBe(
       '<section data-screen-label="In this chapter" style="padding:20px"><h2>One</h2></section>'
     );
+  });
+
+  it("marks screens that draw their own cards as unframed", () => {
+    const [screen] = splitChapterScreens(
+      '<section data-screen-label="Story" data-screen-frame="none"><div>Card</div></section>'
+    );
+
+    expect(screen.framed).toBe(false);
+  });
+
+  it("keeps new-tab links and makes them safe", () => {
+    const html = sanitizeHtml(
+      '<a href="https://example.org" target="_blank">Source</a><a href="/x">Local</a>'
+    );
+
+    expect(html).toContain('target="_blank"');
+    expect(html).toContain('rel="noopener noreferrer"');
+    expect(html).toContain('<a href="/x">Local</a>');
   });
 
   it("treats content without labelled sections as one screen", () => {

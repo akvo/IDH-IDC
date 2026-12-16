@@ -78,11 +78,22 @@ export const getModulePath = (moduleId, chapterId) => {
 // Academy HTML (course summary, chapter content) comes from the API as
 // authored markup; strip scripts, handlers and other unsafe markup before
 // rendering it
-export const sanitizeHtml = (html) => DOMPurify.sanitize(html || "");
+// Links that open a new tab (chapter sources) keep `target` but cannot reach
+// back into the app
+DOMPurify.addHook("afterSanitizeAttributes", (node) => {
+  if (node.tagName === "A" && node.getAttribute("target") === "_blank") {
+    node.setAttribute("rel", "noopener noreferrer");
+  }
+});
+
+export const sanitizeHtml = (html) =>
+  DOMPurify.sanitize(html || "", { ADD_ATTR: ["target"] });
 
 // A chapter's screens (the learning page shows one at a time): its top-level
 // `<section data-screen-label="...">` elements. Content without them is a
 // single screen, so this returns [] and the page renders the whole HTML.
+// A screen with `data-screen-frame="none"` draws its own cards, so the page
+// leaves out the white card around it.
 export const splitChapterScreens = (html) => {
   const template = document.createElement("template");
   template.innerHTML = html || "";
@@ -90,6 +101,7 @@ export const splitChapterScreens = (html) => {
     .filter((element) => element.matches("section[data-screen-label]"))
     .map((element) => ({
       label: element.dataset.screenLabel,
+      framed: element.dataset.screenFrame !== "none",
       html: element.outerHTML,
     }));
 };

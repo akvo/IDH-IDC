@@ -111,6 +111,12 @@
     background: $bg-color-white;
     color: $academy-learning-heading;
 
+    // A screen that draws its own cards sits straight on the navy stage
+    &--bare {
+      border-radius: 0;
+      background: transparent;
+    }
+
     // A designed screen fills the card edge to edge
     &--screen {
       padding: 0;
@@ -308,6 +314,45 @@
     [aria-selected="true"] [data-tab-number] {
       background: var(--li-accent);
       color: $academy-learning-heading;
+    }
+
+    // Steps not reached yet stay blank; reached ones keep a light fill
+    [data-tabs="progress"] [data-tab-number] {
+      background: #ffffff;
+    }
+
+    [data-tabs="progress"] [data-tab-past] [data-tab-number] {
+      background: var(--li-accent-faint);
+    }
+
+    // Numbered step tracker: circles on a line instead of bordered tabs
+    [data-tabs="steps"] {
+      [data-tab],
+      [data-tab]:hover,
+      [data-tab][aria-selected="true"] {
+        border: 0;
+        background: none;
+        color: #667085;
+      }
+
+      [data-tab][aria-selected="true"] {
+        color: $academy-learning-heading;
+      }
+
+      [data-tab-number] {
+        border: 2px solid #f2cc8f;
+        background: #ffffff;
+      }
+
+      [data-tab-past] [data-tab-number] {
+        border-color: var(--li-accent);
+        background: var(--li-accent-faint);
+      }
+
+      [aria-selected="true"] [data-tab-number] {
+        border-color: var(--li-accent);
+        background: var(--li-accent);
+      }
     }
 
     // Panels often lay themselves out with an inline display
