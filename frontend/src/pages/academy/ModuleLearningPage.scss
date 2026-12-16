@@ -271,7 +271,8 @@
     // runs longer, clipped boxes (the screen, its cards) scroll instead of
     // cutting it off. The scrollbar stays hidden so it does not cut into the
     // rounded card borders.
-    [style*="overflow:hidden"] {
+    [style*="overflow:hidden"],
+    [style*="overflow:auto"] {
       overflow-y: auto !important;
       scrollbar-width: none;
 
