@@ -8,6 +8,8 @@ from sqlalchemy.orm import Session
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MASTER_DIR = os.path.join(BASE_DIR, "source", "master")
+# Designed chapter content, one file per chapter (spec 025)
+CHAPTER_HTML_DIR = "academy_chapters"
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
@@ -854,6 +856,20 @@ def seed_modules(session: Session) -> None:
     print(f"[OK] Seeded {len(modules_to_insert)} academy modules.")
 
 
+def load_chapter_html(module_number: int, chapter_number: int) -> Optional[str]:
+    """Return a chapter's designed HTML file, if there is one."""
+    file_path = os.path.join(
+        MASTER_DIR,
+        CHAPTER_HTML_DIR,
+        f"module-{module_number}-chapter-{chapter_number}.html",
+    )
+    if not os.path.exists(file_path):
+        return None
+    with open(file_path, encoding="utf-8") as file:
+        html = file.read().strip()
+    return html or None
+
+
 def seed_chapters(session: Session) -> None:
     df = load_csv("academy_chapters.csv")
     chapters_to_insert = (
@@ -861,16 +877,18 @@ def seed_chapters(session: Session) -> None:
     )
 
     for item in chapters_to_insert:
+        module_id = int(item["module_id"])
+        chapter_number = int(item["chapter_number"])
+        # A designed chapter file replaces the placeholder content
+        content_html = load_chapter_html(module_id, chapter_number)
+        if content_html is None and pd.notna(item.get("content_html")):
+            content_html = str(item["content_html"])
         chapter = AcademyChapter(
             id=int(item["id"]) if "id" in item and pd.notna(item["id"]) else None,
-            module_id=int(item["module_id"]),
-            chapter_number=int(item["chapter_number"]),
+            module_id=module_id,
+            chapter_number=chapter_number,
             title=str(item["title"]),
-            content_html=(
-                str(item["content_html"])
-                if pd.notna(item.get("content_html"))
-                else None
-            ),
+            content_html=content_html,
             estimated_minutes=int(item.get("estimated_minutes", 5)),
         )
         session.add(chapter)

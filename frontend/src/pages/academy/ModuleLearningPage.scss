@@ -241,6 +241,12 @@
   .academy-learning-card--screen .academy-learning-content {
     color: $academy-learning-heading;
 
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
     :is(p, span, a, li, strong, em) {
       font-size: inherit;
       line-height: inherit;
@@ -256,24 +262,26 @@
     }
   }
 
-  // Chapter widgets (see utils/chapterWidgets.js). A tab group can set its
-  // own accent: style="--li-accent: #e39b2d; --li-accent-soft: #fff8ec"
+  // Chapter widgets (see utils/chapterWidgets.js). A screen or tab group can
+  // set its own accent: style="--li-accent: #e39b2d; --li-accent-soft: #fff8ec"
   .academy-learning-content {
+    --li-accent: #e39b2d;
+    --li-accent-soft: #fff8ec;
+    --li-accent-faint: #fdf1dc;
+    --li-accent-ink: #8a5410;
+
     :is([data-tab], [data-flip], [data-go-screen]) {
       cursor: pointer;
+    }
+
+    [data-go-screen]:hover {
+      background: var(--li-accent-soft);
     }
 
     button:is([data-tab], [data-flip], [data-go-screen]) {
       font: inherit;
       color: inherit;
       text-align: left;
-    }
-
-    [data-tabs] {
-      --li-accent: #e39b2d;
-      --li-accent-soft: #fff8ec;
-      --li-accent-faint: #fdf1dc;
-      --li-accent-ink: #8a5410;
     }
 
     [data-tab] {
