@@ -266,6 +266,19 @@
     img {
       max-width: 100%;
     }
+
+    // Screens are laid out for the design's narrower font; where the text
+    // runs longer, clipped boxes (the screen, its cards) scroll instead of
+    // cutting it off. The scrollbar stays hidden so it does not cut into the
+    // rounded card borders.
+    [style*="overflow:hidden"] {
+      overflow-y: auto !important;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
   }
 
   // Chapter widgets (see utils/chapterWidgets.js). A screen or tab group can
