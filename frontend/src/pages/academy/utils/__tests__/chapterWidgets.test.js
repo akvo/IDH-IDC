@@ -1,0 +1,139 @@
+import {
+  handleChapterWidgetClick,
+  initChapterWidgets,
+} from "../chapterWidgets";
+
+const mount = (html) => {
+  const root = document.createElement("div");
+  root.innerHTML = html;
+  document.body.appendChild(root);
+  return root;
+};
+
+const click = (root, selector, goToScreen = jest.fn()) => {
+  const target = root.querySelector(selector);
+  handleChapterWidgetClick({ target }, { goToScreen });
+  return goToScreen;
+};
+
+const tabsHtml = `
+  <div data-tabs>
+    <button type="button" data-tab="a"><span data-tab-number>1</span> A</button>
+    <button type="button" data-tab="b">B</button>
+    <div data-tab-panel="a">Panel A</div>
+    <div data-tab-panel="b" style="display:flex">Panel B</div>
+  </div>`;
+
+describe("chapter widgets", () => {
+  afterEach(() => {
+    document.body.innerHTML = "";
+  });
+
+  describe("tabs", () => {
+    it("selects the first tab and shows only its panel", () => {
+      const root = mount(tabsHtml);
+      initChapterWidgets(root);
+
+      const [a, b] = root.querySelectorAll("[data-tab]");
+      expect(a).toHaveAttribute("role", "tab");
+      expect(a).toHaveAttribute("aria-selected", "true");
+      expect(b).toHaveAttribute("aria-selected", "false");
+      expect(root.querySelector('[data-tab-panel="a"]').hidden).toBe(false);
+      expect(root.querySelector('[data-tab-panel="b"]').hidden).toBe(true);
+    });
+
+    it("keeps an authored selection", () => {
+      const root = mount(
+        tabsHtml.replace('data-tab="b"', 'data-tab="b" aria-selected="true"')
+      );
+      initChapterWidgets(root);
+
+      expect(root.querySelector('[data-tab-panel="b"]').hidden).toBe(false);
+      expect(root.querySelector('[data-tab-panel="a"]').hidden).toBe(true);
+    });
+
+    it("switches panels on click, also from inside a tab", () => {
+      const root = mount(tabsHtml);
+      initChapterWidgets(root);
+
+      click(root, '[data-tab="b"]');
+      expect(root.querySelector('[data-tab-panel="b"]').hidden).toBe(false);
+      expect(root.querySelector('[data-tab-panel="a"]').hidden).toBe(true);
+
+      click(root, "[data-tab-number]");
+      expect(root.querySelector('[data-tab="a"]')).toHaveAttribute(
+        "aria-selected",
+        "true"
+      );
+      expect(root.querySelector('[data-tab-panel="a"]').hidden).toBe(false);
+    });
+
+    it("keeps nested tab groups independent", () => {
+      const root = mount(`
+        <div data-tabs id="outer">
+          <button data-tab="x">X</button>
+          <div data-tab-panel="x">
+            <div data-tabs id="inner">
+              <button data-tab="x">Inner X</button>
+              <button data-tab="y">Inner Y</button>
+              <div data-tab-panel="x">Inner panel X</div>
+              <div data-tab-panel="y">Inner panel Y</div>
+            </div>
+          </div>
+        </div>`);
+      initChapterWidgets(root);
+
+      click(root, '#inner [data-tab="y"]');
+      expect(root.querySelector('#outer > [data-tab-panel="x"]').hidden).toBe(
+        false
+      );
+      expect(root.querySelector('#inner [data-tab-panel="y"]').hidden).toBe(
+        false
+      );
+      expect(root.querySelector('#inner [data-tab-panel="x"]').hidden).toBe(
+        true
+      );
+    });
+  });
+
+  describe("flip cards", () => {
+    it("starts on the front and flips back and forth", () => {
+      const root = mount(
+        '<button data-flip><div data-flip-inner><span id="front">Q</span></div></button>'
+      );
+      initChapterWidgets(root);
+      const card = root.querySelector("[data-flip]");
+      expect(card).toHaveAttribute("aria-pressed", "false");
+
+      click(root, "#front");
+      expect(card).toHaveAttribute("aria-pressed", "true");
+      click(root, "#front");
+      expect(card).toHaveAttribute("aria-pressed", "false");
+    });
+  });
+
+  describe("screen jumps", () => {
+    it("opens the given screen, counted from 1", () => {
+      const root = mount(
+        '<button data-go-screen="3"><span id="label">Question 2</span></button>'
+      );
+
+      expect(click(root, "#label")).toHaveBeenCalledWith(2);
+    });
+
+    it.each(["0", "x", "1.5", ""])("ignores an invalid screen %p", (value) => {
+      const root = mount(`<button data-go-screen="${value}">Go</button>`);
+
+      expect(click(root, "button")).not.toHaveBeenCalled();
+    });
+  });
+
+  it("ignores clicks outside widgets", () => {
+    const root = mount("<p>Plain text</p>");
+
+    expect(click(root, "p")).not.toHaveBeenCalled();
+    expect(() =>
+      handleChapterWidgetClick({ target: null }, { goToScreen: jest.fn() })
+    ).not.toThrow();
+  });
+});

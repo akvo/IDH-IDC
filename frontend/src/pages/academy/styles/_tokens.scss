@@ -43,13 +43,29 @@ $academy-status-progress-text: #006eb8;
 $academy-status-pending-bg: #fffaeb; // --color-yellow-10
 $academy-status-pending-text: #ff6e1a; // --color-orange-90
 
-// Module learning page: navy frame around the white content card
-$academy-learning-bg: #0b2a4a;
-$academy-learning-footer-bg: #12365c;
+// Module learning page (Claude Design chapter pages): a 1440 x 800 stage
+// scaled to the window. Below the 80px global header that leaves 1440 x 720
+// for the breadcrumb bar, the 1032 x 550 content card and the footer.
+$academy-learning-stage-width: 1440px;
+$academy-learning-stage-height: 720px;
+$academy-learning-card-width: 1032px;
+$academy-learning-card-height: 550px;
+$academy-learning-card-radius: 28px;
+$academy-learning-bg: #00263f;
+$academy-learning-footer-bg: #003152;
 $academy-learning-text: #fff;
-$academy-learning-text-muted: rgba(255, 255, 255, 0.6);
-$academy-learning-control-stroke: rgba(255, 255, 255, 0.4);
-$academy-learning-accent: #7cb9e8; // current breadcrumb, focus ring
+$academy-learning-crumb: #d0d5dd;
+$academy-learning-crumb-separator: #98a2b3;
+$academy-learning-accent: #5fa8e0; // current breadcrumb, outlines, focus
+$academy-learning-icon: #cfe3f5;
+$academy-learning-control-hover-bg: #003a60;
+$academy-learning-previous-text: #9cc9ec;
+$academy-learning-disabled: #0b4870;
+$academy-learning-step: #7fa3bf; // reached screens, Skip
+$academy-learning-step-empty: #cfe3f5;
+$academy-learning-cta: #0060a8;
+$academy-learning-cta-hover: #00528f;
+$academy-learning-heading: #101828;
 
 // Academy footer
 $academy-disclaimer-bg: #002744;

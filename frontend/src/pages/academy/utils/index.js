@@ -79,3 +79,17 @@ export const getModulePath = (moduleId, chapterId) => {
 // authored markup; strip scripts, handlers and other unsafe markup before
 // rendering it
 export const sanitizeHtml = (html) => DOMPurify.sanitize(html || "");
+
+// A chapter's screens (the learning page shows one at a time): its top-level
+// `<section data-screen-label="...">` elements. Content without them is a
+// single screen, so this returns [] and the page renders the whole HTML.
+export const splitChapterScreens = (html) => {
+  const template = document.createElement("template");
+  template.innerHTML = html || "";
+  return Array.from(template.content.children)
+    .filter((element) => element.matches("section[data-screen-label]"))
+    .map((element) => ({
+      label: element.dataset.screenLabel,
+      html: element.outerHTML,
+    }));
+};
