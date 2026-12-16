@@ -1,6 +1,7 @@
 import os
 import sys
-from typing import Any, Dict, List, Optional
+from html import escape
+from typing import Any, Dict, List, Optional, Tuple
 import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -294,903 +295,392 @@ DEFAULT_GLOSSARY_TERMS: List[Dict[str, Any]] = [
 ]
 
 # ============================================================
-# 4. DEFAULT DATA: 6 MODULES
+# 4. DEFAULT DATA: 6 MODULES, 27 CHAPTERS
 # ============================================================
-DEFAULT_MODULES: List[Dict[str, Any]] = [
+# Course structure of the Living Income Academy prototype (Claude Design).
+# Chapter content is a placeholder built from the design's chapter blurb
+# until the designed chapter screens are ported. Tags reuse the 10 catalog
+# tags above (by id) so the course filters stay the same.
+CURRICULUM: List[Dict[str, Any]] = [
     {
-        "id": 1,
-        "order_index": 1,
-        "title": "The Concept of Living Income",
+        "title": "The concept of Living Income",
         "description": (
-            "Establish a solid foundation to act on living income, ensuring "
-            "internal alignment and understanding in priority areas."
+            "The introduction module: what living income is, why it matters "
+            "and how the movement came about."
         ),
-        "estimated_minutes": 16,
         "icon_theme": "blue",
+        "tag_ids": [1, 2],
+        "chapters": [
+            {
+                "title": "Why living income matters to farmers and companies",
+                "minutes": 6,
+                "blurb": (
+                    "The case from both sides: household viability for "
+                    "farmers, supply security for companies."
+                ),
+                "tag_ids": [2],
+            },
+            {
+                "title": "What is living income and why is it useful?",
+                "minutes": 5,
+                "blurb": (
+                    "The definition, how it differs from minimum wage and "
+                    "poverty lines, and what it lets you measure."
+                ),
+                "tag_ids": [1],
+            },
+            {
+                "title": "Living income and other impact areas",
+                "minutes": 6,
+                "blurb": (
+                    "How income interacts with child labour, deforestation "
+                    "and gender outcomes."
+                ),
+                "tag_ids": [5, 10],
+            },
+            {
+                "title": "The living income movement",
+                "minutes": 5,
+                "blurb": (
+                    "Who set the agenda, which commitments exist, and where "
+                    "the sector is heading."
+                ),
+                "tag_ids": [],
+            },
+        ],
     },
     {
-        "id": 2,
-        "order_index": 2,
+        "title": "Laying the Groundwork",
+        "description": (
+            "Align on the “why”, “what” and “who” "
+            "of living incomes: a solid foundation, internal alignment and "
+            "understanding in priority areas."
+        ),
+        "icon_theme": "green",
+        "tag_ids": [4],
+        "chapters": [
+            {
+                "title": "Where to start (materiality)",
+                "minutes": 6,
+                "blurb": (
+                    "Work out where living income risk is material to your "
+                    "business before committing resources."
+                ),
+                "tag_ids": [4],
+            },
+            {
+                "title": "Internal buy-in",
+                "minutes": 8,
+                "blurb": (
+                    "Who needs to agree, what they each care about, and how "
+                    "to get procurement in the room."
+                ),
+                "tag_ids": [6],
+            },
+        ],
+    },
+    {
         "title": "Measuring & Analysis",
         "description": (
-            "Use recognised standards to identify credible living income "
-            "benchmarks, calculate income gaps and assess verification options."
+            "Understand where you are, and where you need to go: credible "
+            "benchmarks, income gaps and verification options."
         ),
-        "estimated_minutes": 20,
-        "icon_theme": "green",
+        "icon_theme": "pink",
+        "tag_ids": [1, 3, 9],
+        "chapters": [
+            {
+                "title": "Intro",
+                "minutes": 4,
+                "blurb": (
+                    "What a defensible gap figure needs, and the sequence "
+                    "this module follows."
+                ),
+                "tag_ids": [1],
+            },
+            {
+                "title": "Identify the living income benchmark",
+                "minutes": 8,
+                "blurb": (
+                    "Find an existing benchmark for your region, or decide "
+                    "when a new study is warranted."
+                ),
+                "tag_ids": [3],
+            },
+            {
+                "title": "Design and conduct a baseline study",
+                "minutes": 12,
+                "blurb": (
+                    "Sampling, instruments and fieldwork choices that keep "
+                    "your data usable."
+                ),
+                "tag_ids": [1, 9],
+            },
+            {
+                "title": "Adjust benchmark",
+                "minutes": 6,
+                "blurb": (
+                    "Bring an older benchmark to the current year with a "
+                    "credible national index."
+                ),
+                "tag_ids": [3],
+            },
+            {
+                "title": (
+                    "Analysis: assessing the income gap and current challenges"
+                ),
+                "minutes": 12,
+                "blurb": (
+                    "Compare actual household income to the benchmark and "
+                    "read what drives the gap."
+                ),
+                "tag_ids": [2],
+            },
+            {
+                "title": "Verify and Align Stakeholders",
+                "minutes": 8,
+                "blurb": (
+                    "Test your numbers with suppliers and partners before "
+                    "you build a programme on them."
+                ),
+                "tag_ids": [4],
+            },
+        ],
     },
     {
-        "id": 3,
-        "order_index": 3,
         "title": "Building the Business Case",
         "description": (
-            "Align internal and external stakeholders on the value "
-            "proposition and strategic priorities. Design your Living Income "
-            "strategy and mobilise resources."
+            "Understand value and enable investment: align stakeholders on "
+            "the value proposition and mobilise resources."
         ),
-        "estimated_minutes": 18,
-        "icon_theme": "pink",
+        "icon_theme": "purple",
+        "tag_ids": [4, 6],
+        "chapters": [
+            {
+                "title": "Align stakeholders on the value proposition",
+                "minutes": 8,
+                "blurb": (
+                    "Bring internal and external stakeholders behind the "
+                    "strategic priorities before asking for budget."
+                ),
+                "tag_ids": [],
+            },
+            {
+                "title": "Building the Business Case",
+                "minutes": 10,
+                "blurb": (
+                    "Turn living income from a compliance topic into a "
+                    "commercial argument leadership recognises."
+                ),
+                "tag_ids": [6],
+            },
+            {
+                "title": "Design your strategy and mobilise resources",
+                "minutes": 10,
+                "blurb": (
+                    "Turn the business case into a resourced living income "
+                    "strategy with owners and milestones."
+                ),
+                "tag_ids": [],
+            },
+        ],
     },
     {
-        "id": 4,
-        "order_index": 4,
         "title": "Implementing Solutions",
         "description": (
-            "Take coordinated, targeted action to close the living income gap. "
-            "Identify priority regions, commodities or household segments and "
-            "determine a smart-mix of interventions to improve income drivers."
+            "Take coordinated, targeted action to close the living income "
+            "gap with a smart-mix of interventions that improve income "
+            "drivers."
         ),
-        "estimated_minutes": 25,
-        "icon_theme": "purple",
+        "icon_theme": "cyan",
+        "tag_ids": [6, 7, 8],
+        "chapters": [
+            {
+                "title": "Address challenges based on due diligence assessment",
+                "minutes": 8,
+                "blurb": (
+                    "Translate your salient risks into a shortlist of things "
+                    "worth acting on."
+                ),
+                "tag_ids": [4],
+            },
+            {
+                "title": (
+                    "Design and implement interventions to address key "
+                    "challenges and narrow the gap"
+                ),
+                "minutes": 14,
+                "blurb": (
+                    "Compare interventions on cost, evidence and time to "
+                    "effect, then sequence them."
+                ),
+                "tag_ids": [8],
+            },
+            {
+                "title": "Procurement",
+                "minutes": 10,
+                "blurb": (
+                    "Contracts, premiums and sourcing terms that move "
+                    "household income."
+                ),
+                "tag_ids": [6, 7],
+            },
+            {
+                "title": "Scale Solutions",
+                "minutes": 8,
+                "blurb": (
+                    "What has to be true before a pilot is worth scaling "
+                    "across your supply base."
+                ),
+                "tag_ids": [],
+            },
+            {
+                "title": "Policy advocacy / systemic shifts",
+                "minutes": 8,
+                "blurb": (
+                    "Where company action stops and sector or policy change "
+                    "has to take over."
+                ),
+                "tag_ids": [],
+            },
+            {
+                "title": "Track progress",
+                "minutes": 6,
+                "blurb": (
+                    "The small set of indicators worth following between "
+                    "full measurement rounds."
+                ),
+                "tag_ids": [1],
+            },
+            {
+                "title": "Pilot / programme monitoring and evaluation",
+                "minutes": 10,
+                "blurb": (
+                    "Design evaluation into the pilot so you can tell effect "
+                    "from coincidence."
+                ),
+                "tag_ids": [1],
+            },
+            {
+                "title": "Scaled monitoring",
+                "minutes": 8,
+                "blurb": (
+                    "Keep measurement affordable once the programme covers "
+                    "thousands of households."
+                ),
+                "tag_ids": [9],
+            },
+        ],
     },
     {
-        "id": 5,
-        "order_index": 5,
         "title": "Reporting & Sharing Insights",
         "description": (
-            "Build trust, knowledge, and demonstrate compliance through "
-            "transparent reporting and shared learning that supports broader "
+            "Build trust, share what you’ve learned, and learn from "
+            "others through transparent reporting that supports broader "
             "advocacy."
         ),
-        "estimated_minutes": 15,
-        "icon_theme": "cyan",
-    },
-    {
-        "id": 6,
-        "order_index": 6,
-        "title": "Continuous Learning & Sector Collaboration",
-        "description": (
-            "Collaborate across pre-competitive coalitions, embed sustainable "
-            "procurement practices, and drive continuous improvement."
-        ),
-        "estimated_minutes": 22,
         "icon_theme": "yellow",
+        "tag_ids": [2, 4],
+        "chapters": [
+            {
+                "title": "Due diligence reporting",
+                "minutes": 8,
+                "blurb": (
+                    "What CSDDD and comparable regimes expect you to be able "
+                    "to show."
+                ),
+                "tag_ids": [4],
+            },
+            {
+                "title": "Sustainability reports",
+                "minutes": 8,
+                "blurb": (
+                    "Report income progress honestly, including what has not "
+                    "worked yet."
+                ),
+                "tag_ids": [],
+            },
+            {
+                "title": "Lessons learned / sector insights",
+                "minutes": 6,
+                "blurb": (
+                    "Which findings are worth sharing beyond your own supply "
+                    "chain."
+                ),
+                "tag_ids": [],
+            },
+            {
+                "title": "DD Summary",
+                "minutes": 6,
+                "blurb": (
+                    "A one-page summary of your due diligence position for "
+                    "internal sign-off."
+                ),
+                "tag_ids": [4],
+            },
+        ],
     },
 ]
 
 
-def _build_html_content(
-    title: str,
-    intro: str,
-    context: str,
-    bullet_items: List[str],
-    takeaways: List[str],
-) -> str:
-    bullets_html = "".join(f"<li>{item}</li>" for item in bullet_items)
-    takeaways_html = "".join(f"<li>{item}</li>" for item in takeaways)
-    return (
-        f"<h2>{title}</h2>"
-        f"<p>{intro}</p>"
-        f'<div class="callout-box"><strong>Key Context:</strong> {context}</div>'
-        f"<ul>{bullets_html}</ul>"
-        f'<div class="key-takeaways"><h3>Key Takeaways</h3>'
-        f"<ul>{takeaways_html}</ul></div>"
-    )
+def _placeholder_html(title: str, blurb: str) -> str:
+    return f"<h2>{escape(title)}</h2><p>{escape(blurb)}</p>"
 
 
-# ============================================================
-# 5. DEFAULT DATA: 27 CHAPTERS
-# ============================================================
-DEFAULT_CHAPTERS: List[Dict[str, Any]] = [
-    # Module 1 (Chapters 1 - 4)
-    {
-        "id": 1,
-        "module_id": 1,
-        "chapter_number": 1,
-        "title": "Why Living Income Matters to Farmers and Companies",
-        "content_html": _build_html_content(
-            title="Why Living Income Matters to Farmers and Companies",
-            intro=(
-                "A living income is a human right and the cornerstone of "
-                "sustainable agricultural supply chains. When farmers earn a "
-                "decent livelihood, communities flourish and supply security "
-                "is ensured."
-            ),
-            context=(
-                "Poverty is the root cause of systemic issues including child "
-                "labor, deforestation, and rural youth migration away from "
-                "farming."
-            ),
-            bullet_items=[
-                "Smallholder vulnerability directly threatens long-term supply",
-                "Corporate reputational risk and mandatory ESG disclosures",
-                "Economic empowerment enables farm investment and renewal",
-            ],
-            takeaways=[
-                "Living income is essential for supply chain resilience.",
-                "Root cause interventions outperform symptomatic aid.",
-            ],
-        ),
-        "estimated_minutes": 5,
-    },
-    {
-        "id": 2,
-        "module_id": 1,
-        "chapter_number": 2,
-        "title": "Living Income vs Living Wage: Understanding the Distinction",
-        "content_html": _build_html_content(
-            title="Living Income vs Living Wage: Understanding the Distinction",
-            intro=(
-                "While living wage applies to hired formal or informal "
-                "employees, living income applies to self-employed "
-                "smallholder households."
-            ),
-            context=(
-                "Smallholders bear production, climatic, and market price "
-                "risks that salaried laborers do not directly shoulder."
-            ),
-            bullet_items=[
-                "Living wage is tied to individual worker remuneration",
-                "Living income calculates total net household earnings",
-                "Smallholder costs of production must be deducted from revenue",
-            ],
-            takeaways=[
-                "Never conflate wage per worker with net income per household.",
-                "Accounting for cost of production is non-negotiable.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 3,
-        "module_id": 1,
-        "chapter_number": 3,
-        "title": "Key Principles of the IDH Roadmap on Living Income",
-        "content_html": _build_html_content(
-            title="Key Principles of the IDH Roadmap on Living Income",
-            intro=(
-                "The IDH Roadmap provides a step-by-step pathway for "
-                "companies to take concrete, measurable action on living income."
-            ),
-            context=(
-                "Action must move beyond philanthropy to core commercial and "
-                "procurement practices."
-            ),
-            bullet_items=[
-                "Standardized measurement standards based on Anker methodology",
-                "Smart-mix strategy tailored to diverse farmer segments",
-                "Pre-competitive collaboration to share sector costs",
-            ],
-            takeaways=[
-                "Follow a structured 5-to-6 stage roadmap for credible progress.",
-                "Integrate living income into core purchasing practices.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 4,
-        "module_id": 1,
-        "chapter_number": 4,
-        "title": "Setting Organizational Ambition and Scope",
-        "content_html": _build_html_content(
-            title="Setting Organizational Ambition and Scope",
-            intro=(
-                "Successful living income initiatives start with explicit "
-                "leadership commitments, defined target origins, and clear "
-                "timelines."
-            ),
-            context=(
-                "Focusing on high-risk origins with high commodity dependency "
-                "maximizes social impact."
-            ),
-            bullet_items=[
-                "Defining baseline years and milestone targets (e.g., 2030)",
-                "Securing cross-functional executive and commercial sponsorship",
-                "Prioritizing origins using materiality and poverty data",
-            ],
-            takeaways=[
-                "Establish clear time-bound corporate commitments.",
-                "Engage commercial procurement early in the scoping phase.",
-            ],
-        ),
-        "estimated_minutes": 3,
-    },
-    # Module 2 (Chapters 5 - 9)
-    {
-        "id": 5,
-        "module_id": 2,
-        "chapter_number": 1,
-        "title": "Living Income Benchmarks and Anker Methodology",
-        "content_html": _build_html_content(
-            title="Living Income Benchmarks and Anker Methodology",
-            intro=(
-                "Credible benchmarks establish the local cost of a decent "
-                "standard of living, including nutritious food, decent housing, "
-                "education, healthcare, and an emergency buffer."
-            ),
-            context=(
-                "The Anker Methodology is globally recognised as the gold "
-                "standard for rigorous, independent benchmark studies."
-            ),
-            bullet_items=[
-                "Cost of nutritious, culturally acceptable local diet",
-                "Basic decent housing and essential amenities",
-                "Non-food, non-housing expenses plus 5% unexpected margin",
-            ],
-            takeaways=[
-                "Always use verified, independent living income benchmarks.",
-                "Regularly adjust benchmarks for local inflation.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 6,
-        "module_id": 2,
-        "chapter_number": 2,
-        "title": "Measuring Actual Household Income",
-        "content_html": _build_html_content(
-            title="Measuring Actual Household Income",
-            intro=(
-                "Actual household income measurement requires capturing total "
-                "production, farm-gate prices, production costs, and off-farm "
-                "income sources."
-            ),
-            context=(
-                "Net household income = Gross farm revenues - Production costs "
-                "+ Off-farm income + Remittances."
-            ),
-            bullet_items=[
-                "Surveying cash crop volumes, rejected yields, and home use",
-                "Auditing input costs, hired labor, and transport outlays",
-                "Capturing secondary crops and household non-farm business",
-            ],
-            takeaways=[
-                "Gross revenue is misleading; calculate net household earnings.",
-                "Include diversified farm and non-farm revenue streams.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 7,
-        "module_id": 2,
-        "chapter_number": 3,
-        "title": "Calculating and Visualizing the Living Income Gap",
-        "content_html": _build_html_content(
-            title="Calculating and Visualizing the Living Income Gap",
-            intro=(
-                "The living income gap is the absolute monetary deficit "
-                "between actual net income and the regional living income "
-                "benchmark."
-            ),
-            context=(
-                "Visualizing the gap helps leadership grasp the scale of the "
-                "challenge across sourcing origins."
-            ),
-            bullet_items=[
-                "Absolute gap ($/year) and percentage shortfall calculations",
-                "Distribution curves showing proportion of households below target",
-                "Comparing income gaps across geographic origins and cooperatives",
-            ],
-            takeaways=[
-                "Express gaps both in currency per year and as a percentage.",
-                "Averages conceal acute vulnerability among the poorest tier.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 8,
-        "module_id": 2,
-        "chapter_number": 4,
-        "title": "Farmer Segmentation and Household Economics",
-        "content_html": _build_html_content(
-            title="Farmer Segmentation and Household Economics",
-            intro=(
-                "Farmers are not uniform. Segmentation categorizes smallholders "
-                "by land size, yield, asset access, and alternative income to "
-                "enable targeted support."
-            ),
-            context=(
-                "Treating smallholders as a homogeneous group results in "
-                "inefficient blanket programs that miss the most vulnerable."
-            ),
-            bullet_items=[
-                "Segmenting by viable land area and commercial potential",
-                "Identifying subsistence vs commercialized producer tiers",
-                "Assessing reliance on the target focus commodity",
-            ],
-            takeaways=[
-                "One-size-fits-all programs fail smallholders.",
-                "Differentiate interventions according to segment realities.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 9,
-        "module_id": 2,
-        "chapter_number": 5,
-        "title": "Data Quality, Verification, and Ethical Sourcing",
-        "content_html": _build_html_content(
-            title="Data Quality, Verification, and Ethical Sourcing",
-            intro=(
-                "Robust data governance ensures smallholder data is gathered "
-                "ethically, anonymized responsibly, and verified for high "
-                "fidelity."
-            ),
-            context=(
-                "Farmer consent, data privacy, and statistical confidence are "
-                "essential for credible corporate reporting."
-            ),
-            bullet_items=[
-                "Informed consent and transparent farmer benefit agreements",
-                "Data cleaning, outlier removal, and statistical sampling",
-                "Third-party audit and verification readiness",
-            ],
-            takeaways=[
-                "Respect farmer data sovereignty and ethical consent.",
-                "Rigorous data validation protects against reputational risk.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    # Module 3 (Chapters 10 - 13)
-    {
-        "id": 10,
-        "module_id": 3,
-        "chapter_number": 1,
-        "title": "Developing the Internal Business Case",
-        "content_html": _build_html_content(
-            title="Developing the Internal Business Case",
-            intro=(
-                "Securing organizational buy-in requires framing living income "
-                "not as a cost center, but as an investment in supply "
-                "security and compliance."
-            ),
-            context=(
-                "Aging farmer demographics and declining yields threaten future "
-                "volume requirements."
-            ),
-            bullet_items=[
-                "Linking farmer income to supply continuity and quality",
-                "Mitigating regulatory risks under CSDDD and EUDR",
-                "Demonstrating return on investment through farmer loyalty",
-            ],
-            takeaways=[
-                "Position living income as core procurement risk mitigation.",
-                "Quantify the costs of supply disruption versus intervention.",
-            ],
-        ),
-        "estimated_minutes": 5,
-    },
-    {
-        "id": 11,
-        "module_id": 3,
-        "chapter_number": 2,
-        "title": "Stakeholder Mapping and Supply Chain Alignment",
-        "content_html": _build_html_content(
-            title="Stakeholder Mapping and Supply Chain Alignment",
-            intro=(
-                "Closing living income gaps requires coordinated action "
-                "between traders, processors, retailers, governments, and "
-                "producer organizations."
-            ),
-            context=(
-                "No single company controls 100% of a farmer's crop; shared "
-                "responsibility is essential."
-            ),
-            bullet_items=[
-                "Mapping direct suppliers, tier-1 processors, and cooperatives",
-                "Aligning incentive structures with local farmer organizations",
-                "Engaging producer country government extension agencies",
-            ],
-            takeaways=[
-                "Map all supply chain actors to avoid duplicative efforts.",
-                "Involve local cooperatives as co-designers of solutions.",
-            ],
-        ),
-        "estimated_minutes": 5,
-    },
-    {
-        "id": 12,
-        "module_id": 3,
-        "chapter_number": 3,
-        "title": "Resource Mobilization and Co-Investment Models",
-        "content_html": _build_html_content(
-            title="Resource Mobilization and Co-Investment Models",
-            intro=(
-                "Funding large-scale living income interventions involves "
-                "blended finance, matching donor grants, and supply chain "
-                "cost-sharing."
-            ),
-            context=(
-                "Combining commercial capital with concessional finance "
-                "lowers risk and accelerates program deployment."
-            ),
-            bullet_items=[
-                "Blended finance structures with development finance institutions",
-                "Supplier cost-sharing and volume-based premiums",
-                "Public-private partnerships and matching funds",
-            ],
-            takeaways=[
-                "Leverage co-investment to scale impact beyond CSR budgets.",
-                "Structure shared-cost agreements across buyer coalitions.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 13,
-        "module_id": 3,
-        "chapter_number": 4,
-        "title": "Integrating Living Income into Corporate Strategy",
-        "content_html": _build_html_content(
-            title="Integrating Living Income into Corporate Strategy",
-            intro=(
-                "Living income must be embedded into corporate KPIs, "
-                "procurement scorecards, and board-level risk monitoring."
-            ),
-            context=(
-                "When procurement buyers are rewarded solely on lowest purchase "
-                "price, living income programs stall."
-            ),
-            bullet_items=[
-                "Incorporating living income milestones into buyer performance goals",
-                "Updating commercial contracts with multi-year sourcing commitments",
-                "Establishing executive oversight committees for social sustainability",
-            ],
-            takeaways=[
-                "Align buyer remuneration with living income outcomes.",
-                "Make multi-year purchasing commitments to foster farmer confidence.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    # Module 4 (Chapters 14 - 19)
-    {
-        "id": 14,
-        "module_id": 4,
-        "chapter_number": 1,
-        "title": "The Income Drivers Framework",
-        "content_html": _build_html_content(
-            title="The Income Drivers Framework",
-            intro=(
-                "Farmer net income is governed by five interdependent drivers: "
-                "productivity/yield, effective price, farm area, cost of "
-                "production, and income diversification."
-            ),
-            context=(
-                "Interventions on a single driver often fail if countervailing "
-                "drivers remain unaddressed."
-            ),
-            bullet_items=[
-                "Productivity: sustainable yield per hectare without soil depletion",
-                "Effective Price: farm-gate price, quality premiums, and LIRP",
-                "Farm Size: cultivated land area and viable scale constraints",
-                "Cost of Production: fertilizer, labor, transport, and finance costs",
-                "Diversification: food crops, livestock, and non-agricultural revenue",
-            ],
-            takeaways=[
-                "Analyze all five income drivers concurrently.",
-                "Simulate scenario impacts before allocating field capital.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 15,
-        "module_id": 4,
-        "chapter_number": 2,
-        "title": "Designing a Tailored Smart-Mix of Interventions",
-        "content_html": _build_html_content(
-            title="Designing a Tailored Smart-Mix of Interventions",
-            intro=(
-                "A smart-mix combines procurement practices, technical "
-                "services, and financial tools customized for each farmer "
-                "segment."
-            ),
-            context=(
-                "Commercial farmers benefit most from input credit, while "
-                "land-constrained farmers require diversification support."
-            ),
-            bullet_items=[
-                "Matching interventions to segment-specific income constraints",
-                "Sequencing activities: cash-flow stabilization before long-term inputs",
-                "Balancing productivity gains with price incentives",
-            ],
-            takeaways=[
-                "Deploy segment-specific smart-mix packages.",
-                "Sequence short-term income support with systemic improvements.",
-            ],
-        ),
-        "estimated_minutes": 5,
-    },
-    {
-        "id": 16,
-        "module_id": 4,
-        "chapter_number": 3,
-        "title": "Responsible Procurement Practices and Living Income Reference Prices",
-        "content_html": _build_html_content(
-            title="Responsible Procurement Practices and Living Income Reference Prices",
-            intro=(
-                "Responsible procurement means paying farm-gate prices that "
-                "cover production costs and yield a living income for viable "
-                "farms."
-            ),
-            context=(
-                "A Living Income Reference Price (LIRP) serves as a benchmark "
-                "price floor for sustainable trade."
-            ),
-            bullet_items=[
-                "Calculating commodity-specific Living Income Reference Prices",
-                "Implementing cash premiums delivered directly to farmers",
-                "Adopting long-term contracts and transparent price discovery",
-            ],
-            takeaways=[
-                "Higher price is often an indispensable lever for closing the gap.",
-                "Ensure premiums reach farmers rather than intermediaries.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 17,
-        "module_id": 4,
-        "chapter_number": 4,
-        "title": "Farmer Service Delivery and Input Financing",
-        "content_html": _build_html_content(
-            title="Farmer Service Delivery and Input Financing",
-            intro=(
-                "Affordable access to quality inputs, mechanization, and "
-                "working capital unlocks productivity improvements."
-            ),
-            context=(
-                "Smallholders without formal collateral face predatory informal "
-                "interest rates that consume crop profits."
-            ),
-            bullet_items=[
-                "Revolving input funds and digital micro-credit facilities",
-                "Soil health management, seedling nurseries, and composting",
-                "Cooperative machinery rings and shared processing assets",
-            ],
-            takeaways=[
-                "Provide timely, affordable financing linked to harvest sales.",
-                "Strengthen cooperative service delivery capacity.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 18,
-        "module_id": 4,
-        "chapter_number": 5,
-        "title": "Crop and Non-Farm Income Diversification",
-        "content_html": _build_html_content(
-            title="Crop and Non-Farm Income Diversification",
-            intro=(
-                "Over-reliance on a single cash crop leaves households "
-                "vulnerable to commodity price slumps and weather extremes."
-            ),
-            context=(
-                "Food crop intercropping enhances household nutrition while "
-                "smoothing seasonal cash flow."
-            ),
-            bullet_items=[
-                "Agroforestry integration with shade trees and fruit crops",
-                "Small livestock and off-season horticultural cash crops",
-                "Vocational training for rural enterprise development",
-            ],
-            takeaways=[
-                "Diversification cushions against commodity volatility.",
-                "Support local market linkages for diversified crops.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 19,
-        "module_id": 4,
-        "chapter_number": 6,
-        "title": "Enabling Environment: Land Tenure and Gender Inclusivity",
-        "content_html": _build_html_content(
-            title="Enabling Environment: Land Tenure and Gender Inclusivity",
-            intro=(
-                "Women perform a major share of farm labor yet frequently "
-                "lack formal land title, cooperative voting rights, and crop "
-                "payment access."
-            ),
-            context=(
-                "Closing the gender gap in agricultural resource access "
-                "significantly boosts farm productivity and child welfare."
-            ),
-            bullet_items=[
-                "Joint household land documentation and tenure security",
-                "Direct mobile payments to women farmers and co-managers",
-                "Gender-transformative training for community leaders",
-            ],
-            takeaways=[
-                "Gender equality directly accelerates living income achievement.",
-                "Secure land rights encourage long-term farm stewardship.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    # Module 5 (Chapters 20 - 23)
-    {
-        "id": 20,
-        "module_id": 5,
-        "chapter_number": 1,
-        "title": "Monitoring and Evaluating Living Income Progress",
-        "content_html": _build_html_content(
-            title="Monitoring and Evaluating Living Income Progress",
-            intro=(
-                "Continuous monitoring tracks whether interventions are "
-                "closing the living income gap as intended."
-            ),
-            context=(
-                "Annual sample surveys detect unintended trade-offs and enable "
-                "adaptive program management."
-            ),
-            bullet_items=[
-                "Standardized KPI dashboards tracking net income changes",
-                "Control groups and quasi-experimental impact evaluation",
-                "Feedback loops with participating farming communities",
-            ],
-            takeaways=[
-                "Track progress against a defined baseline year.",
-                "Use findings to adapt and optimize the smart-mix annually.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 21,
-        "module_id": 5,
-        "chapter_number": 2,
-        "title": "Reporting Frameworks, CSRD, and Due Diligence Alignment",
-        "content_html": _build_html_content(
-            title="Reporting Frameworks, CSRD, and Due Diligence Alignment",
-            intro=(
-                "Emerging global regulations mandate transparent disclosure "
-                "of supply chain human rights impacts, including living income."
-            ),
-            context=(
-                "EU CSRD (ESRS S1 and S2) and CSDDD require auditable due "
-                "diligence across agricultural value chains."
-            ),
-            bullet_items=[
-                "Mapping living income metrics to ESRS disclosure standards",
-                "Documenting human rights due diligence prevention steps",
-                "Preparing audit trails for statutory non-financial reporting",
-            ],
-            takeaways=[
-                "Align internal reporting with statutory ESG standards.",
-                "Demonstrate proactive steps taken to address living income risks.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 22,
-        "module_id": 5,
-        "chapter_number": 3,
-        "title": "Communicating Impact to Investors and Consumers",
-        "content_html": _build_html_content(
-            title="Communicating Impact to Investors and Consumers",
-            intro=(
-                "Transparent storytelling builds consumer loyalty and "
-                "satisfies ESG investor scrutiny regarding fair value sharing."
-            ),
-            context=(
-                "Avoid over-claiming; communicate realistic timelines and "
-                "complex challenges honestly."
-            ),
-            bullet_items=[
-                "Evidence-based impact narratives with verified farmer metrics",
-                "On-pack storytelling linking purchases to living income premiums",
-                "Responding to sustainability rating agencies (DJSI, CDP)",
-            ],
-            takeaways=[
-                "Ground communications in rigorous data and verified outcomes.",
-                "Emphasize transparency over superficial greenwashing.",
-            ],
-        ),
-        "estimated_minutes": 4,
-    },
-    {
-        "id": 23,
-        "module_id": 5,
-        "chapter_number": 4,
-        "title": "Knowledge Sharing and Public Sector Advocacy",
-        "content_html": _build_html_content(
-            title="Knowledge Sharing and Public Sector Advocacy",
-            intro=(
-                "Industry transformation requires sharing operational lessons "
-                "and engaging national governments on supportive policies."
-            ),
-            context=(
-                "National policies on minimum farm-gate prices and social safety "
-                "nets amplify corporate investments."
-            ),
-            bullet_items=[
-                "Publishing open-source case studies and cost-benefit assessments",
-                "Engaging producer government ministries on agricultural subsidies",
-                "Supporting international living income advocacy platforms",
-            ],
-            takeaways=[
-                "Share data openly to accelerate industry-wide learning.",
-                "Collaborate with governments on systemic policy reforms.",
-            ],
-        ),
-        "estimated_minutes": 3,
-    },
-    # Module 6 (Chapters 24 - 27)
-    {
-        "id": 24,
-        "module_id": 6,
-        "chapter_number": 1,
-        "title": "Pre-Competitive Sector Collaboration and Platforms",
-        "content_html": _build_html_content(
-            title="Pre-Competitive Sector Collaboration and Platforms",
-            intro=(
-                "Individual corporate action cannot solve structural poverty "
-                "alone. Pre-competitive alliances level the playing field."
-            ),
-            context=(
-                "Platforms like DISCO, GISCO, and Beyond Chocolate unite "
-                "retailers, brands, and civil society around common goals."
-            ),
-            bullet_items=[
-                "Establishing shared origin living income targets and roadmaps",
-                "Pooling investments in regional infrastructure and baseline surveys",
-                "Antitrust compliance guidelines for sustainable purchasing pacts",
-            ],
-            takeaways=[
-                "Join sector platforms to share financial and operational risk.",
-                "Engage in collective advocacy for mandatory due diligence.",
-            ],
-        ),
-        "estimated_minutes": 6,
-    },
-    {
-        "id": 25,
-        "module_id": 6,
-        "chapter_number": 2,
-        "title": "Cross-Commodity Lessons: Cocoa, Coffee, Tea, and Palm Oil",
-        "content_html": _build_html_content(
-            title="Cross-Commodity Lessons: Cocoa, Coffee, Tea, and Palm Oil",
-            intro=(
-                "While agronomic realities vary, smallholder poverty dynamics "
-                "exhibit striking parallels across tropical cash crops."
-            ),
-            context=(
-                "Coffee volatility, tea plantation wage dynamics, and cocoa "
-                "farm size constraints offer valuable transferable insights."
-            ),
-            bullet_items=[
-                "Lessons from Cocoa Living Income Differential (LID) policies",
-                "Direct specialty sourcing and price floors in coffee",
-                "Smallholder outgrower schemes in palm oil and tea estates",
-            ],
-            takeaways=[
-                "Apply proven insights across adjacent commodity supply chains.",
-                "Adapt interventions to commodity-specific production cycles.",
-            ],
-        ),
-        "estimated_minutes": 6,
-    },
-    {
-        "id": 26,
-        "module_id": 6,
-        "chapter_number": 3,
-        "title": "Policy Harmonization and International Trade Guidelines",
-        "content_html": _build_html_content(
-            title="Policy Harmonization and International Trade Guidelines",
-            intro=(
-                "Global trade policies and multilateral frameworks provide "
-                "instruments to support smallholder living incomes."
-            ),
-            context=(
-                "OECD-FAO Guidance and UN Guiding Principles establish the "
-                "standard for responsible business conduct."
-            ),
-            bullet_items=[
-                "Integrating OECD-FAO guidance on agricultural supply chains",
-                "Advocating for fair trade terms in bilateral trade pacts",
-                "Harmonizing sustainability standards to reduce farmer audit fatigue",
-            ],
-            takeaways=[
-                "Leverage international standards to legitimize corporate targets.",
-                "Advocate for trade policies that reward fair farmer pricing.",
-            ],
-        ),
-        "estimated_minutes": 5,
-    },
-    {
-        "id": 27,
-        "module_id": 6,
-        "chapter_number": 4,
-        "title": "Future Trends: Climate Resilience and Regenerative Agriculture",
-        "content_html": _build_html_content(
-            title="Future Trends: Climate Resilience and Regenerative Agriculture",
-            intro=(
-                "Climate breakdown disproportionately threatens smallholders. "
-                "Regenerative agriculture must reward farmers for ecosystem "
-                "services while improving income."
-            ),
-            context=(
-                "Carbon credits and biodiversity payments represent emerging "
-                "diversified revenue opportunities for smallholders."
-            ),
-            bullet_items=[
-                "Monetizing smallholder carbon removal and soil organic matter",
-                "Payments for Ecosystem Services (PES) and watershed stewardship",
-                "Drought-tolerant varieties and weather-index crop insurance",
-            ],
-            takeaways=[
-                "Align living income programs with climate resilience efforts.",
-                "Ensure carbon finance flows directly to smallholder households.",
-            ],
-        ),
-        "estimated_minutes": 5,
-    },
-]
+def _build_curriculum(
+    curriculum: List[Dict[str, Any]],
+) -> Tuple[List[Dict[str, Any]], ...]:
+    """Flatten CURRICULUM into module, chapter and tag relation rows."""
+    modules, chapters, relations = [], [], []
 
-# ============================================================
-# 6. DEFAULT DATA: 35 TAG RELATIONS (14 MODULES + 21 CHAPTERS)
-# ============================================================
-DEFAULT_TAG_RELATIONS: List[Dict[str, Any]] = [
-    # Module Tag Relations (14 relations)
-    {"id": 1, "tag_id": 1, "module_id": 1, "chapter_id": None},
-    {"id": 2, "tag_id": 2, "module_id": 1, "chapter_id": None},
-    {"id": 3, "tag_id": 1, "module_id": 2, "chapter_id": None},
-    {"id": 4, "tag_id": 3, "module_id": 2, "chapter_id": None},
-    {"id": 5, "tag_id": 9, "module_id": 2, "chapter_id": None},
-    {"id": 6, "tag_id": 4, "module_id": 3, "chapter_id": None},
-    {"id": 7, "tag_id": 6, "module_id": 3, "chapter_id": None},
-    {"id": 8, "tag_id": 6, "module_id": 4, "chapter_id": None},
-    {"id": 9, "tag_id": 7, "module_id": 4, "chapter_id": None},
-    {"id": 10, "tag_id": 8, "module_id": 4, "chapter_id": None},
-    {"id": 11, "tag_id": 2, "module_id": 5, "chapter_id": None},
-    {"id": 12, "tag_id": 4, "module_id": 5, "chapter_id": None},
-    {"id": 13, "tag_id": 6, "module_id": 6, "chapter_id": None},
-    {"id": 14, "tag_id": 10, "module_id": 6, "chapter_id": None},
-    # Chapter Tag Relations (21 relations)
-    {"id": 15, "tag_id": 1, "module_id": None, "chapter_id": 1},
-    {"id": 16, "tag_id": 1, "module_id": None, "chapter_id": 2},
-    {"id": 17, "tag_id": 4, "module_id": None, "chapter_id": 3},
-    {"id": 18, "tag_id": 4, "module_id": None, "chapter_id": 4},
-    {"id": 19, "tag_id": 3, "module_id": None, "chapter_id": 5},
-    {"id": 20, "tag_id": 1, "module_id": None, "chapter_id": 6},
-    {"id": 21, "tag_id": 2, "module_id": None, "chapter_id": 7},
-    {"id": 22, "tag_id": 9, "module_id": None, "chapter_id": 8},
-    {"id": 23, "tag_id": 4, "module_id": None, "chapter_id": 9},
-    {"id": 24, "tag_id": 6, "module_id": None, "chapter_id": 10},
-    {"id": 25, "tag_id": 4, "module_id": None, "chapter_id": 11},
-    {"id": 26, "tag_id": 1, "module_id": None, "chapter_id": 14},
-    {"id": 27, "tag_id": 9, "module_id": None, "chapter_id": 15},
-    {"id": 28, "tag_id": 7, "module_id": None, "chapter_id": 16},
-    {"id": 29, "tag_id": 6, "module_id": None, "chapter_id": 17},
-    {"id": 30, "tag_id": 8, "module_id": None, "chapter_id": 18},
-    {"id": 31, "tag_id": 5, "module_id": None, "chapter_id": 19},
-    {"id": 32, "tag_id": 4, "module_id": None, "chapter_id": 21},
-    {"id": 33, "tag_id": 6, "module_id": None, "chapter_id": 24},
-    {"id": 34, "tag_id": 8, "module_id": None, "chapter_id": 25},
-    {"id": 35, "tag_id": 10, "module_id": None, "chapter_id": 27},
-]
+    def relate(tag_ids, module_id=None, chapter_id=None):
+        for tag_id in tag_ids:
+            relations.append(
+                {
+                    "id": len(relations) + 1,
+                    "tag_id": tag_id,
+                    "module_id": module_id,
+                    "chapter_id": chapter_id,
+                }
+            )
+
+    for module_id, module in enumerate(curriculum, start=1):
+        modules.append(
+            {
+                "id": module_id,
+                "order_index": module_id,
+                "title": module["title"],
+                "description": module["description"],
+                "estimated_minutes": sum(
+                    chapter["minutes"] for chapter in module["chapters"]
+                ),
+                "icon_theme": module["icon_theme"],
+            }
+        )
+        relate(module["tag_ids"], module_id=module_id)
+
+    for module_id, module in enumerate(curriculum, start=1):
+        for number, chapter in enumerate(module["chapters"], start=1):
+            chapter_id = len(chapters) + 1
+            chapters.append(
+                {
+                    "id": chapter_id,
+                    "module_id": module_id,
+                    "chapter_number": number,
+                    "title": chapter["title"],
+                    "content_html": _placeholder_html(
+                        chapter["title"], chapter["blurb"]
+                    ),
+                    "estimated_minutes": chapter["minutes"],
+                }
+            )
+            relate(chapter["tag_ids"], chapter_id=chapter_id)
+
+    return modules, chapters, relations
+
+
+DEFAULT_MODULES, DEFAULT_CHAPTERS, DEFAULT_TAG_RELATIONS = _build_curriculum(
+    CURRICULUM
+)
 
 
 # ============================================================

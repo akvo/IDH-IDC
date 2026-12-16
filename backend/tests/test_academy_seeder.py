@@ -68,11 +68,26 @@ class TestAcademySeederExecution:
         m6_chapters = [c for c in chapters if c.module_id == 6]
 
         assert len(m1_chapters) == 4
-        assert len(m2_chapters) == 5
-        assert len(m3_chapters) == 4
-        assert len(m4_chapters) == 6
-        assert len(m5_chapters) == 4
+        assert len(m2_chapters) == 2
+        assert len(m3_chapters) == 6
+        assert len(m4_chapters) == 3
+        assert len(m5_chapters) == 8
         assert len(m6_chapters) == 4
+
+        # Module titles and reading times follow the design's curriculum
+        assert [m.title for m in modules] == [
+            "The concept of Living Income",
+            "Laying the Groundwork",
+            "Measuring & Analysis",
+            "Building the Business Case",
+            "Implementing Solutions",
+            "Reporting & Sharing Insights",
+        ]
+        for module in modules:
+            assert module.estimated_minutes == sum(
+                c.estimated_minutes for c in chapters
+                if c.module_id == module.id
+            )
 
         # 3. 10 Catalog Tags
         tags = session.query(AcademyTag).order_by(AcademyTag.id).all()
@@ -91,14 +106,14 @@ class TestAcademySeederExecution:
         ]
         assert [t.slug for t in tags] == expected_slugs
 
-        # 4. 35 Tag Relations (14 modules + 21 chapters)
+        # 4. 36 Tag Relations (13 modules + 23 chapters)
         relations = session.query(AcademyTagRelation).all()
-        assert len(relations) == 35
+        assert len(relations) == 36
 
         module_relations = [r for r in relations if r.module_id is not None]
         chapter_relations = [r for r in relations if r.chapter_id is not None]
-        assert len(module_relations) == 14
-        assert len(chapter_relations) == 21
+        assert len(module_relations) == 13
+        assert len(chapter_relations) == 23
 
         # 5. 48 Technical Resources
         resources = session.query(AcademyResource).all()
@@ -128,7 +143,7 @@ class TestAcademySeederExecution:
         assert session.query(AcademyModule).count() == 6
         assert session.query(AcademyChapter).count() == 27
         assert session.query(AcademyTag).count() == 10
-        assert session.query(AcademyTagRelation).count() == 35
+        assert session.query(AcademyTagRelation).count() == 36
         assert session.query(AcademyResource).count() == 48
         assert session.query(AcademyGlossaryTerm).count() == 13
 
@@ -137,7 +152,7 @@ class TestAcademySeederExecution:
         assert session.query(AcademyModule).count() == 6
         assert session.query(AcademyChapter).count() == 27
         assert session.query(AcademyTag).count() == 10
-        assert session.query(AcademyTagRelation).count() == 35
+        assert session.query(AcademyTagRelation).count() == 36
         assert session.query(AcademyResource).count() == 48
         assert session.query(AcademyGlossaryTerm).count() == 13
 
@@ -187,10 +202,6 @@ class TestAcademySeederConstraintsAndIntegrity:
             assert "</h2>" in ch.content_html
             assert "<p>" in ch.content_html
             assert "</p>" in ch.content_html
-            assert "<ul>" in ch.content_html
-            assert "</ul>" in ch.content_html
-            assert '<div class="callout-box">' in ch.content_html
-            assert '<div class="key-takeaways">' in ch.content_html
 
     def test_registered_user_non_interference(self, session: Session):
         """Verify seeder does not delete existing registered users."""
@@ -258,7 +269,7 @@ class TestAcademySeederFallbackAndStandalone:
         assert len(DEFAULT_TAGS) == 10
         assert len(DEFAULT_MODULES) == 6
         assert len(DEFAULT_CHAPTERS) == 27
-        assert len(DEFAULT_TAG_RELATIONS) == 35
+        assert len(DEFAULT_TAG_RELATIONS) == 36
         assert len(DEFAULT_RESOURCES) == 9
         assert len(DEFAULT_GLOSSARY_TERMS) == 13
 
