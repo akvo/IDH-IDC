@@ -1,0 +1,70 @@
+// Interactive parts of authored chapter HTML (Claude Design chapter pages).
+// Chapter HTML is sanitised, so it cannot carry scripts; it declares widgets
+// with data attributes instead and the learning page wires them up:
+//
+// - `data-go-screen="3"`: opens screen 3 of the chapter (1-based)
+// - `data-flip`: flips the card; its `data-flip-inner` child rotates
+// - `data-tabs`: a tab group; each `data-tab="key"` shows the
+//   `data-tab-panel="key"` with the same key and hides the others
+
+const select = (tabs, key) => {
+  tabs.querySelectorAll("[data-tab]").forEach((tab) => {
+    if (tab.closest("[data-tabs]") === tabs) {
+      tab.setAttribute(
+        "aria-selected",
+        String(tab.getAttribute("data-tab") === key)
+      );
+    }
+  });
+  tabs.querySelectorAll("[data-tab-panel]").forEach((panel) => {
+    if (panel.closest("[data-tabs]") === tabs) {
+      panel.hidden = panel.getAttribute("data-tab-panel") !== key;
+    }
+  });
+};
+
+// Sets every tab group to its selected tab (first by default) and every
+// flip card to its front, with the roles assistive tech needs
+export const initChapterWidgets = (root) => {
+  root.querySelectorAll("[data-tabs]").forEach((tabs) => {
+    const own = Array.from(tabs.querySelectorAll("[data-tab]")).filter(
+      (tab) => tab.closest("[data-tabs]") === tabs
+    );
+    own.forEach((tab) => tab.setAttribute("role", "tab"));
+    const selected =
+      own.find((tab) => tab.getAttribute("aria-selected") === "true") || own[0];
+    if (selected) {
+      select(tabs, selected.getAttribute("data-tab"));
+    }
+  });
+  root.querySelectorAll("[data-flip]").forEach((card) => {
+    card.setAttribute("aria-pressed", "false");
+  });
+};
+
+// Click handler for the chapter content; `goToScreen` takes a 0-based index
+export const handleChapterWidgetClick = (event, { goToScreen }) => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) {
+    return;
+  }
+  const jump = target.closest("[data-go-screen]");
+  if (jump) {
+    const screen = Number(jump.getAttribute("data-go-screen"));
+    if (Number.isInteger(screen) && screen > 0) {
+      goToScreen(screen - 1);
+    }
+    return;
+  }
+  const tab = target.closest("[data-tab]");
+  const tabs = tab?.closest("[data-tabs]");
+  if (tabs) {
+    select(tabs, tab.getAttribute("data-tab"));
+    return;
+  }
+  const card = target.closest("[data-flip]");
+  if (card) {
+    const flipped = card.getAttribute("aria-pressed") !== "true";
+    card.setAttribute("aria-pressed", String(flipped));
+  }
+};

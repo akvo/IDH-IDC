@@ -2,7 +2,7 @@ import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter, Routes, Route, useLocation } from "react-router-dom";
 import { message } from "antd";
-import ModuleLearningPage from "../ModuleLearningPage";
+import ModuleLearningPage, { getStageScale } from "../ModuleLearningPage";
 import academyService from "../services/academy";
 
 jest.mock("../services/academy", () => ({
@@ -148,14 +148,18 @@ describe("ModuleLearningPage", () => {
     const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
     expect(breadcrumb).toHaveTextContent("Course overview");
     expect(breadcrumb).toHaveTextContent(
-      "Module 1 · The concept of living income"
+      "Module 1: The concept of living income"
+    );
+    expect(breadcrumb).toHaveTextContent(
+      "Chapter 1: Why living income matters"
     );
     expect(await screen.findByText("Content of chapter 101")).toBeVisible();
+    // Nothing comes before the first screen of the first chapter
+    expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
     expect(
-      screen.getByRole("button", { name: "Back to the overview" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /Chapter 1 of 3/ })
+      screen.getByRole("button", {
+        name: "Screen 1 of 1: Why living income matters",
+      })
     ).toHaveAttribute("aria-current", "step");
   });
 
@@ -231,11 +235,9 @@ describe("ModuleLearningPage", () => {
     await waitFor(() => expect(completionCalls()).toHaveLength(1));
     expect(next).toHaveClass("ant-btn-loading");
     expect(screen.getByRole("button", { name: "Skip" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
     expect(
-      screen.getByRole("button", { name: "Back to the overview" })
-    ).toBeDisabled();
-    expect(
-      screen.getByRole("button", { name: /Chapter 2 of 3/ })
+      screen.getByRole("button", { name: /Screen 1 of 1/ })
     ).toBeDisabled();
     fireEvent.click(next);
     expect(completionCalls()).toHaveLength(1);
@@ -336,26 +338,10 @@ describe("ModuleLearningPage", () => {
     expect(location()).toHaveTextContent("?chapter=101");
   });
 
-  it("jumps to a chapter from the step dots", async () => {
-    renderPage();
-    fireEvent.click(
-      await screen.findByRole("button", { name: /Chapter 3 of 3/ })
-    );
-    expect(location()).toHaveTextContent("?chapter=103");
-  });
-
-  it("returns to the overview from the first step", async () => {
-    renderPage();
-    fireEvent.click(
-      await screen.findByRole("button", { name: "Back to the overview" })
-    );
-    expect(location()).toHaveTextContent("/academy/overview");
-  });
-
-  it("finishes the module on the last step", async () => {
+  it("completes the module on the last step", async () => {
     renderPage("/academy/modules/11?chapter=103");
     const finish = await screen.findByRole("button", {
-      name: "Finish module",
+      name: "Complete",
     });
     expect(screen.queryByRole("button", { name: "Skip" })).toBeNull();
 
@@ -368,11 +354,11 @@ describe("ModuleLearningPage", () => {
     expect(completionCalls()).toEqual([[103, "completed"]]);
   });
 
-  it("waits for the completion save before navigating on Finish module", async () => {
+  it("waits for the completion save before navigating on Complete", async () => {
     const save = deferred();
     renderPage("/academy/modules/11?chapter=103");
     const finish = await screen.findByRole("button", {
-      name: "Finish module",
+      name: "Complete",
     });
     await waitFor(() =>
       expect(academyService.updateChapterProgress).toHaveBeenCalledWith(
@@ -392,18 +378,16 @@ describe("ModuleLearningPage", () => {
     );
   });
 
-  it("renders Back to the overview and Finish module without Skip for a single-chapter module", async () => {
+  it("renders a disabled Previous and Complete without Skip for a single-chapter module", async () => {
     academyService.getModules.mockResolvedValue(
       buildModules({ chapters: ["Only chapter"] })
     );
     renderPage();
 
     const finish = await screen.findByRole("button", {
-      name: "Finish module",
+      name: "Complete",
     });
-    expect(
-      screen.getByRole("button", { name: "Back to the overview" })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "Skip" })).toBeNull();
 
     fireEvent.click(finish);
@@ -494,6 +478,185 @@ describe("ModuleLearningPage", () => {
 
     unmount();
     expect(signal.aborted).toBe(true);
+  });
+
+  describe("stage", () => {
+    const resize = (width, height) => {
+      window.innerWidth = width;
+      window.innerHeight = height;
+    };
+    const original = { width: window.innerWidth, height: window.innerHeight };
+    afterEach(() => resize(original.width, original.height));
+
+    it.each([
+      [1440, 800, 1],
+      [1920, 1040, 1.3333],
+      [1280, 720, 0.8889],
+      [1366, 657, 0.8014],
+    ])("scales the 1440 x 720 stage to a %i x %i window", (w, h, scale) => {
+      expect(getStageScale(w, h)).toBeCloseTo(scale, 4);
+    });
+
+    it("scales the frame to the window", async () => {
+      resize(1920, 1040);
+      renderPage();
+      await screen.findByRole("heading", { level: 1 });
+
+      expect(screen.getByTestId("academy-learning-frame").style.transform).toBe(
+        `translate(-50%, -50%) scale(${getStageScale(1920, 1040)})`
+      );
+      expect(screen.getByTestId("academy-module-learning")).not.toHaveClass(
+        "academy-learning--fluid"
+      );
+    });
+
+    it("lets the frame flow on narrow windows", async () => {
+      resize(800, 900);
+      renderPage();
+      await screen.findByRole("heading", { level: 1 });
+
+      expect(screen.getByTestId("academy-module-learning")).toHaveClass(
+        "academy-learning--fluid"
+      );
+      expect(screen.getByTestId("academy-learning-frame").style.transform).toBe(
+        ""
+      );
+    });
+  });
+
+  describe("chapter screens", () => {
+    const screenHtml = (id) =>
+      ["In this chapter", "Essentials", "Key considerations"]
+        .map(
+          (label, index) =>
+            `<section data-screen-label="${label}"><p>Chapter ${id} screen ${
+              index + 1
+            }</p></section>`
+        )
+        .join("");
+
+    beforeEach(() => {
+      academyService.getChapter.mockImplementation((id) =>
+        Promise.resolve({ id, content_html: screenHtml(id) })
+      );
+    });
+
+    const content = () => screen.getByTestId("academy-chapter-content");
+
+    it("shows one screen at a time with a dot per screen", async () => {
+      renderPage();
+
+      expect(await screen.findByText("Chapter 101 screen 1")).toBeVisible();
+      expect(screen.queryByText("Chapter 101 screen 2")).toBeNull();
+      expect(
+        screen.getByRole("button", { name: "Screen 1 of 3: In this chapter" })
+      ).toHaveAttribute("aria-current", "step");
+      expect(
+        screen.getByRole("button", {
+          name: "Screen 3 of 3: Key considerations",
+        })
+      ).toBeInTheDocument();
+      // The chapter title stays the page heading for assistive tech
+      expect(title()).toHaveTextContent("Why living income matters");
+      expect(title()).toHaveClass("academy-learning-sr-only");
+    });
+
+    it("moves through the screens before completing the chapter", async () => {
+      renderPage();
+      await screen.findByText("Chapter 101 screen 1");
+
+      fireEvent.click(screen.getByRole("button", { name: "Next step" }));
+      expect(content()).toHaveTextContent("Chapter 101 screen 2");
+      fireEvent.click(screen.getByRole("button", { name: "Next step" }));
+      expect(content()).toHaveTextContent("Chapter 101 screen 3");
+      expect(completionCalls()).toHaveLength(0);
+      expect(location()).not.toHaveTextContent("chapter=102");
+
+      fireEvent.click(screen.getByRole("button", { name: "Next step" }));
+      await waitFor(() => expect(location()).toHaveTextContent("?chapter=102"));
+      expect(completionCalls()).toEqual([[101, "completed"]]);
+      // The next chapter opens on its first screen
+      expect(await screen.findByText("Chapter 102 screen 1")).toBeVisible();
+    });
+
+    it("skips to the chapter's last screen, then on without completing", async () => {
+      renderPage();
+      await screen.findByText("Chapter 101 screen 1");
+
+      fireEvent.click(screen.getByRole("button", { name: "Skip" }));
+      expect(content()).toHaveTextContent("Chapter 101 screen 3");
+      expect(location()).not.toHaveTextContent("chapter=102");
+
+      fireEvent.click(screen.getByRole("button", { name: "Skip" }));
+      expect(location()).toHaveTextContent("?chapter=102");
+      expect(completionCalls()).toHaveLength(0);
+    });
+
+    it("goes back a screen, then to the previous chapter", async () => {
+      renderPage("/academy/modules/11?chapter=102");
+      await screen.findByText("Chapter 102 screen 1");
+
+      fireEvent.click(screen.getByRole("button", { name: /Screen 2 of 3/ }));
+      expect(content()).toHaveTextContent("Chapter 102 screen 2");
+      expect(
+        screen.getByRole("button", { name: /Screen 2 of 3/ })
+      ).toHaveAttribute("aria-current", "step");
+
+      fireEvent.click(screen.getByRole("button", { name: "Previous" }));
+      expect(content()).toHaveTextContent("Chapter 102 screen 1");
+      fireEvent.click(screen.getByRole("button", { name: "Previous" }));
+      expect(location()).toHaveTextContent("?chapter=101");
+    });
+
+    it("wires up tabs, flip cards and screen jumps in a screen", async () => {
+      academyService.getChapter.mockResolvedValue({
+        id: 101,
+        content_html:
+          '<section data-screen-label="In this chapter">' +
+          '<button type="button" data-go-screen="3">Jump to key considerations</button>' +
+          '<div data-tabs><button type="button" data-tab="a">Tab A</button>' +
+          '<button type="button" data-tab="b">Tab B</button>' +
+          '<div data-tab-panel="a">Panel A</div><div data-tab-panel="b">Panel B</div></div>' +
+          '<button type="button" data-flip><div data-flip-inner>Card</div></button>' +
+          "</section>" +
+          '<section data-screen-label="Essentials"><p>Screen two</p></section>' +
+          '<section data-screen-label="Key considerations"><p>Screen three</p></section>',
+      });
+      renderPage();
+
+      const tabB = await screen.findByRole("tab", { name: "Tab B" });
+      expect(screen.getByText("Panel B")).not.toBeVisible();
+      fireEvent.click(tabB);
+      expect(tabB).toHaveAttribute("aria-selected", "true");
+      expect(screen.getByText("Panel B")).toBeVisible();
+      expect(screen.getByText("Panel A")).not.toBeVisible();
+
+      const card = screen.getByRole("button", { name: "Card" });
+      fireEvent.click(card);
+      expect(card).toHaveAttribute("aria-pressed", "true");
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Jump to key considerations" })
+      );
+      expect(content()).toHaveTextContent("Screen three");
+      expect(
+        screen.getByRole("button", { name: /Screen 3 of 3/ })
+      ).toHaveAttribute("aria-current", "step");
+    });
+
+    it("completes the module on the last screen of the last chapter", async () => {
+      renderPage("/academy/modules/11?chapter=103");
+      await screen.findByText("Chapter 103 screen 1");
+      expect(screen.getByRole("button", { name: "Next step" })).toBeVisible();
+
+      fireEvent.click(screen.getByRole("button", { name: /Screen 3 of 3/ }));
+      expect(screen.queryByRole("button", { name: "Skip" })).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Complete" }));
+      await waitFor(() =>
+        expect(location()).toHaveTextContent("/academy/overview")
+      );
+      expect(completionCalls()).toEqual([[103, "completed"]]);
+    });
   });
 
   describe("chapter content", () => {
