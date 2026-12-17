@@ -1,3 +1,4 @@
+import csv
 import os
 import sys
 from html import escape
@@ -296,395 +297,122 @@ DEFAULT_GLOSSARY_TERMS: List[Dict[str, Any]] = [
 
 
 # ============================================================
-# 4. DEFAULT DATA: 6 MODULES, 19 CHAPTERS
+# 4. DEFAULT DATA: 6 MODULES, 20 CHAPTERS
 # ============================================================
-# Course structure of the Living Income Academy prototype (Claude Design):
-# one chapter per designed chapter page, titled as on the page. Chapter
-# content is the page's "In this chapter" intro; the designed screens ship
-# with the frontend (pages/academy/chapters). Reading times come from the
-# design's module list; the pages do not state them. Tags reuse the 10
-# catalog tags above (by id) so the course filters stay the same.
-CURRICULUM: List[Dict[str, Any]] = [
-    {
-        "title": "The concept of Living Income",
-        "description": (
-            "The introduction module: what living income is, why it matters "
-            "and how the movement came about."
-        ),
-        "icon_theme": "blue",
-        "tag_ids": [1, 2],
-        "chapters": [
-            {
-                "title": "Why living income matters",
-                "minutes": 6,
-                "intro": (
-                    "Before building a strategy, it helps to understand why "
-                    "living income is urgent for farmers, and why it matters "
-                    "to your business and other stakeholders. This chapter "
-                    "answers four questions."
-                ),
-                "tag_ids": [2],
-            },
-            {
-                "title": (
-                    "What is a “living income” and why is it useful?"
-                ),
-                "minutes": 5,
-                "intro": (
-                    "Living income gives companies a shared, measurable goal. "
-                    "This chapter defines it, explains why benchmarks matter, "
-                    "and shows how the income gap is measured. It answers "
-                    "four questions."
-                ),
-                "tag_ids": [1],
-            },
-            {
-                "title": "Living income and other impact areas",
-                "minutes": 6,
-                "intro": (
-                    "Living income is not the only goal and outcome of "
-                    "investments in smallholder supply chains. Joint "
-                    "household decision making, norms and values that "
-                    "promote women/children/minority rights, health, and "
-                    "environmental resilience are examples of other "
-                    "important aspects which can be enabled by a living "
-                    "income but are not guaranteed."
-                ),
-                "tag_ids": [5, 10],
-            },
-            {
-                "title": "The living income movement",
-                "minutes": 5,
-                "intro": (
-                    "A growing movement of companies, governments, sector "
-                    "platforms, NGOs and researchers is working to close "
-                    "income gaps. This chapter shows how the movement has "
-                    "evolved, who is involved, and the role each actor "
-                    "plays. It answers four questions."
-                ),
-                "tag_ids": [],
-            },
-        ],
-    },
-    {
-        "title": "Laying the Groundwork",
-        "description": (
-            "Align on the “why”, “what” and “who” "
-            "of living incomes: a solid foundation, internal alignment and "
-            "understanding in priority areas."
-        ),
-        "icon_theme": "green",
-        "tag_ids": [4],
-        "chapters": [
-            {
-                "title": "Materiality: How to prioritize where to start",
-                "minutes": 6,
-                "intro": (
-                    "Before you act on living income, you need to know where "
-                    "it matters most in your supply chain. This chapter "
-                    "answers six questions."
-                ),
-                "tag_ids": [4],
-            },
-            {
-                "title": "Internal alignment",
-                "minutes": 8,
-                "intro": (
-                    "Internal alignment is essential for designing and "
-                    "implementing a living income strategy. This chapter "
-                    "answers three questions."
-                ),
-                "tag_ids": [6],
-            },
-        ],
-    },
-    {
-        "title": "Measuring & Analysis",
-        "description": (
-            "Understand where you are, and where you need to go: credible "
-            "benchmarks, income gaps and verification options."
-        ),
-        "icon_theme": "pink",
-        "tag_ids": [1, 3, 9],
-        "chapters": [
-            {
-                "title": "Basics of income measurement",
-                "minutes": 4,
-                "intro": (
-                    "Before you collect any data, it helps to be clear on "
-                    "what living income measurement involves. This chapter "
-                    "introduces household income, income drivers and the gap "
-                    "to a benchmark, and shows how your materiality "
-                    "assessment and use case shape your measurement "
-                    "approach. It answers four questions."
-                ),
-                "tag_ids": [1],
-            },
-            {
-                "title": (
-                    "Step 1A: Data collection: portfolio-wide measurement"
-                ),
-                # Not in the design's module list, which gives no time
-                "minutes": 5,
-                "intro": (
-                    "For origin-raw material combinations where you will not "
-                    "run a baseline study, you can still build a clear "
-                    "picture of living income risk. This chapter shows how "
-                    "to use existing data, stakeholder engagement and "
-                    "modelling to estimate household income and compare it "
-                    "to a benchmark. It answers four questions."
-                ),
-                "tag_ids": [1, 9],
-            },
-            {
-                "title": (
-                    "Step 1B: Data collection: design and conduct a baseline "
-                    "study"
-                ),
-                "minutes": 12,
-                "intro": (
-                    "If you plan to design and implement a living income "
-                    "programme, a baseline study tells you the income gap "
-                    "and what drives it. This chapter takes you from your "
-                    "use case to a study design you can agree with a "
-                    "research partner, and through to fieldwork. It answers "
-                    "four questions."
-                ),
-                "tag_ids": [1, 9],
-            },
-            {
-                "title": (
-                    "Step 2: Identify and adjust the living income benchmark"
-                ),
-                # "Identify" (8) and "Adjust" (6) in the design's module list
-                "minutes": 14,
-                "intro": (
-                    "Before you can measure an income gap, you need to know "
-                    "what income a household needs. This chapter shows where "
-                    "to find a credible living income benchmark, how to "
-                    "check it fits your study area, what to do if none "
-                    "exists, and how to adjust it for household size and "
-                    "inflation. It answers four questions."
-                ),
-                "tag_ids": [3],
-            },
-            {
-                "title": (
-                    "Step 3: Analysis: assessing the income gap and current "
-                    "challenges"
-                ),
-                "minutes": 12,
-                "intro": (
-                    "With a benchmark and income data in hand, you can now "
-                    "measure the gap. This chapter shows how to calculate "
-                    "and report the living income gap inclusively, how to "
-                    "visualise it, and which indicators to track. It answers "
-                    "four questions."
-                ),
-                "tag_ids": [2],
-            },
-        ],
-    },
-    {
-        "title": "Building the Business Case",
-        "description": (
-            "Understand value and enable investment: align stakeholders on "
-            "the value proposition and mobilise resources."
-        ),
-        "icon_theme": "purple",
-        "tag_ids": [4, 6],
-        "chapters": [
-            {
-                "title": "Building the Business Case",
-                "minutes": 10,
-                "intro": (
-                    "A credible business case starts from where your company "
-                    "is: the goals it already holds, its place in the chain "
-                    "and its market. This chapter answers five questions."
-                ),
-                "tag_ids": [6],
-            },
-        ],
-    },
-    {
-        "title": "Implementing Solutions",
-        "description": (
-            "Take coordinated, targeted action to close the living income "
-            "gap with a smart-mix of interventions that improve income "
-            "drivers."
-        ),
-        "icon_theme": "cyan",
-        "tag_ids": [6, 7, 8],
-        "chapters": [
-            {
-                "title": "Address challenges based on due diligence assessment",
-                "minutes": 8,
-                "intro": (
-                    "For commodities and origins where your company is only "
-                    "doing due diligence, not designing a specific living "
-                    "income program. This chapter answers two questions."
-                ),
-                "tag_ids": [4],
-            },
-            {
-                "title": (
-                    "Design and implement interventions to address key "
-                    "challenges and narrow the gap"
-                ),
-                "minutes": 14,
-                "intro": (
-                    "This chapter follows the five process steps for "
-                    "understanding and selecting interventions."
-                ),
-                "tag_ids": [6, 8],
-            },
-            {
-                "title": "Scale solutions",
-                "minutes": 8,
-                "intro": (
-                    "Determine which mechanisms for living income can be "
-                    "scaled across the portfolio of your company’s raw "
-                    "material sourcing. This chapter answers four questions."
-                ),
-                "tag_ids": [],
-            },
-            {
-                "title": "Policy advocacy / systemic shifts",
-                "minutes": 8,
-                "intro": (
-                    "Living income is a systemic problem, and it requires "
-                    "systemic solutions. No single actor can close the "
-                    "income gap alone. This chapter answers four questions."
-                ),
-                "tag_ids": [],
-            },
-            {
-                "title": "Track progress",
-                "minutes": 6,
-                "intro": (
-                    "Once actions and programmes are under way, you need to "
-                    "know whether they are on track. This chapter covers how "
-                    "to monitor company actions and income drivers, choose "
-                    "indicators that are feasible to collect, and build "
-                    "inclusion into what you track. It answers two "
-                    "questions."
-                ),
-                "tag_ids": [1],
-            },
-        ],
-    },
-    {
-        "title": "Reporting & Sharing Insights",
-        "description": (
-            "Build trust, share what you’ve learned, and learn from "
-            "others through transparent reporting that supports broader "
-            "advocacy."
-        ),
-        "icon_theme": "yellow",
-        "tag_ids": [2, 4],
-        "chapters": [
-            {
-                "title": "Reporting and sharing insights",
-                "minutes": 8,
-                "intro": (
-                    "Monitoring results only create value when they are "
-                    "used. This chapter covers how to turn your results into "
-                    "a clear, honest story for internal decision-makers, how "
-                    "to report progress against your targets, and how to "
-                    "make your results comparable with others. It answers "
-                    "three questions."
-                ),
-                "tag_ids": [4],
-            },
-            {
-                "title": "Sustainability reports",
-                "minutes": 8,
-                "intro": (
-                    "Public reporting shows stakeholders what you are doing "
-                    "on living income and what it is achieving. This chapter "
-                    "covers what to include in a credible public disclosure, "
-                    "which high-level indicators to report, and other "
-                    "benchmarks to report against. It answers three "
-                    "questions."
-                ),
-                "tag_ids": [],
-            },
-            {
-                "title": "Lessons learned / sector insights",
-                "minutes": 6,
-                "intro": (
-                    "Sharing what worked, and what did not, helps the whole "
-                    "sector move faster towards living incomes. This chapter "
-                    "covers why and how to share learnings, a simple case "
-                    "study template, and key considerations for your type "
-                    "of company. It answers three questions."
-                ),
-                "tag_ids": [],
-            },
-        ],
-    },
-]
+# Course structure of the Living Income Academy, one row per chapter in
+# source/master/academy_curriculum.csv. Module fields are set on the first
+# row of each module and may be left blank on the rest. Tags are listed by
+# name (semicolon separated) from the 10 catalog tags above. `intro` is the
+# chapter's fallback content; the designed screens ship with the frontend
+# (pages/academy/chapters). Module reading time is the sum of its chapters.
+CURRICULUM_FILE = os.path.join(MASTER_DIR, "academy_curriculum.csv")
+MODULE_FIELDS = {
+    "title": "module_title",
+    "description": "module_description",
+    "icon_theme": "module_icon_theme",
+    "tags": "module_tags",
+}
 
 
 def _placeholder_html(title: str, intro: str) -> str:
     return f"<h2>{escape(title)}</h2><p>{escape(intro)}</p>"
 
 
-def _build_curriculum(
-    curriculum: List[Dict[str, Any]],
+def load_curriculum(
+    file_path: str = CURRICULUM_FILE,
 ) -> Tuple[List[Dict[str, Any]], ...]:
-    """Flatten CURRICULUM into module, chapter and tag relation rows."""
+    """Read the curriculum CSV into module, chapter and tag relation rows."""
+    tag_ids = {tag["name"]: tag["id"] for tag in DEFAULT_TAGS}
     modules, chapters, relations = [], [], []
 
-    def relate(tag_ids, module_id=None, chapter_id=None):
-        for tag_id in tag_ids:
+    def relate(names, line, module_id=None, chapter_id=None):
+        for name in filter(None, (n.strip() for n in names.split(";"))):
+            if name not in tag_ids:
+                raise ValueError(f'Unknown tag "{name}" on CSV line {line}')
             relations.append(
                 {
                     "id": len(relations) + 1,
-                    "tag_id": tag_id,
+                    "tag_id": tag_ids[name],
                     "module_id": module_id,
                     "chapter_id": chapter_id,
                 }
             )
 
-    for module_id, module in enumerate(curriculum, start=1):
+    def number(row, column, line):
+        try:
+            return int(row[column])
+        except ValueError:
+            raise ValueError(
+                f"{column} must be a number on CSV line {line}"
+            ) from None
+
+    with open(file_path, newline="", encoding="utf-8") as f:
+        rows = [
+            ({k: (v or "").strip() for k, v in row.items()}, line)
+            for line, row in enumerate(csv.DictReader(f), start=2)
+        ]
+
+    by_module: Dict[int, Dict[str, Any]] = {}
+    for row, line in rows:
+        module_id = number(row, "module_number", line)
+        module = by_module.setdefault(
+            module_id, {"id": module_id, "line": line, "chapters": []}
+        )
+        for field, column in MODULE_FIELDS.items():
+            if not row[column]:
+                continue
+            if module.get(field) not in (None, row[column]):
+                raise ValueError(
+                    f"module {module_id} has two {column} values "
+                    f"(CSV line {line})"
+                )
+            module[field] = row[column]
+        module["chapters"].append((row, line))
+
+    for module_id, module in sorted(by_module.items()):
+        if not module.get("title"):
+            raise ValueError(f"module {module_id} needs a module_title")
+        module_chapters = []
+        for row, line in module["chapters"]:
+            module_chapters.append(
+                {
+                    "id": len(chapters) + len(module_chapters) + 1,
+                    "module_id": module_id,
+                    "chapter_number": number(row, "chapter_number", line),
+                    "title": row["chapter_title"],
+                    "content_html": _placeholder_html(
+                        row["chapter_title"], row["intro"]
+                    ),
+                    "estimated_minutes": number(
+                        row, "estimated_minutes", line
+                    ),
+                    "tags": (row["chapter_tags"], line),
+                }
+            )
         modules.append(
             {
                 "id": module_id,
                 "order_index": module_id,
                 "title": module["title"],
-                "description": module["description"],
+                "description": module.get("description"),
                 "estimated_minutes": sum(
-                    chapter["minutes"] for chapter in module["chapters"]
+                    c["estimated_minutes"] for c in module_chapters
                 ),
-                "icon_theme": module["icon_theme"],
+                "icon_theme": module.get("icon_theme"),
             }
         )
-        relate(module["tag_ids"], module_id=module_id)
+        relate(module.get("tags", ""), module["line"], module_id=module_id)
+        chapters.extend(module_chapters)
 
-    for module_id, module in enumerate(curriculum, start=1):
-        for number, chapter in enumerate(module["chapters"], start=1):
-            chapter_id = len(chapters) + 1
-            chapters.append(
-                {
-                    "id": chapter_id,
-                    "module_id": module_id,
-                    "chapter_number": number,
-                    "title": chapter["title"],
-                    "content_html": _placeholder_html(
-                        chapter["title"], chapter["intro"]
-                    ),
-                    "estimated_minutes": chapter["minutes"],
-                }
-            )
-            relate(chapter["tag_ids"], chapter_id=chapter_id)
+    # Chapter tag relations follow all module ones
+    for chapter in chapters:
+        names, line = chapter.pop("tags")
+        relate(names, line, chapter_id=chapter["id"])
 
     return modules, chapters, relations
 
 
-DEFAULT_MODULES, DEFAULT_CHAPTERS, DEFAULT_TAG_RELATIONS = _build_curriculum(
-    CURRICULUM
-)
+DEFAULT_MODULES, DEFAULT_CHAPTERS, DEFAULT_TAG_RELATIONS = load_curriculum()
 
 
 # ============================================================

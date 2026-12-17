@@ -20,6 +20,7 @@ from seeder.academy import (
     seed_academy,
     sync_table_sequence,
     load_csv,
+    load_curriculum,
     run,
     DEFAULT_TAGS,
     DEFAULT_MODULES,
@@ -27,6 +28,12 @@ from seeder.academy import (
     DEFAULT_TAG_RELATIONS,
     DEFAULT_RESOURCES,
     DEFAULT_GLOSSARY_TERMS,
+)
+
+CURRICULUM_HEADER = (
+    "module_number,module_title,module_description,module_icon_theme,"
+    "module_tags,chapter_number,chapter_title,estimated_minutes,"
+    "chapter_tags,intro\n"
 )
 
 
@@ -273,6 +280,53 @@ class TestAcademySeederFallbackAndStandalone:
         assert len(DEFAULT_TAG_RELATIONS) == 32
         assert len(DEFAULT_RESOURCES) == 9
         assert len(DEFAULT_GLOSSARY_TERMS) == 13
+
+    def test_load_curriculum_from_csv(self, tmp_path):
+        """Curriculum rows become modules, chapters and tag relations."""
+        csv_file = tmp_path / "curriculum.csv"
+        csv_file.write_text(
+            CURRICULUM_HEADER
+            + "1,Basics,About basics,blue,Gender; Benchmark,1,One,4,"
+            "Gender,First intro\n"
+            "1,,,,,2,Two,6,,Second intro\n"
+            "2,Next,,green,,1,Three,5,Income gap,Third intro\n",
+            encoding="utf-8",
+        )
+
+        modules, chapters, relations = load_curriculum(str(csv_file))
+
+        assert [
+            (m["id"], m["title"], m["estimated_minutes"], m["icon_theme"])
+            for m in modules
+        ] == [(1, "Basics", 10, "blue"), (2, "Next", 5, "green")]
+        assert modules[1]["description"] is None
+        assert [
+            (c["id"], c["module_id"], c["chapter_number"], c["title"])
+            for c in chapters
+        ] == [(1, 1, 1, "One"), (2, 1, 2, "Two"), (3, 2, 1, "Three")]
+        assert chapters[0]["content_html"] == "<h2>One</h2><p>First intro</p>"
+        assert [
+            (r["tag_id"], r["module_id"], r["chapter_id"]) for r in relations
+        ] == [(5, 1, None), (3, 1, None), (5, None, 1), (2, None, 3)]
+
+    @pytest.mark.parametrize(
+        "rows, message",
+        [
+            ("1,Basics,,,Unknown,1,One,4,,Intro\n", 'Unknown tag "Unknown"'),
+            ("1,,,,,1,One,4,,Intro\n", "module 1 needs a module_title"),
+            (
+                "1,Basics,,,,1,One,4,,Intro\n1,Other,,,,2,Two,4,,Intro\n",
+                'module 1 has two module_title values',
+            ),
+            ("1,Basics,,,,1,One,,,Intro\n", "estimated_minutes"),
+        ],
+    )
+    def test_load_curriculum_rejects_bad_rows(self, tmp_path, rows, message):
+        csv_file = tmp_path / "curriculum.csv"
+        csv_file.write_text(CURRICULUM_HEADER + rows, encoding="utf-8")
+
+        with pytest.raises(ValueError, match=message):
+            load_curriculum(str(csv_file))
 
     def test_load_csv_when_missing(self):
         """load_csv must return None when file does not exist."""
