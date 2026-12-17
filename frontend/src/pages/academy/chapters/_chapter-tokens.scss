@@ -1,4 +1,7 @@
-// Generated from the chapter converter's token tables; keep in sync.
+// Design tokens for chapter content (colours, surfaces, borders, radii and
+// type scale), named as the chapter JSON's token props use them. Each entry
+// becomes a class in ChapterScreen.scss; add an entry here before using a new
+// value in chapter data.
 
 $ct-colors: (
   "accent": #e39b2d,
