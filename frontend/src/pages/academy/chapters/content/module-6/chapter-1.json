@@ -1,0 +1,1842 @@
+{
+  "screens": [
+    {
+      "label": "In this chapter",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "20px",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.1fr)",
+        "gap": "28px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "accent",
+          "radius": 20,
+          "layout": {
+            "padding": "32px 30px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide6",
+              "color": "heading",
+              "text": "IN THIS CHAPTER"
+            },
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 30,
+              "line": 1.18,
+              "weight": 800,
+              "tracking": "tighter",
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Reporting and Sharing Insights"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.6,
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Monitoring results only create value when they are used. This chapter covers how to turn your results into a clear, honest story for internal decision-makers, how to report progress against your targets, and how to make your results comparable with others. It answers three questions."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "minHeight": "0",
+            "padding": "8px 8px 8px 0"
+          },
+          "children": [
+            {
+              "type": "jump",
+              "screen": 3,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "01"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do I communicate results internally?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 4,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "02"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do I report progress against my targets?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 5,
+              "border": "none",
+              "borderBottom": "transparent",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "03"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do I make my results comparable?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Essentials: Reporting",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "22px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Essentials: Reporting and sharing insights"
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "10px 20px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 13.5,
+              "line": 1.5,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "text": "Turn your monitoring and evaluation results into a clear, honest story for internal decision-makers and external audiences."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gridTemplateRows": "repeat(2,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Actions"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Action.png",
+                          "alt": "Actions",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13,
+                  "line": 1.35,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "1px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Agree what internal audiences need"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Report progress against targets"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Use inclusive, aligned indicators"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Be transparent about methods"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Share lessons with the sector"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Partnerships"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Partnerships.png",
+                          "alt": "Partnerships",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13,
+                  "line": 1.35,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "1px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Agree with partners what data can be shared publicly."
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Join sector platforms, such as LICOP, to share learnings."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Data"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Data.png",
+                          "alt": "Data",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13,
+                  "line": 1.35,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "1px"
+                  },
+                  "children": [
+                    { "type": "box", "as": "li", "text": "Income drivers" },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Progress against targets"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "High-level progress indicators"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Study method information"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Qualitative insights"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Tools and resources"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Tools.png",
+                          "alt": "Tools and resources",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13,
+                  "line": 1.35,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "1px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Aligned Inclusive Living Income Narrative and Indicators (LICOP, 2024)"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "children": [
+                        {
+                          "type": "link",
+                          "href": "https://www.living-income.com/fileadmin/living_income/Publications/Actual_Income_and_Gap_Measurement/Calculation__analysis_and_reporting_-_LICoP_FAQ_April3_2025.pdf",
+                          "external": true,
+                          "color": "subtle",
+                          "layout": {
+                            "textDecoration": "underline",
+                            "textUnderlineOffset": "3px"
+                          },
+                          "text": "Calculation, analysis and reporting FAQ (LICOP, 2025)"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "LICOP Study Template for Alignment (LICOP, 2024)"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "World Benchmarking Alliance living income metrics"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Communicate internally",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "How to communicate results internally"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gridTemplateRows": "repeat(2,minmax(0,1fr))",
+            "gap": "14px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "20px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": "round",
+                  "size": 13,
+                  "weight": 800,
+                  "surface": "accentSoft",
+                  "color": "accentInk",
+                  "layout": {
+                    "flex": "none",
+                    "width": "30px",
+                    "height": "30px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "1"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Set clear expectations"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.5,
+                  "color": "heading",
+                  "text": "Agree up front what reports will and will not show (for example, income driver progress each year and gap results only at endline)."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "20px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": "round",
+                  "size": 13,
+                  "weight": 800,
+                  "surface": "accentSoft",
+                  "color": "accentInk",
+                  "layout": {
+                    "flex": "none",
+                    "width": "30px",
+                    "height": "30px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "2"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Fit the narrative to your business case"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.5,
+                  "color": "heading",
+                  "text": "Link results to what matters to your company, such as supply security, quality, risk and regulatory requirements (see Building the Business Case)."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "20px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": "round",
+                  "size": 13,
+                  "weight": 800,
+                  "surface": "accentSoft",
+                  "color": "accentInk",
+                  "layout": {
+                    "flex": "none",
+                    "width": "30px",
+                    "height": "30px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "3"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Talk about targets and progress"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.5,
+                  "color": "heading",
+                  "text": "Report movement in income drivers and the share of the benchmark earned, not only the % of farmers earning a living income."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "20px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": "round",
+                  "size": 13,
+                  "weight": 800,
+                  "surface": "accentSoft",
+                  "color": "accentInk",
+                  "layout": {
+                    "flex": "none",
+                    "width": "30px",
+                    "height": "30px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "4"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Use results for decisions"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.5,
+                  "color": "heading",
+                  "text": "Show what the results mean for next steps, such as what to adjust, continue or scale."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Progress against targets",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Report progress against your targets"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 14,
+          "line": 1.5,
+          "color": "body",
+          "layout": { "margin": "0" },
+          "text": "Show where farming households started, where you aimed to get to and where they are now, for programme households or particular segments."
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,1.15fr) minmax(0,1fr)",
+            "gap": "14px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "5px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentText",
+                  "text": "Each year (monitoring)"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16.5,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Is the programme on track in terms of implementation and for programme households or particular segments?"
+                },
+                {
+                  "type": "box",
+                  "size": 13,
+                  "line": 1.4,
+                  "color": "body",
+                  "borderTop": "line",
+                  "layout": { "paddingTop": "5px" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "Implementation:"
+                    },
+                    " are households receiving resources and attending activities as expected?"
+                  ]
+                },
+                {
+                  "type": "box",
+                  "size": 13,
+                  "line": 1.4,
+                  "color": "body",
+                  "borderTop": "line",
+                  "layout": { "paddingTop": "5px" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "Adoption:"
+                    },
+                    " are changes being made as expected (for example practice adoption)?"
+                  ]
+                },
+                {
+                  "type": "box",
+                  "size": 13,
+                  "line": 1.4,
+                  "color": "body",
+                  "borderTop": "line",
+                  "layout": { "paddingTop": "5px" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "Income drivers against targets:"
+                    },
+                    " baseline, target and current values for each relevant driver"
+                  ]
+                },
+                {
+                  "type": "box",
+                  "size": 13,
+                  "line": 1.4,
+                  "color": "body",
+                  "borderTop": "line",
+                  "layout": { "paddingTop": "5px" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "Modelled income:"
+                    },
+                    " direction of change in net income by using modelled results"
+                  ]
+                },
+                {
+                  "type": "box",
+                  "size": 13,
+                  "line": 1.4,
+                  "color": "body",
+                  "borderTop": "line",
+                  "layout": { "paddingTop": "5px" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "Context:"
+                    },
+                    " external factors that explain unexpected results."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "size": 13,
+                  "line": 1.4,
+                  "color": "body",
+                  "borderTop": "line",
+                  "layout": { "paddingTop": "5px" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "Company actions against targets:"
+                    },
+                    " progress on your own and partners’ practices (see Tracking your company’s actions)."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "5px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentDark",
+                  "text": "At endline (evaluation)"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16.5,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "How far has the gap narrowed?"
+                },
+                {
+                  "type": "box",
+                  "size": 13,
+                  "line": 1.4,
+                  "color": "heading",
+                  "borderTop": "accentLineThin",
+                  "layout": { "paddingTop": "5px" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "text": "Change in the living income gap:"
+                    },
+                    " change in the share of the benchmark earned by the median household."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "size": 13,
+                  "line": 1.4,
+                  "color": "heading",
+                  "borderTop": "accentLineThin",
+                  "layout": { "paddingTop": "5px" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "text": "Change in income drivers:"
+                    },
+                    " progress indicators compared with the baseline (see Progress indicators, Measuring & Analysis)."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "size": 13,
+                  "line": 1.4,
+                  "color": "heading",
+                  "borderTop": "accentLineThin",
+                  "layout": { "paddingTop": "5px" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "text": "Targets met or missed:"
+                    },
+                    " which feasible values were reached, and why."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "size": 13,
+                  "line": 1.4,
+                  "color": "heading",
+                  "borderTop": "accentLineThin",
+                  "layout": { "paddingTop": "5px" },
+                  "children": [
+                    { "type": "box", "as": "strong", "text": "Next targets:" },
+                    " update feasible values for the next phase."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "size": 12.5,
+          "line": 1.45,
+          "color": "muted",
+          "children": [
+            "See ",
+            {
+              "type": "link",
+              "href": "/academy/modules/3?chapter=5",
+              "color": "subtle",
+              "weight": 700,
+              "layout": {
+                "textDecoration": "underline",
+                "textUnderlineOffset": "3px"
+              },
+              "text": "Analysis: assessing the income gap and current challenges"
+            },
+            " in Measuring & Analysis for guidance on how to illustrate the income gap."
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Standard reporting",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Standard reporting for comparability across studies"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 14.5,
+          "line": 1.55,
+          "color": "body",
+          "layout": { "margin": "0" },
+          "text": "More and more actors publish living income results. A few simple practices make your results easier to understand and compare."
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "10px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Report the typical household"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "36px",
+                        "height": "36px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Analytics.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "26px",
+                            "height": "26px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "5px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Use the median, and/or a distribution graph"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Calculate in local currency; convert to USD or EUR only as a reference"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "10px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Define your study"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "36px",
+                        "height": "36px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Data.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "26px",
+                            "height": "26px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "5px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Note land-size limits and median and average household size"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Note the study population (sourcing area or programme participants)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "10px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Benchmark"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "36px",
+                        "height": "36px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Target.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "26px",
+                            "height": "26px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "5px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Use a benchmark that fits the location, adjusted for household size and inflation (see How do I adjust LI benchmarks for inflation?, Measuring & Analysis)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": {
+            "padding": "12px 20px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "3px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 14.5,
+              "weight": 800,
+              "color": "white",
+              "text": "Publish your methods alongside your results"
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "size": 14,
+              "line": 1.45,
+              "color": "white",
+              "text": "Use the LICOP Study Template: publish it with your results (see Sector alignment across studies, Measuring & Analysis)."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "negativeSoft",
+          "radius": 12,
+          "layout": {
+            "display": "flex",
+            "gap": "12px",
+            "alignItems": "center",
+            "padding": "10px 16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "radius": 8,
+              "surface": "white",
+              "color": "negative",
+              "weight": 800,
+              "layout": {
+                "flex": "none",
+                "width": "26px",
+                "height": "26px",
+                "display": "grid",
+                "placeItems": "center"
+              },
+              "text": "!"
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "size": 14,
+              "line": 1.45,
+              "color": "heading",
+              "children": [
+                { "type": "box", "as": "strong", "text": "Why it matters:" },
+                " studies in the same place can differ widely if land size or household size are defined differently."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "size": 12.5,
+          "line": 1.45,
+          "color": "muted",
+          "text": "Source: LICOP, Aligned Inclusive Living Income Narrative and Indicators (2024), p. 16."
+        }
+      ]
+    },
+    {
+      "label": "Company-specific indicators",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Optional company-specific indicators"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 14.5,
+          "line": 1.55,
+          "color": "body",
+          "layout": { "margin": "0" },
+          "children": [
+            "Two modelled indicators show whether your own trading practices would allow farmers to reach a living income. ",
+            {
+              "type": "box",
+              "as": "strong",
+              "color": "heading",
+              "text": "They are scenarios, not the reality of farming households."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gap": "14px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "white",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "layout": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "2px",
+                        "minWidth": "0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "weight": 800,
+                          "color": "accentText",
+                          "text": "Change in Living Income Gap (with company trading practices)"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 17,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "What if all buyers paid your price?"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Trade.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "children": [
+                    { "type": "box", "as": "strong", "text": "Definition:" },
+                    " change in the % of the benchmark earned by the median household if farmers sold all company-quality production at the average price your company pays."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "borderTop": "line",
+                  "layout": { "paddingTop": "8px" },
+                  "children": [
+                    { "type": "box", "as": "strong", "text": "Why:" },
+                    " farmers often sell to several buyers, so this isolates the effect of your company’s trading practices."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "white",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "layout": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "2px",
+                        "minWidth": "0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "weight": 800,
+                          "color": "accentText",
+                          "text": "Company Trading Practices Enable Living Income"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 17,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "What if farm size were viable too?"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Target.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "children": [
+                    { "type": "box", "as": "strong", "text": "Definition:" },
+                    " % of households whose modelled income reaches the benchmark when the focus crop price is your average price and land in the focus crop is set to a viable size; other income stays the same."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "borderTop": "line",
+                  "layout": { "paddingTop": "8px" },
+                  "children": [
+                    { "type": "box", "as": "strong", "text": "Why:" },
+                    " holding land size constant shows the effect of your trading practices and support services."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "11px 20px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 14,
+              "line": 1.45,
+              "color": "white",
+              "children": [
+                { "type": "box", "as": "strong", "text": "Viable land size:" },
+                " the land size that would fully absorb available household labour (Fairtrade International)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "size": 12.5,
+          "line": 1.45,
+          "color": "muted",
+          "text": "Source: LICOP, Aligned Inclusive Living Income Narrative and Indicators (2024), p. 15."
+        }
+      ]
+    }
+  ]
+}

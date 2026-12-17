@@ -1,0 +1,1236 @@
+{
+  "screens": [
+    {
+      "label": "In this chapter",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "20px",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.1fr)",
+        "gap": "28px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "accent",
+          "radius": 20,
+          "layout": {
+            "padding": "32px 30px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide6",
+              "color": "heading",
+              "text": "IN THIS CHAPTER"
+            },
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 34,
+              "line": 1.18,
+              "weight": 800,
+              "tracking": "tighter",
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Policy advocacy / systemic shifts"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.6,
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Living income is a systemic problem, and it requires systemic solutions. No single actor can close the income gap alone. This chapter answers four questions."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "minHeight": "0",
+            "padding": "8px 8px 8px 0"
+          },
+          "children": [
+            {
+              "type": "jump",
+              "screen": 2,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "01"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Who has a role to play in closing the income gap?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 3,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "02"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do governments and the private sector complement each other?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 4,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "03"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Which partnerships should my company consider?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 5,
+              "border": "none",
+              "borderBottom": "transparent",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "04"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How can sustainability systems and civil society support my strategy?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "All stakeholders have a role",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "22px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 24,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "No single actor can close the income gap alone. All stakeholders have a role to play"
+        },
+        {
+          "type": "box",
+          "layout": { "flex": "1", "minHeight": "0" },
+          "children": [
+            {
+              "type": "image",
+              "src": "/academy-content/m5/idh-stakeholder-roles.png",
+              "alt": "IDH smart-mix of strategies wheel showing which stakeholders are involved in each strategic area. Enabling environment: governments, investors, financial institutions, IGO. Production and processing: farmers, farmer groups, traders, producing country government. Sector and landscape management: governments, industry associations, NGOs. Procurement practices: producer groups, traders, brands, retailers, governments. Traceability and transparency: farmers and farmer groups, traders, brands, retailers, governments, NGOs and CSOs, technology partners. Consumer engagement and product innovation: producer groups, brands, retailers, NGOs and CSOs, governments.",
+              "radius": 16,
+              "layout": {
+                "width": "100%",
+                "height": "100%",
+                "objectFit": "contain",
+                "display": "block"
+              }
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 13.5,
+          "line": 1.45,
+          "color": "muted",
+          "layout": { "margin": "0" },
+          "children": [
+            "Each stakeholder’s role, and the opportunities and limitations related to their strategies, is ",
+            {
+              "type": "box",
+              "as": "strong",
+              "color": "body",
+              "text": "dependent on context"
+            },
+            ". Many stakeholders are involved in multiple strategies that fit “traditional” notions of the role of other stakeholders. For example:"
+          ]
+        },
+        {
+          "type": "box",
+          "as": "ul",
+          "size": 13.5,
+          "line": 1.45,
+          "color": "muted",
+          "layout": {
+            "margin": "0",
+            "paddingLeft": "18px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "2px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "li",
+              "text": "Some producing country governments have initiated national-level traceability systems and even national branding strategies targeted at consumers"
+            },
+            {
+              "type": "box",
+              "as": "li",
+              "text": "Some investors and companies invest in infrastructure"
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "size": 13.5,
+          "color": "muted",
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "weight": 700,
+              "color": "body",
+              "text": "Source:"
+            },
+            " IDH"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Governments and the private sector",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "22px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 21,
+          "line": 1.3,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Governments and the private sector have complementary roles/responsibilities in helping close the living income gap, by both reducing living costs and increasing income"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 14.5,
+          "line": 1.5,
+          "color": "muted",
+          "layout": { "margin": "0" },
+          "text": "Living income is a systemic problem, and it requires systemic solutions. When actors align their efforts, their combined impact is much greater than isolated actions."
+        },
+        {
+          "type": "box",
+          "layout": { "flex": "1", "minHeight": "0" },
+          "children": [
+            {
+              "type": "image",
+              "src": "/academy-content/m5/licop-government-private-sector.png",
+              "alt": "The roles of the private and public sectors. Government reduces living costs by reducing the costs of essential needs, such as school, healthcare and safety nets, and increases income by creating enabling conditions for trade, such as infrastructure, financial access and policies. The private sector reduces living costs through sector-wide partnerships and policy lobby, such as the International Coffee Organization, and increases income by paying higher prices and better buying practices, such as long-term contracts and payment timing, and through supply chain investments, such as training, inputs and processing equipment.",
+              "radius": 16,
+              "layout": {
+                "width": "100%",
+                "height": "100%",
+                "objectFit": "contain",
+                "display": "block"
+              }
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "size": 13.5,
+          "color": "muted",
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "weight": 700,
+              "color": "body",
+              "text": "Source:"
+            },
+            " Living Income Community of Practice (LICOP)"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Take coordinated action",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "22px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Take coordinated action to close the gap"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 15,
+          "line": 1.5,
+          "color": "muted",
+          "layout": { "margin": "0" },
+          "text": "Closing living income gaps is best done in partnership. Finding the right partnership depends on the desired outcomes and your company’s position in your sector or market. This guide will not provide a full partnership development guide, but below are considerations as you consider partnership for living income."
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,1.15fr) minmax(0,1fr)",
+            "gridTemplateRows": "repeat(2,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "surface": "white",
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentFaint",
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/icons/Topics_Improved_Sector_Governance.png",
+                      "alt": "",
+                      "layout": {
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.5,
+                  "weight": 700,
+                  "color": "heading",
+                  "text": "What are the aspects of the farming system that most needs collaboration with the origin country government? Is there a sector organization that can convene these discussions and provide a host for any partnership programs that result?"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "justifyContent": "center",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Example"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.5,
+                  "color": "heading",
+                  "text": "The Global Shea Alliance brings together shea buyers, producers, and origin governments around land use planning and orchard conservation, which requires public sector policy and private sector investment"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "surface": "white",
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentFaint",
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/icons/Topics_Civil_Society.png",
+                      "alt": "",
+                      "layout": {
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.5,
+                  "weight": 700,
+                  "color": "heading",
+                  "text": "Do you want to lobby for policy change with consuming governments to increase investments in the trade relationships with producing countries? This is best done as part of an industry or multistakeholder consortium."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "justifyContent": "center",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Example"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.5,
+                  "color": "heading",
+                  "text": "The Cocoa Consortium has brought together civil society and industry to lobby the EU to increase regulation on human rights and deforestation, to establish a level playing field."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Sustainability systems and civil society",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "22px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 22,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Sustainability systems (e.g., standards and certifications) and civil society are important partners in implementing a living income strategy"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 13.5,
+          "line": 1.45,
+          "color": "muted",
+          "layout": { "margin": "0" },
+          "text": "Few sustainability systems currently have living income requirements in their standard, but many address enabling factors. Sustainability systems and civil society are strongly positioned to facilitate market access, strengthen producer groups and their capacity, convene collaborations and advocate locally and internationally."
+        },
+        {
+          "type": "box",
+          "as": "span",
+          "size": 16,
+          "weight": 800,
+          "color": "heading",
+          "text": "Ways in which sustainability systems and civil society can support living income strategies:"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+            "gridTemplateRows": "repeat(2,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Standards and Assurance"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Improved_Sector_Governance.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "2px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Standards requirements"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Accessibility and continual improvement"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Capacity building and knowledge sharing"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Training.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "2px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Training and technical support to producers"
+                    },
+                    { "type": "box", "as": "li", "text": "Producer networks" }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Premiums and Prices"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Living_Wage.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "2px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Fixed and negotiated premiums"
+                    },
+                    { "type": "box", "as": "li", "text": "Reference price" }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Access to finance"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Finance.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "2px"
+                  },
+                  "children": [
+                    { "type": "box", "as": "li", "text": "Access to funds" },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Linkage to financial services"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Advocacy and Influence"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Civil_Society.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "2px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Engagement with public sector"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Influencing corporate behavior"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Convening and partnerships"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Partnerships.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "2px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Building platforms for dialogue and action"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Multi-stakeholder partnerships or 'task forces'"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -88,20 +88,3 @@ DOMPurify.addHook("afterSanitizeAttributes", (node) => {
 
 export const sanitizeHtml = (html) =>
   DOMPurify.sanitize(html || "", { ADD_ATTR: ["target"] });
-
-// A chapter's screens (the learning page shows one at a time): its top-level
-// `<section data-screen-label="...">` elements. Content without them is a
-// single screen, so this returns [] and the page renders the whole HTML.
-// A screen with `data-screen-frame="none"` draws its own cards, so the page
-// leaves out the white card around it.
-export const splitChapterScreens = (html) => {
-  const template = document.createElement("template");
-  template.innerHTML = html || "";
-  return Array.from(template.content.children)
-    .filter((element) => element.matches("section[data-screen-label]"))
-    .map((element) => ({
-      label: element.dataset.screenLabel,
-      framed: element.dataset.screenFrame !== "none",
-      html: element.outerHTML,
-    }));
-};

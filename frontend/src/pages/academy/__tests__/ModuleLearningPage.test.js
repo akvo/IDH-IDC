@@ -4,6 +4,13 @@ import { MemoryRouter, Routes, Route, useLocation } from "react-router-dom";
 import { message } from "antd";
 import ModuleLearningPage, { getStageScale } from "../ModuleLearningPage";
 import academyService from "../services/academy";
+import { hasChapterContent, loadChapterContent } from "../chapters";
+
+// Chapters render their API HTML unless a test provides designed content
+jest.mock("../chapters", () => ({
+  hasChapterContent: jest.fn(() => false),
+  loadChapterContent: jest.fn(),
+}));
 
 jest.mock("../services/academy", () => ({
   __esModule: true,
@@ -524,30 +531,36 @@ describe("ModuleLearningPage", () => {
     });
   });
 
-  describe("chapter screens", () => {
-    const screenHtml = (id) =>
-      ["In this chapter", "Essentials", "Key considerations"]
-        .map(
-          (label, index) =>
-            `<section data-screen-label="${label}"><p>Chapter ${id} screen ${
-              index + 1
-            }</p></section>`
-        )
-        .join("");
-
-    beforeEach(() => {
-      academyService.getChapter.mockImplementation((id) =>
-        Promise.resolve({ id, content_html: screenHtml(id) })
-      );
+  describe("designed chapters", () => {
+    const text = (value) => ({ type: "box", as: "p", text: value });
+    // Chapter N of module 1: three screens of text
+    const chapterData = (number) => ({
+      screens: ["In this chapter", "Essentials", "Key considerations"].map(
+        (label, index) => ({
+          label,
+          children: [text(`Chapter ${number} screen ${index + 1}`)],
+        })
+      ),
     });
+    const useDesigned = (dataFor = chapterData) => {
+      hasChapterContent.mockImplementation(
+        (moduleNumber) => moduleNumber === 1
+      );
+      loadChapterContent.mockImplementation((moduleNumber, number) =>
+        Promise.resolve(dataFor(number))
+      );
+    };
+    const content = () => screen.getByTestId("chapter-screen");
 
-    const content = () => screen.getByTestId("academy-chapter-content");
+    beforeEach(() => useDesigned());
 
-    it("shows one screen at a time with a dot per screen", async () => {
+    it("shows one screen at a time without fetching the API content", async () => {
       renderPage();
 
-      expect(await screen.findByText("Chapter 101 screen 1")).toBeVisible();
-      expect(screen.queryByText("Chapter 101 screen 2")).toBeNull();
+      expect(await screen.findByText("Chapter 1 screen 1")).toBeVisible();
+      expect(screen.queryByText("Chapter 1 screen 2")).toBeNull();
+      expect(loadChapterContent).toHaveBeenCalledWith(1, 1);
+      expect(academyService.getChapter).not.toHaveBeenCalled();
       expect(
         screen.getByRole("button", { name: "Screen 1 of 3: In this chapter" })
       ).toHaveAttribute("aria-current", "step");
@@ -556,19 +569,43 @@ describe("ModuleLearningPage", () => {
           name: "Screen 3 of 3: Key considerations",
         })
       ).toBeInTheDocument();
+      expect(
+        screen.getByRole("region", { name: "In this chapter" })
+      ).toBeVisible();
       // The chapter title stays the page heading for assistive tech
       expect(title()).toHaveTextContent("Why living income matters");
       expect(title()).toHaveClass("academy-learning-sr-only");
     });
 
+    it("shows a skeleton until the chapter's screens load", async () => {
+      const load = deferred();
+      loadChapterContent.mockReturnValueOnce(load.promise);
+      renderPage();
+
+      expect(
+        await screen.findByTestId("academy-chapter-content-loading")
+      ).toBeInTheDocument();
+      load.resolve(chapterData(1));
+      expect(await screen.findByText("Chapter 1 screen 1")).toBeVisible();
+    });
+
+    it("shows a load error and retries", async () => {
+      loadChapterContent.mockRejectedValueOnce(new Error("Chunk failed"));
+      renderPage();
+
+      expect(await screen.findByText("Chunk failed")).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+      expect(await screen.findByText("Chapter 1 screen 1")).toBeVisible();
+    });
+
     it("moves through the screens before completing the chapter", async () => {
       renderPage();
-      await screen.findByText("Chapter 101 screen 1");
+      await screen.findByText("Chapter 1 screen 1");
 
       fireEvent.click(screen.getByRole("button", { name: "Next step" }));
-      expect(content()).toHaveTextContent("Chapter 101 screen 2");
+      expect(content()).toHaveTextContent("Chapter 1 screen 2");
       fireEvent.click(screen.getByRole("button", { name: "Next step" }));
-      expect(content()).toHaveTextContent("Chapter 101 screen 3");
+      expect(content()).toHaveTextContent("Chapter 1 screen 3");
       expect(completionCalls()).toHaveLength(0);
       expect(location()).not.toHaveTextContent("chapter=102");
 
@@ -576,15 +613,15 @@ describe("ModuleLearningPage", () => {
       await waitFor(() => expect(location()).toHaveTextContent("?chapter=102"));
       expect(completionCalls()).toEqual([[101, "completed"]]);
       // The next chapter opens on its first screen
-      expect(await screen.findByText("Chapter 102 screen 1")).toBeVisible();
+      expect(await screen.findByText("Chapter 2 screen 1")).toBeVisible();
     });
 
     it("skips to the chapter's last screen, then on without completing", async () => {
       renderPage();
-      await screen.findByText("Chapter 101 screen 1");
+      await screen.findByText("Chapter 1 screen 1");
 
       fireEvent.click(screen.getByRole("button", { name: "Skip" }));
-      expect(content()).toHaveTextContent("Chapter 101 screen 3");
+      expect(content()).toHaveTextContent("Chapter 1 screen 3");
       expect(location()).not.toHaveTextContent("chapter=102");
 
       fireEvent.click(screen.getByRole("button", { name: "Skip" }));
@@ -594,82 +631,97 @@ describe("ModuleLearningPage", () => {
 
     it("goes back a screen, then to the previous chapter", async () => {
       renderPage("/academy/modules/11?chapter=102");
-      await screen.findByText("Chapter 102 screen 1");
+      await screen.findByText("Chapter 2 screen 1");
 
       fireEvent.click(screen.getByRole("button", { name: /Screen 2 of 3/ }));
-      expect(content()).toHaveTextContent("Chapter 102 screen 2");
+      expect(content()).toHaveTextContent("Chapter 2 screen 2");
       expect(
         screen.getByRole("button", { name: /Screen 2 of 3/ })
       ).toHaveAttribute("aria-current", "step");
 
       fireEvent.click(screen.getByRole("button", { name: "Previous" }));
-      expect(content()).toHaveTextContent("Chapter 102 screen 1");
+      expect(content()).toHaveTextContent("Chapter 2 screen 1");
       fireEvent.click(screen.getByRole("button", { name: "Previous" }));
       expect(location()).toHaveTextContent("?chapter=101");
     });
 
-    it("wires up tabs, flip cards and screen jumps in a screen", async () => {
-      academyService.getChapter.mockResolvedValue({
-        id: 101,
-        content_html:
-          '<section data-screen-label="In this chapter">' +
-          '<button type="button" data-go-screen="3">Jump to key considerations</button>' +
-          '<div data-tabs><button type="button" data-tab="a">Tab A</button>' +
-          '<button type="button" data-tab="b">Tab B</button>' +
-          '<div data-tab-panel="a">Panel A</div><div data-tab-panel="b">Panel B</div></div>' +
-          '<button type="button" data-flip><div data-flip-inner>Card</div></button>' +
-          "</section>" +
-          '<section data-screen-label="Essentials"><p>Screen two</p></section>' +
-          '<section data-screen-label="Key considerations"><p>Screen three</p></section>',
-      });
+    it("runs tabs, flip cards and screen jumps", async () => {
+      const tab = (key, label) => ({ type: "tab", key, text: label });
+      const panel = (key, body) => ({ type: "panel", key, text: body });
+      useDesigned(() => ({
+        screens: [
+          {
+            label: "Intro",
+            children: [
+              { type: "jump", screen: 3, text: "Jump to the end" },
+              { type: "jump", screen: 2, tab: "b", text: "Go to B" },
+              {
+                type: "tabs",
+                children: [
+                  tab("a", "Tab A"),
+                  tab("b", "Tab B"),
+                  panel("a", "Panel A"),
+                  panel("b", "Panel B"),
+                ],
+              },
+              {
+                type: "flip",
+                children: [{ type: "flipInner", children: ["Card"] }],
+              },
+            ],
+          },
+          {
+            label: "Options",
+            tabs: "default",
+            children: [
+              tab("a", "Option A"),
+              tab("b", "Option B"),
+              panel("a", "Panel A"),
+              panel("b", "Panel B"),
+            ],
+          },
+          { label: "End", children: [text("Screen three")] },
+        ],
+      }));
       renderPage();
 
       const tabB = await screen.findByRole("tab", { name: "Tab B" });
-      expect(screen.getByText("Panel B")).not.toBeVisible();
+      expect(screen.queryByText("Panel B")).toBeNull();
       fireEvent.click(tabB);
       expect(tabB).toHaveAttribute("aria-selected", "true");
       expect(screen.getByText("Panel B")).toBeVisible();
-      expect(screen.getByText("Panel A")).not.toBeVisible();
+      expect(screen.queryByText("Panel A")).toBeNull();
 
       const card = screen.getByRole("button", { name: "Card" });
       fireEvent.click(card);
       expect(card).toHaveAttribute("aria-pressed", "true");
 
-      fireEvent.click(
-        screen.getByRole("button", { name: "Jump to key considerations" })
-      );
-      expect(content()).toHaveTextContent("Screen three");
-      expect(
-        screen.getByRole("button", { name: /Screen 3 of 3/ })
-      ).toHaveAttribute("aria-current", "step");
-    });
-
-    it("opens the tab a screen jump asks for", async () => {
-      academyService.getChapter.mockResolvedValue({
-        id: 101,
-        content_html:
-          '<section data-screen-label="Intro"><button type="button" data-go-screen="2" data-go-tab="b">Go to B</button></section>' +
-          '<section data-screen-label="Options" data-tabs><button type="button" data-tab="a">A</button><button type="button" data-tab="b">B</button>' +
-          '<div data-tab-panel="a">Panel A</div><div data-tab-panel="b">Panel B</div></section>',
-      });
-      renderPage();
-
-      fireEvent.click(await screen.findByRole("button", { name: "Go to B" }));
-      expect(screen.getByRole("tab", { name: "B" })).toHaveAttribute(
+      // A jump can open a screen on a given tab
+      fireEvent.click(screen.getByRole("button", { name: "Go to B" }));
+      expect(screen.getByRole("tab", { name: "Option B" })).toHaveAttribute(
         "aria-selected",
         "true"
       );
-      expect(screen.getByText("Panel B")).toBeVisible();
-      expect(screen.getByText("Panel A")).not.toBeVisible();
+      // Footer navigation opens screens on their first tab
+      fireEvent.click(screen.getByRole("button", { name: "Previous" }));
+      fireEvent.click(screen.getByRole("button", { name: "Next step" }));
+      expect(screen.getByRole("tab", { name: "Option A" })).toHaveAttribute(
+        "aria-selected",
+        "true"
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: "Previous" }));
+      fireEvent.click(screen.getByRole("button", { name: "Jump to the end" }));
+      expect(content()).toHaveTextContent("Screen three");
     });
 
     it("leaves out the white card for screens that draw their own", async () => {
-      academyService.getChapter.mockResolvedValue({
-        id: 101,
-        content_html:
-          '<section data-screen-label="Intro"><p>Framed</p></section>' +
-          '<section data-screen-label="Story" data-screen-frame="none"><p>Own cards</p></section>',
-      });
+      useDesigned(() => ({
+        screens: [
+          { label: "Intro", children: [text("Framed")] },
+          { label: "Story", frame: false, children: [text("Own cards")] },
+        ],
+      }));
       renderPage();
       const card = () => screen.getByRole("article");
 
@@ -682,8 +734,7 @@ describe("ModuleLearningPage", () => {
 
     it("completes the module on the last screen of the last chapter", async () => {
       renderPage("/academy/modules/11?chapter=103");
-      await screen.findByText("Chapter 103 screen 1");
-      expect(screen.getByRole("button", { name: "Next step" })).toBeVisible();
+      await screen.findByText("Chapter 3 screen 1");
 
       fireEvent.click(screen.getByRole("button", { name: /Screen 3 of 3/ }));
       expect(screen.queryByRole("button", { name: "Skip" })).toBeNull();

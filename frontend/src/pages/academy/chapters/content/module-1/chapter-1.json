@@ -1,0 +1,3294 @@
+{
+  "screens": [
+    {
+      "label": "In this chapter",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "20px",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.1fr)",
+        "gap": "28px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "accent",
+          "radius": 20,
+          "layout": {
+            "padding": "32px 30px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide6",
+              "color": "heading",
+              "text": "IN THIS CHAPTER"
+            },
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 34,
+              "line": 1.18,
+              "weight": 800,
+              "tracking": "tighter",
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Why living income matters"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.6,
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Before building a strategy, it helps to understand why living income is urgent for farmers, and why it matters to your business and other stakeholders. This chapter answers four questions."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "minHeight": "0",
+            "padding": "8px 8px 8px 0"
+          },
+          "children": [
+            {
+              "type": "jump",
+              "screen": 2,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "01"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Why is there global urgency?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 3,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "02"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Why do value and risk need rebalancing?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 5,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "03"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "What’s in it for business and other stakeholders?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 7,
+              "border": "none",
+              "borderBottom": "transparent",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "04"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do we move from challenges to action?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Global urgency",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Global urgency for smallholder farmers"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 16.5,
+          "line": 1.55,
+          "color": "muted",
+          "layout": { "margin": "0" },
+          "text": "Cost of living, climate change, inequality and food security all converge on the people who grow much of the world’s food."
+        },
+        {
+          "type": "box",
+          "as": "span",
+          "size": 15,
+          "weight": 700,
+          "color": "accentText",
+          "layout": { "display": "flex", "alignItems": "center", "gap": "8px" },
+          "children": [
+            {
+              "type": "svg",
+              "as": "svg",
+              "attrs": {
+                "width": "15",
+                "height": "15",
+                "viewBox": "0 0 20 20",
+                "fill": "none",
+                "stroke": "currentColor",
+                "strokeWidth": "1.7",
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round",
+                "aria-hidden": "true"
+              },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "path",
+                  "attrs": { "d": "M7 3v9l2.5-2 2 4.5 2-1-2-4.5H15z" }
+                }
+              ]
+            },
+            "Take a guess, then click each card to reveal the number"
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(4,minmax(0,1fr))",
+            "gap": "14px"
+          },
+          "children": [
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "14px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": 8,
+                          "surface": "accentSoft",
+                          "layout": {
+                            "flex": "none",
+                            "width": "44px",
+                            "height": "44px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "layout": {
+                                "width": "30px",
+                                "height": "30px",
+                                "display": "block",
+                                "backgroundImage": "url(/academy-content/icons/Topics_Replanting.png)",
+                                "backgroundSize": "contain",
+                                "backgroundRepeat": "no-repeat",
+                                "backgroundPosition": "center"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentText",
+                          "text": "Smallholder farmers"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 19,
+                          "line": 1.3,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "How many smallholder farmers are there worldwide?"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": { "marginTop": "auto" },
+                          "text": "↻ Click to reveal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "10px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Smallholder farmers"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 36,
+                          "line": 1.05,
+                          "weight": 800,
+                          "tracking": "tight",
+                          "color": "heading",
+                          "text": "570 million"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 15,
+                          "line": 1.5,
+                          "color": "heading",
+                          "text": "smallholder farmers, supporting the livelihoods of 2 billion people"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "14px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": 8,
+                          "surface": "accentSoft",
+                          "layout": {
+                            "flex": "none",
+                            "width": "44px",
+                            "height": "44px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "layout": {
+                                "width": "30px",
+                                "height": "30px",
+                                "display": "block",
+                                "backgroundImage": "url(/academy-content/icons/Topics_Nutrition.png)",
+                                "backgroundSize": "contain",
+                                "backgroundRepeat": "no-repeat",
+                                "backgroundPosition": "center"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentText",
+                          "text": "Food security"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 19,
+                          "line": 1.3,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "How much of the world’s food do they produce?"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": { "marginTop": "auto" },
+                          "text": "↻ Click to reveal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "10px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Food security"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 36,
+                          "line": 1.05,
+                          "weight": 800,
+                          "tracking": "tight",
+                          "color": "heading",
+                          "text": "30%"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 15,
+                          "line": 1.5,
+                          "color": "heading",
+                          "text": "of the world’s food production comes from smallholder farmers"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "14px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": 8,
+                          "surface": "accentSoft",
+                          "layout": {
+                            "flex": "none",
+                            "width": "44px",
+                            "height": "44px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "layout": {
+                                "width": "30px",
+                                "height": "30px",
+                                "display": "block",
+                                "backgroundImage": "url(/academy-content/icons/Topics_Finance.png)",
+                                "backgroundSize": "contain",
+                                "backgroundRepeat": "no-repeat",
+                                "backgroundPosition": "center"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentText",
+                          "text": "Poverty"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 19,
+                          "line": 1.3,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "How many people live on under $3.20 a day?"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": { "marginTop": "auto" },
+                          "text": "↻ Click to reveal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "10px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Poverty"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 36,
+                          "line": 1.05,
+                          "weight": 800,
+                          "tracking": "tight",
+                          "color": "heading",
+                          "text": "630 million"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 15,
+                          "line": 1.5,
+                          "color": "heading",
+                          "text": "people earning less than USD $3.20 per day"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "14px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": 8,
+                          "surface": "accentSoft",
+                          "layout": {
+                            "flex": "none",
+                            "width": "44px",
+                            "height": "44px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "layout": {
+                                "width": "30px",
+                                "height": "30px",
+                                "display": "block",
+                                "backgroundImage": "url(/academy-content/icons/Topics_Trade.png)",
+                                "backgroundSize": "contain",
+                                "backgroundRepeat": "no-repeat",
+                                "backgroundPosition": "center"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentText",
+                          "text": "Inequality"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 19,
+                          "line": 1.3,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "How much wealth do the richest 1% hold?"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": { "marginTop": "auto" },
+                          "text": "↻ Click to reveal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "10px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Inequality"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 36,
+                          "line": 1.05,
+                          "weight": 800,
+                          "tracking": "tight",
+                          "color": "heading",
+                          "text": "45.6%"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 15,
+                          "line": 1.5,
+                          "color": "heading",
+                          "text": "of global wealth accumulated by the richest 1% in 2021"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Rebalancing the chain",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "For transformational and sustained change, we need to rebalance value, power, resources and risk"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 16.5,
+          "line": 1.55,
+          "color": "muted",
+          "layout": { "margin": "0" },
+          "children": [
+            "This rebalancing is needed at two levels: ",
+            {
+              "type": "box",
+              "as": "strong",
+              "color": "heading",
+              "text": "household and field-level"
+            },
+            ", and ",
+            {
+              "type": "box",
+              "as": "strong",
+              "color": "heading",
+              "text": "business practice and individual actors"
+            },
+            "."
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gap": "14px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "layout": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 17,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "Business"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 700,
+                          "color": "muted",
+                          "text": "Business practice and individual actors"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Buildings_Supplier.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "p",
+                      "size": 17,
+                      "line": 1.45,
+                      "color": "heading",
+                      "layout": { "margin": "0" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "strong",
+                          "weight": 800,
+                          "color": "positive",
+                          "text": "Value"
+                        },
+                        " is captured downstream"
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "p",
+                      "size": 17,
+                      "line": 1.45,
+                      "color": "heading",
+                      "layout": { "margin": "0" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "strong",
+                          "weight": 800,
+                          "color": "positive",
+                          "text": "Power"
+                        },
+                        " to negotiate is concentrated among buyers"
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "p",
+                      "size": 17,
+                      "line": 1.45,
+                      "color": "heading",
+                      "layout": { "margin": "0" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "strong",
+                          "weight": 800,
+                          "color": "positive",
+                          "text": "Resources"
+                        },
+                        " such as financing and technology remain out of reach for producers"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "layout": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 17,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "Farmers"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 700,
+                          "color": "muted",
+                          "text": "Households and the field"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Replanting.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "p",
+                      "size": 17,
+                      "line": 1.45,
+                      "color": "heading",
+                      "layout": { "margin": "0" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "strong",
+                          "weight": 800,
+                          "color": "negative",
+                          "text": "Risk"
+                        },
+                        " is disproportionately borne by the farmers least equipped to manage it"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "16px 22px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16,
+              "line": 1.55,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "text": "In commodity supply chains today, value is captured downstream, negotiation power is concentrated among buyers, resources (e.g., financing, technology) remain inaccessible to producers, and risk is disproportionately borne by the farmers least equipped to manage it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Value and risk",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Farmers create value that is absorbed by others, while carrying the highest risks"
+        },
+        {
+          "type": "box",
+          "as": "span",
+          "size": 15,
+          "weight": 700,
+          "color": "accentText",
+          "layout": { "display": "flex", "alignItems": "center", "gap": "8px" },
+          "children": [
+            {
+              "type": "svg",
+              "as": "svg",
+              "attrs": {
+                "width": "15",
+                "height": "15",
+                "viewBox": "0 0 20 20",
+                "fill": "none",
+                "stroke": "currentColor",
+                "strokeWidth": "1.7",
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round",
+                "aria-hidden": "true"
+              },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "path",
+                  "attrs": { "d": "M7 3v9l2.5-2 2 4.5 2-1-2-4.5H15z" }
+                }
+              ]
+            },
+            "Click an option to see the details"
+          ]
+        },
+        {
+          "type": "tabs",
+          "variant": "default",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.3fr)",
+            "gap": "16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "role": "tablist",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "tab",
+                  "key": "vr0",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 18px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 18,
+                      "line": 1.3,
+                      "weight": 800,
+                      "text": "Value farmers create"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "vr1",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 18px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "2"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 18,
+                      "line": 1.3,
+                      "weight": 800,
+                      "text": "Risks farmers carry"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "vr0",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "minHeight": "0",
+                "padding": "20px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Farmer value creation / value-add"
+                },
+                {
+                  "type": "box",
+                  "layout": { "display": "flex", "flexDirection": "column" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "size": 16,
+                      "line": 1.4,
+                      "color": "heading",
+                      "layout": { "padding": "10px 0" },
+                      "text": "Raw or processed materials with specified attributes"
+                    },
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "size": 16,
+                      "line": 1.4,
+                      "color": "heading",
+                      "layout": { "padding": "10px 0" },
+                      "text": "Environmental services"
+                    },
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "size": 16,
+                      "line": 1.4,
+                      "color": "heading",
+                      "layout": { "padding": "10px 0" },
+                      "text": "Personal and production data"
+                    },
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "size": 16,
+                      "line": 1.4,
+                      "color": "heading",
+                      "layout": { "padding": "10px 0" },
+                      "text": "Personal and production stories and images"
+                    },
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "size": 16,
+                      "line": 1.4,
+                      "color": "heading",
+                      "layout": { "padding": "10px 0" },
+                      "text": "Risk absorption for all other actors"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "vr1",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "minHeight": "0",
+                "padding": "20px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Farmer risks"
+                },
+                {
+                  "type": "box",
+                  "layout": { "display": "flex", "flexDirection": "column" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "size": 16,
+                      "line": 1.4,
+                      "color": "heading",
+                      "layout": { "padding": "10px 0" },
+                      "text": "Climate risk"
+                    },
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "size": 16,
+                      "line": 1.4,
+                      "color": "heading",
+                      "layout": { "padding": "10px 0" },
+                      "text": "Market risk"
+                    },
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "size": 16,
+                      "line": 1.4,
+                      "color": "heading",
+                      "layout": { "padding": "10px 0" },
+                      "text": "Relationship risk"
+                    },
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "size": 16,
+                      "line": 1.4,
+                      "color": "heading",
+                      "layout": { "padding": "10px 0" },
+                      "text": "Production risk"
+                    },
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "size": 16,
+                      "line": 1.4,
+                      "color": "heading",
+                      "layout": { "padding": "10px 0" },
+                      "text": "Forex risk"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Business incentives",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 24,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Farmers earning a living income is beneficial for both farmers and companies"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 15,
+          "line": 1.5,
+          "color": "muted",
+          "layout": { "margin": "0" },
+          "text": "Three business incentives. Click a card to see how a living income helps leverage opportunities and mitigate risks."
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "22px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "space-between"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 700,
+                          "color": "muted",
+                          "text": "Business incentive"
+                        },
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "12px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 26,
+                              "line": 1.2,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "Human rights"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 15,
+                              "line": 1.5,
+                              "color": "muted",
+                              "text": "Poverty is a direct driver of other human rights risks such as child labor and forced labor."
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": {
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "8px"
+                          },
+                          "children": [
+                            {
+                              "type": "svg",
+                              "as": "svg",
+                              "attrs": {
+                                "width": "15",
+                                "height": "15",
+                                "viewBox": "0 0 20 20",
+                                "fill": "none",
+                                "stroke": "currentColor",
+                                "strokeWidth": "1.7",
+                                "strokeLinecap": "round",
+                                "strokeLinejoin": "round",
+                                "aria-hidden": "true"
+                              },
+                              "children": [
+                                {
+                                  "type": "svg",
+                                  "as": "path",
+                                  "attrs": {
+                                    "d": "M3 10a7 7 0 0 1 12-5l2 2M17 3v4h-4M17 10a7 7 0 0 1-12 5l-2-2M3 17v-4h4"
+                                  }
+                                }
+                              ]
+                            },
+                            "Click to see the details"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "18px 20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "6px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Human rights"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "line": 1.45,
+                          "color": "white",
+                          "weight": 700,
+                          "text": "Leverage opportunities"
+                        },
+                        {
+                          "type": "box",
+                          "as": "ul",
+                          "size": 13.5,
+                          "line": 1.45,
+                          "color": "heading",
+                          "layout": {
+                            "margin": "0",
+                            "paddingLeft": "18px",
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Meet due diligence and reporting requirements"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Lead on SDGs (1, 2, 3, 4, 6, 7, 8, 11)"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Secure and retain commercial trading relationships"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "line": 1.45,
+                          "color": "white",
+                          "weight": 700,
+                          "layout": { "marginTop": "6px" },
+                          "text": "Mitigate risks"
+                        },
+                        {
+                          "type": "box",
+                          "as": "ul",
+                          "size": 13.5,
+                          "line": 1.45,
+                          "color": "heading",
+                          "layout": {
+                            "margin": "0",
+                            "paddingLeft": "18px",
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Underpayment of farmers and farm workers"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Use of forced labor or child labor"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Loss of licence to operate"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "22px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "space-between"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 700,
+                          "color": "muted",
+                          "text": "Business incentive"
+                        },
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "12px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 26,
+                              "line": 1.2,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "Reputation"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 15,
+                              "line": 1.5,
+                              "color": "muted",
+                              "text": "Companies face reputational risks when farmers in their supply chains cannot achieve a basic, decent living standard."
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": {
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "8px"
+                          },
+                          "children": [
+                            {
+                              "type": "svg",
+                              "as": "svg",
+                              "attrs": {
+                                "width": "15",
+                                "height": "15",
+                                "viewBox": "0 0 20 20",
+                                "fill": "none",
+                                "stroke": "currentColor",
+                                "strokeWidth": "1.7",
+                                "strokeLinecap": "round",
+                                "strokeLinejoin": "round",
+                                "aria-hidden": "true"
+                              },
+                              "children": [
+                                {
+                                  "type": "svg",
+                                  "as": "path",
+                                  "attrs": {
+                                    "d": "M3 10a7 7 0 0 1 12-5l2 2M17 3v4h-4M17 10a7 7 0 0 1-12 5l-2-2M3 17v-4h4"
+                                  }
+                                }
+                              ]
+                            },
+                            "Click to see the details"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "18px 20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "6px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Reputation"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "line": 1.45,
+                          "color": "white",
+                          "weight": 700,
+                          "text": "Leverage opportunities"
+                        },
+                        {
+                          "type": "box",
+                          "as": "ul",
+                          "size": 13.5,
+                          "line": 1.45,
+                          "color": "heading",
+                          "layout": {
+                            "margin": "0",
+                            "paddingLeft": "18px",
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Secure customer loyalty and attract new customers"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Enhance brand value and build stronger reputation"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Increase market share and command higher prices"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Receive more favorable financing terms from investors and unlock new sources of financing"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "line": 1.45,
+                          "color": "white",
+                          "weight": 700,
+                          "layout": { "marginTop": "6px" },
+                          "text": "Mitigate risks"
+                        },
+                        {
+                          "type": "box",
+                          "as": "ul",
+                          "size": 13.5,
+                          "line": 1.45,
+                          "color": "heading",
+                          "layout": {
+                            "margin": "0",
+                            "paddingLeft": "18px",
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Controversy and negative publicity"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Consumer boycotting"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Divestment and costlier access to credit"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "22px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "space-between"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 700,
+                          "color": "muted",
+                          "text": "Business incentive"
+                        },
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "12px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 26,
+                              "line": 1.2,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "Supply security"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 15,
+                              "line": 1.5,
+                              "color": "muted",
+                              "text": "Farmers who earn a living income are better able to invest in their farms, improving consistency, availability and quality of supply."
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": {
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "8px"
+                          },
+                          "children": [
+                            {
+                              "type": "svg",
+                              "as": "svg",
+                              "attrs": {
+                                "width": "15",
+                                "height": "15",
+                                "viewBox": "0 0 20 20",
+                                "fill": "none",
+                                "stroke": "currentColor",
+                                "strokeWidth": "1.7",
+                                "strokeLinecap": "round",
+                                "strokeLinejoin": "round",
+                                "aria-hidden": "true"
+                              },
+                              "children": [
+                                {
+                                  "type": "svg",
+                                  "as": "path",
+                                  "attrs": {
+                                    "d": "M3 10a7 7 0 0 1 12-5l2 2M17 3v4h-4M17 10a7 7 0 0 1-12 5l-2-2M3 17v-4h4"
+                                  }
+                                }
+                              ]
+                            },
+                            "Click to see the details"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "18px 20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "6px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Supply security"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "line": 1.45,
+                          "color": "white",
+                          "weight": 700,
+                          "text": "Leverage opportunities"
+                        },
+                        {
+                          "type": "box",
+                          "as": "ul",
+                          "size": 13.5,
+                          "line": 1.45,
+                          "color": "heading",
+                          "layout": {
+                            "margin": "0",
+                            "paddingLeft": "18px",
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Incentivize new producers, especially youth"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Improve supply volumes and quality specifications"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "line": 1.45,
+                          "color": "white",
+                          "weight": 700,
+                          "layout": { "marginTop": "6px" },
+                          "text": "Mitigate risks"
+                        },
+                        {
+                          "type": "box",
+                          "as": "ul",
+                          "size": 13.5,
+                          "line": 1.45,
+                          "color": "heading",
+                          "layout": {
+                            "margin": "0",
+                            "paddingLeft": "18px",
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Destabilized supply chain actors undermine quality and delivery"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Low return on sustainability investments"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Other stakeholders",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Incentives for other stakeholders"
+        },
+        {
+          "type": "tabs",
+          "variant": "default",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.5fr)",
+            "gap": "16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "role": "tablist",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "tab",
+                  "key": "sk0",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14.5,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "Consuming countries"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "sk1",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "2"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14.5,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "Financial sector"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "sk2",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14.5,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "NGOs"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "sk3",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "4"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14.5,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "Producer groups"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "sk4",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "5"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14.5,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "Producing countries"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "sk0",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Stakeholder 1 of 5"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Consuming countries"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "Consuming countries respond to citizen pressure and seek access to affordable goods that fulfil social and environmental responsibilities. Governments assure value is equitably distributed across supply chains. Governments also procure products themselves. Political commitment to SDGs."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "sk1",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Stakeholder 2 of 5"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Financial sector"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "The financial sector has a unique opportunity to create a new investor class among smallholders, while investors are seeking ESG and financial returns that actively mitigate human rights and environmental risks that attract consumers."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "sk2",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Stakeholder 3 of 5"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "NGOs"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "NGOs advocate, educate and influence decision-makers at macro and micro levels about their policies, investments and purchasing decisions to deliver on sustainability and human rights goals."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "sk3",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Stakeholder 4 of 5"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Producer groups"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "Producer groups serve as a critical link to markets and services for their members; they need to retain and grow membership by meeting members’ needs."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "sk4",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Stakeholder 5 of 5"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Producing countries"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "Producing countries can increase collaboration with the private sector and improve data for strategic planning. Farmers who earn more maximize contributions to state income, taxes, food security and overall economic development, and require fewer subsidies and/or government programs."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Challenges and collaboration",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 24,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "children": [
+            "Implementing a living income strategy comes with challenges that require ",
+            {
+              "type": "box",
+              "as": "span",
+              "color": "accentText",
+              "text": "holistic solutions"
+            },
+            ", addressed through both internal and external collaboration"
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,1fr) 28px minmax(0,1fr)",
+            "gap": "10px",
+            "marginTop": "4px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 13,
+              "weight": 800,
+              "color": "accentText",
+              "text": "Common challenges to implementing a living income strategy"
+            },
+            { "type": "box", "as": "span" },
+            {
+              "type": "box",
+              "as": "span",
+              "size": 13,
+              "weight": 800,
+              "color": "accentText",
+              "text": "Opportunities for collaboration"
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "10px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "display": "grid",
+                "gridTemplateColumns": "minmax(0,1fr) 28px minmax(0,1fr)",
+                "gap": "10px",
+                "alignItems": "stretch"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "border": "line",
+                  "radius": 14,
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "padding": "10px 18px",
+                    "display": "flex",
+                    "alignItems": "center"
+                  },
+                  "text": "Commodity prices can be seen as out of the control of procurement"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "color": "accent",
+                  "layout": { "display": "grid", "placeItems": "center" },
+                  "children": [
+                    {
+                      "type": "svg",
+                      "as": "svg",
+                      "attrs": {
+                        "width": "22",
+                        "height": "22",
+                        "viewBox": "0 0 20 20",
+                        "fill": "none",
+                        "stroke": "currentColor",
+                        "strokeWidth": "2",
+                        "strokeLinecap": "round",
+                        "strokeLinejoin": "round",
+                        "aria-hidden": "true"
+                      },
+                      "children": [
+                        {
+                          "type": "svg",
+                          "as": "path",
+                          "attrs": { "d": "M4 10h12" }
+                        },
+                        {
+                          "type": "svg",
+                          "as": "path",
+                          "attrs": { "d": "M11 5l5 5-5 5" }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "radius": 14,
+                  "size": 15,
+                  "line": 1.4,
+                  "weight": 600,
+                  "color": "heading",
+                  "layout": {
+                    "padding": "10px 18px",
+                    "display": "flex",
+                    "alignItems": "center"
+                  },
+                  "text": "Direct farming relationships and contracts facilitated by procurement can help stabilize prices"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "display": "grid",
+                "gridTemplateColumns": "minmax(0,1fr) 28px minmax(0,1fr)",
+                "gap": "10px",
+                "alignItems": "stretch"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "border": "line",
+                  "radius": 14,
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "padding": "10px 18px",
+                    "display": "flex",
+                    "alignItems": "center"
+                  },
+                  "text": "Long supply chains lack traceability"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "color": "accent",
+                  "layout": { "display": "grid", "placeItems": "center" },
+                  "children": [
+                    {
+                      "type": "svg",
+                      "as": "svg",
+                      "attrs": {
+                        "width": "22",
+                        "height": "22",
+                        "viewBox": "0 0 20 20",
+                        "fill": "none",
+                        "stroke": "currentColor",
+                        "strokeWidth": "2",
+                        "strokeLinecap": "round",
+                        "strokeLinejoin": "round",
+                        "aria-hidden": "true"
+                      },
+                      "children": [
+                        {
+                          "type": "svg",
+                          "as": "path",
+                          "attrs": { "d": "M4 10h12" }
+                        },
+                        {
+                          "type": "svg",
+                          "as": "path",
+                          "attrs": { "d": "M11 5l5 5-5 5" }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "radius": 14,
+                  "size": 15,
+                  "line": 1.4,
+                  "weight": 600,
+                  "color": "heading",
+                  "layout": {
+                    "padding": "10px 18px",
+                    "display": "flex",
+                    "alignItems": "center"
+                  },
+                  "text": "Supply chain transparency through local sourcing programs and tech solutions"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "display": "grid",
+                "gridTemplateColumns": "minmax(0,1fr) 28px minmax(0,1fr)",
+                "gap": "10px",
+                "alignItems": "stretch"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "border": "line",
+                  "radius": 14,
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "padding": "10px 18px",
+                    "display": "flex",
+                    "alignItems": "center"
+                  },
+                  "text": "Companies only buy % of any supplier’s production"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "color": "accent",
+                  "layout": { "display": "grid", "placeItems": "center" },
+                  "children": [
+                    {
+                      "type": "svg",
+                      "as": "svg",
+                      "attrs": {
+                        "width": "22",
+                        "height": "22",
+                        "viewBox": "0 0 20 20",
+                        "fill": "none",
+                        "stroke": "currentColor",
+                        "strokeWidth": "2",
+                        "strokeLinecap": "round",
+                        "strokeLinejoin": "round",
+                        "aria-hidden": "true"
+                      },
+                      "children": [
+                        {
+                          "type": "svg",
+                          "as": "path",
+                          "attrs": { "d": "M4 10h12" }
+                        },
+                        {
+                          "type": "svg",
+                          "as": "path",
+                          "attrs": { "d": "M11 5l5 5-5 5" }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "radius": 14,
+                  "size": 15,
+                  "line": 1.4,
+                  "weight": 600,
+                  "color": "heading",
+                  "layout": {
+                    "padding": "10px 18px",
+                    "display": "flex",
+                    "alignItems": "center"
+                  },
+                  "text": "Potential for partnerships with other companies in the sourcing region"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "display": "grid",
+                "gridTemplateColumns": "minmax(0,1fr) 28px minmax(0,1fr)",
+                "gap": "10px",
+                "alignItems": "stretch"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "border": "line",
+                  "radius": 14,
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "padding": "10px 18px",
+                    "display": "flex",
+                    "alignItems": "center"
+                  },
+                  "text": "Poverty is multi-dimensional and a result of multiple factors, not only those in the supply chain"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "color": "accent",
+                  "layout": { "display": "grid", "placeItems": "center" },
+                  "children": [
+                    {
+                      "type": "svg",
+                      "as": "svg",
+                      "attrs": {
+                        "width": "22",
+                        "height": "22",
+                        "viewBox": "0 0 20 20",
+                        "fill": "none",
+                        "stroke": "currentColor",
+                        "strokeWidth": "2",
+                        "strokeLinecap": "round",
+                        "strokeLinejoin": "round",
+                        "aria-hidden": "true"
+                      },
+                      "children": [
+                        {
+                          "type": "svg",
+                          "as": "path",
+                          "attrs": { "d": "M4 10h12" }
+                        },
+                        {
+                          "type": "svg",
+                          "as": "path",
+                          "attrs": { "d": "M11 5l5 5-5 5" }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "radius": 14,
+                  "size": 15,
+                  "line": 1.4,
+                  "weight": 600,
+                  "color": "heading",
+                  "layout": {
+                    "padding": "10px 18px",
+                    "display": "flex",
+                    "alignItems": "center"
+                  },
+                  "text": "Partner with NGOs and governments to build infrastructure and services needed for rural development"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Due diligence",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Intro to due diligence and living income"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 16,
+          "line": 1.55,
+          "color": "subtle",
+          "layout": { "margin": "0" },
+          "text": "This training provides practical implementation guidance on living income interventions, within the minimum expectations set by UNGP‑aligned human rights due diligence. It does not replace the LICOP technical due diligence framework, but operationalizes specific elements of it for living income."
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gap": "14px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "The training differentiates between"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Training.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Minimum expectations under UNGP‑aligned, risk‑based due diligence, and"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Implementation approaches or examples that illustrate how companies may operationalize those expectations"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Modules signpost their link to"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Target.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "UNGP principles (e.g. identification, prevention, mitigation, tracking, communication)"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Specific sections of the Technical guidance on due diligence for living income"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "16px 22px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 15.5,
+              "line": 1.55,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "text": "While a living income strategy fulfils due diligence, due diligence itself is broader than the in-depth strategy. Living income due diligence is operationalized through a living income strategy, with living income programs forming components of this."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

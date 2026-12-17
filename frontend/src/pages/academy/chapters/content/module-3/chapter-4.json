@@ -1,0 +1,4015 @@
+{
+  "screens": [
+    {
+      "label": "In this chapter",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "20px",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.1fr)",
+        "gap": "28px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "accent",
+          "radius": 20,
+          "layout": {
+            "padding": "32px 30px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide6",
+              "color": "heading",
+              "text": "IN THIS CHAPTER"
+            },
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 30,
+              "line": 1.18,
+              "weight": 800,
+              "tracking": "tighter",
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Step 2: Identify and adjust the living income benchmark"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.6,
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Before you can measure an income gap, you need to know what income a household needs. This chapter shows where to find a credible living income benchmark, how to check it fits your study area, what to do if none exists, and how to adjust it for household size and inflation. It answers four questions."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "minHeight": "0",
+            "padding": "8px 8px 8px 0"
+          },
+          "children": [
+            {
+              "type": "jump",
+              "screen": 3,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "01"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "What is a living income benchmark?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 4,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "02"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Where can I find one, and is it right for my area?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 7,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "03"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "What if there is no benchmark?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 9,
+              "border": "none",
+              "borderBottom": "transparent",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "04"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do I adjust a benchmark?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Chapter Essentials",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Chapter Essentials"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gridTemplateRows": "repeat(2,minmax(0,1fr))",
+            "gap": "14px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": {
+                        "flex": "1",
+                        "minWidth": "0",
+                        "whiteSpace": "nowrap",
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis"
+                      },
+                      "text": "Actions"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Action.png",
+                          "alt": "Actions",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Access currently available living income benchmarks"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "If no benchmark exists, identify other income benchmarks that could be used as a placeholder (poverty line, etc.)"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Collaborate with others in the sector to fund a living income benchmark conducted by a credible third party"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": {
+                        "flex": "1",
+                        "minWidth": "0",
+                        "whiteSpace": "nowrap",
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis"
+                      },
+                      "text": "Partnerships"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Partnerships.png",
+                          "alt": "Partnerships",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Collaborate with partners to identify benchmarks and assess them for relevance"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Where required, pool financial resources to commission new benchmarks"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": {
+                        "flex": "1",
+                        "minWidth": "0",
+                        "whiteSpace": "nowrap",
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis"
+                      },
+                      "text": "Data"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Data.png",
+                          "alt": "Data",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "children": [
+                        {
+                          "type": "link",
+                          "href": "https://www.living-income.com/",
+                          "external": true,
+                          "color": "subtle",
+                          "layout": {
+                            "textDecoration": "underline",
+                            "textUnderlineOffset": "3px"
+                          },
+                          "text": "LICOP website"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "children": [
+                        {
+                          "type": "link",
+                          "href": "https://www.globallivingwage.org/",
+                          "external": true,
+                          "color": "subtle",
+                          "layout": {
+                            "textDecoration": "underline",
+                            "textUnderlineOffset": "3px"
+                          },
+                          "text": "Global Living Wage Coalition"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "children": [
+                        {
+                          "type": "link",
+                          "href": "https://www.ankerresearchinstitute.org/",
+                          "external": true,
+                          "color": "subtle",
+                          "layout": {
+                            "textDecoration": "underline",
+                            "textUnderlineOffset": "3px"
+                          },
+                          "text": "Anker Research Institute"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": {
+                        "flex": "1",
+                        "minWidth": "0",
+                        "whiteSpace": "nowrap",
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis"
+                      },
+                      "text": "Tools and resources"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Tools.png",
+                          "alt": "Tools and resources",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "children": [
+                        {
+                          "type": "link",
+                          "href": "https://www.living-income.com/fileadmin/living_income/Publications/Actual_Income_and_Gap_Measurement/Benchmarks_-_LICoP_FAQ_April2_2025.pdf",
+                          "external": true,
+                          "color": "subtle",
+                          "layout": {
+                            "textDecoration": "underline",
+                            "textUnderlineOffset": "3px"
+                          },
+                          "text": "Benchmarking FAQ"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "children": [
+                        {
+                          "type": "link",
+                          "href": "https://www.living-income.com/fileadmin/living_income/Publications/Studies/Criteria_LILW_Estimates.pdf",
+                          "external": true,
+                          "color": "subtle",
+                          "layout": {
+                            "textDecoration": "underline",
+                            "textUnderlineOffset": "3px"
+                          },
+                          "text": "Criteria for Methodologies on Living Income and Living Wage Estimates"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Guiding steps toward living income in the supply chain (p. 24-25)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "What a benchmark is",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "28px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "justifyContent": "center",
+        "gap": "36px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "children": [
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 30,
+              "weight": 800,
+              "tracking": "tight",
+              "layout": { "margin": "0" },
+              "text": "A living income benchmark is the cost of living in a specific place for a reference household"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 18,
+              "line": 1.6,
+              "color": "muted",
+              "layout": { "margin": "12px 0 0" },
+              "text": "As a reminder, the living income benchmark represents the cost of a decent, but basic, standard of living for a reference household. It corresponds to a specific place and time. Although some studies might reference a specific crop, that is a reference to the funder of the study. The benchmark applies to any household living in the same area at the same time."
+            }
+          ]
+        },
+        {
+          "type": "tabs",
+          "variant": "hover",
+          "children": [
+            {
+              "type": "box",
+              "size": 14,
+              "weight": 700,
+              "color": "body",
+              "layout": {
+                "display": "flex",
+                "justifyContent": "space-between",
+                "alignItems": "baseline"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "text": "Living income benchmark"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "color": "accent",
+                  "weight": 800,
+                  "text": "Hover each part"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "role": "tablist",
+              "radius": 16,
+              "layout": {
+                "marginTop": "12px",
+                "display": "flex",
+                "height": "120px",
+                "overflow": "hidden",
+                "gap": "4px"
+              },
+              "children": [
+                {
+                  "type": "tab",
+                  "key": "diet",
+                  "size": 16,
+                  "line": 1.25,
+                  "weight": 800,
+                  "align": "left",
+                  "layout": {
+                    "--li-part-bg": "#FDF1DC",
+                    "--li-part-fg": "#5C3A08",
+                    "--li-part-bg-on": "#E39B2D",
+                    "--li-part-fg-on": "#101828",
+                    "flex": "3",
+                    "display": "flex",
+                    "alignItems": "flex-end",
+                    "padding": "16px 18px",
+                    "transition": "background .2s,color .2s"
+                  },
+                  "children": ["Model diet"]
+                },
+                {
+                  "type": "tab",
+                  "key": "house",
+                  "size": 16,
+                  "line": 1.25,
+                  "weight": 800,
+                  "align": "left",
+                  "layout": {
+                    "--li-part-bg": "#FDF1DC",
+                    "--li-part-fg": "#5C3A08",
+                    "--li-part-bg-on": "#E39B2D",
+                    "--li-part-fg-on": "#101828",
+                    "flex": "2",
+                    "display": "flex",
+                    "alignItems": "flex-end",
+                    "padding": "16px 18px",
+                    "transition": "background .2s,color .2s"
+                  },
+                  "children": ["Decent housing"]
+                },
+                {
+                  "type": "tab",
+                  "key": "needs",
+                  "size": 16,
+                  "line": 1.25,
+                  "weight": 800,
+                  "align": "left",
+                  "layout": {
+                    "--li-part-bg": "#FDF1DC",
+                    "--li-part-fg": "#5C3A08",
+                    "--li-part-bg-on": "#E39B2D",
+                    "--li-part-fg-on": "#101828",
+                    "flex": "2.4",
+                    "display": "flex",
+                    "alignItems": "flex-end",
+                    "padding": "16px 18px",
+                    "transition": "background .2s,color .2s"
+                  },
+                  "children": ["Other essential needs"]
+                },
+                {
+                  "type": "tab",
+                  "key": "events",
+                  "size": 16,
+                  "line": 1.25,
+                  "weight": 800,
+                  "align": "left",
+                  "layout": {
+                    "--li-part-bg": "#F6D9CD",
+                    "--li-part-fg": "#8F3A1C",
+                    "--li-part-bg-on": "#C2562F",
+                    "--li-part-fg-on": "#ffffff",
+                    "flex": "1.4",
+                    "display": "flex",
+                    "alignItems": "flex-end",
+                    "padding": "16px 18px",
+                    "transition": "background .2s,color .2s"
+                  },
+                  "children": ["Unexpected events"]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "",
+              "radius": 16,
+              "surface": "grey",
+              "layout": {
+                "marginTop": "12px",
+                "minHeight": "92px",
+                "padding": "20px 24px",
+                "justifyContent": "center",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "4px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Together these make up a decent, but basic, standard of living"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16,
+                  "line": 1.5,
+                  "color": "muted",
+                  "text": "Hover a part of the bar to see what it covers."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "diet",
+              "radius": 16,
+              "surface": "grey",
+              "layout": {
+                "marginTop": "12px",
+                "minHeight": "92px",
+                "padding": "20px 24px",
+                "justifyContent": "center",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "4px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Model diet"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16,
+                  "line": 1.5,
+                  "color": "muted",
+                  "text": "Food and water for a nutritious, low cost diet."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "house",
+              "radius": 16,
+              "surface": "grey",
+              "layout": {
+                "marginTop": "12px",
+                "minHeight": "92px",
+                "padding": "20px 24px",
+                "justifyContent": "center",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "4px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Decent housing"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16,
+                  "line": 1.5,
+                  "color": "muted",
+                  "text": "Housing that meets a decent standard for the place."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "needs",
+              "radius": 16,
+              "surface": "grey",
+              "layout": {
+                "marginTop": "12px",
+                "minHeight": "92px",
+                "padding": "20px 24px",
+                "justifyContent": "center",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "4px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Other essential needs"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16,
+                  "line": 1.5,
+                  "color": "muted",
+                  "text": "Education, health care, transport, clothing and other essential needs."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "events",
+              "radius": 16,
+              "surface": "grey",
+              "layout": {
+                "marginTop": "12px",
+                "minHeight": "92px",
+                "padding": "20px 24px",
+                "justifyContent": "center",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "4px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Unexpected events"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16,
+                  "line": 1.5,
+                  "color": "muted",
+                  "text": "A provision for unexpected events, so one bad season or illness does not push a household below a decent standard."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Where to look",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "22px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "children": [
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 30,
+              "weight": 800,
+              "tracking": "tight",
+              "layout": { "margin": "0" },
+              "text": "Find a benchmark that could apply to your study"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 18,
+              "line": 1.55,
+              "color": "muted",
+              "layout": { "margin": "12px 0 0", "marginBottom": "0" },
+              "text": "Start by understanding if there are benchmarks available in the country of interest by visiting the following sites."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+            "gap": "16px"
+          },
+          "children": [
+            {
+              "type": "link",
+              "href": "https://www.living-income.com/",
+              "external": true,
+              "color": "inherit",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "textDecoration": "none",
+                "padding": "16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "flex": "1",
+                    "minHeight": "0",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/src-licop.png",
+                      "alt": "The Living Income Community of Practice",
+                      "layout": {
+                        "maxWidth": "100%",
+                        "maxHeight": "100%",
+                        "objectFit": "contain",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "muted",
+                  "text": "Living income benchmarks available for the cocoa industry in Ghana, Cote d’Ivoire, and Indonesia"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "weight": 700,
+                  "color": "accentText",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "6px",
+                    "textDecoration": "underline"
+                  },
+                  "text": "www.living-income.com ↗"
+                }
+              ]
+            },
+            {
+              "type": "link",
+              "href": "https://www.globallivingwage.org/",
+              "external": true,
+              "color": "inherit",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "textDecoration": "none",
+                "padding": "16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "flex": "1",
+                    "minHeight": "0",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/src-glwc.png",
+                      "alt": "Global Living Wage Coalition",
+                      "layout": {
+                        "maxWidth": "100%",
+                        "maxHeight": "100%",
+                        "objectFit": "contain",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "muted",
+                  "text": "Living wage estimates available in 53 countries, with application in multiple industries"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "weight": 700,
+                  "color": "accentText",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "6px",
+                    "textDecoration": "underline"
+                  },
+                  "text": "www.globallivingwage.org ↗"
+                }
+              ]
+            },
+            {
+              "type": "link",
+              "href": "https://www.align-tool.com/",
+              "external": true,
+              "color": "inherit",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "textDecoration": "none",
+                "padding": "16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "flex": "1",
+                    "minHeight": "0",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/src-align.png",
+                      "alt": "ALIGN",
+                      "layout": {
+                        "maxWidth": "100%",
+                        "maxHeight": "100%",
+                        "objectFit": "contain",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "muted",
+                  "text": "Website that hosts information on all available living income and living wage benchmarks."
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "weight": 700,
+                  "color": "accentText",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "6px",
+                    "textDecoration": "underline"
+                  },
+                  "text": "www.align-tool.com ↗"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Types of benchmarks",
+      "frame": false,
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,1.75fr) minmax(0,1fr)",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "white",
+          "radius": 28,
+          "layout": {
+            "padding": "25px",
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": { "overflow": "hidden" },
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/academy-content/bm-anker-types.png",
+                  "alt": "Comparison of Anker Benchmark Studies, Anker Sub-National Benchmark Studies and Anker Reference Values",
+                  "layout": {
+                    "width": "100%",
+                    "height": "auto",
+                    "display": "block"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "white",
+          "radius": 28,
+          "layout": { "padding": "25px", "overflow": "hidden" },
+          "children": [
+            {
+              "type": "box",
+              "as": "h3",
+              "size": 19,
+              "line": 1.3,
+              "weight": 800,
+              "layout": { "margin": "0" },
+              "text": "What are you looking for when you look for a living income benchmark?"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 14,
+              "line": 1.45,
+              "color": "muted",
+              "layout": { "margin": "8px 0 0" },
+              "text": "Several types of benchmarks can be used as a valid living income benchmark. Note, living wage studies can be adjusted for use."
+            },
+            {
+              "type": "box",
+              "size": 14,
+              "line": 1.35,
+              "weight": 800,
+              "color": "heading",
+              "layout": { "marginTop": "12px" },
+              "text": "Living income and living wage benchmark studies, specific to your study area"
+            },
+            {
+              "type": "box",
+              "as": "ul",
+              "size": 13.5,
+              "line": 1.45,
+              "color": "muted",
+              "layout": { "margin": "6px 0 0", "paddingLeft": "18px" },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "li",
+                  "text": "Originally pioneered by the Anker Research Institute, these may be conducted by a range of third-party research organizations"
+                },
+                {
+                  "type": "box",
+                  "as": "li",
+                  "text": "Generally, the most rigorous, but may be of different quality, based on methodology and research organization"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "size": 14,
+              "line": 1.35,
+              "weight": 800,
+              "color": "heading",
+              "layout": { "marginTop": "10px" },
+              "text": "Anker Sub-National Benchmark Studies or Reference Values"
+            },
+            {
+              "type": "box",
+              "as": "ul",
+              "size": 13.5,
+              "line": 1.45,
+              "color": "muted",
+              "layout": { "margin": "6px 0 0", "paddingLeft": "18px" },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "li",
+                  "text": "Only conducted by the Anker Research Institute"
+                },
+                {
+                  "type": "box",
+                  "as": "li",
+                  "text": "Considered valid, but put together from secondary sources and in the case of Reference Values, with limited stakeholder engagement"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Assess relevance",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "28px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "children": [
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 30,
+              "weight": 800,
+              "tracking": "tight",
+              "layout": { "margin": "0" },
+              "text": "Assess relevance of the benchmark"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.5,
+              "color": "muted",
+              "layout": { "margin": "12px 0 0" },
+              "text": "Once you’ve identified a benchmark(s) that could fit your study, evaluate its relevance to your study area. The most critical piece at this point is that the benchmark study corresponds to the geographic location of your study area."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "grid",
+            "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+            "gap": "16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "18px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accent",
+                  "text": "Geography"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.5,
+                  "color": "body",
+                  "text": "Does the study cover your geographic area of specific interest? If not, do you have any evidence that the cost of living, diets and housing in the study area are similar to your area of interest?"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "18px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accent",
+                  "text": "Publishing Date"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.5,
+                  "color": "body",
+                  "text": "Make sure that the study has been conducted in the last 5 years. If it is older than this, the study should be updated by the study owner or replaced with a new study instead of just adjusted for inflation."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "18px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accent",
+                  "text": "Adjustment"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.5,
+                  "color": "body",
+                  "text": "After conducting the study, you will then adjust the benchmark for inflation if the time periods of the benchmark study and the income study do not correspond, and for household size and composition."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "18px 26px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "h3",
+              "size": 22,
+              "weight": 800,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "text": "Comparing methodologies"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 15,
+              "line": 1.5,
+              "color": "white",
+              "layout": { "margin": "6px 0 0" },
+              "text": "As more methodologies for calculating benchmarks have emerged, comparing them can help you assess their validity, understand limitations, and choose the most appropriate benchmark when multiple options exist. LICOP developed a guidance document based on three criteria to assess the validity of different methodologies: 1) Elements of a decent standard of living, 2) Data collection, 3) Reporting/Comparability."
+            },
+            {
+              "type": "link",
+              "href": "https://www.living-income.com/fileadmin/living_income/Publications/Studies/Criteria_LILW_Estimates.pdf",
+              "external": true,
+              "size": 15,
+              "weight": 700,
+              "color": "white",
+              "layout": { "display": "inline-block", "marginTop": "12px" },
+              "text": "Read the LICOP guidance document ↗"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "No benchmark available",
+      "frame": false,
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,1.75fr) minmax(0,1fr)",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "white",
+          "radius": 28,
+          "layout": {
+            "padding": "25px",
+            "display": "flex",
+            "flexDirection": "column",
+            "justifyContent": "center"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": { "overflow": "hidden" },
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/academy-content/reference-values-chart.png",
+                  "alt": "Reference values by geographic level and type of estimate, from poverty lines to living income estimates",
+                  "layout": {
+                    "width": "100%",
+                    "height": "auto",
+                    "display": "block"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "size": 12.5,
+              "line": 1.45,
+              "color": "muted",
+              "layout": { "marginTop": "10px" },
+              "text": "Source: The Living Income Community of Practice."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "white",
+          "radius": 28,
+          "layout": { "padding": "25px", "overflow": "hidden" },
+          "children": [
+            {
+              "type": "box",
+              "as": "h3",
+              "size": 21,
+              "line": 1.35,
+              "weight": 800,
+              "layout": { "margin": "0" },
+              "text": "What to do if there is no benchmark?"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16,
+              "line": 1.6,
+              "color": "muted",
+              "layout": { "margin": "10px 0 0" },
+              "text": "Other reference values can be used in the place of a living income benchmark if one is not available. But each alternative is different."
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16,
+              "line": 1.6,
+              "color": "muted",
+              "layout": { "margin": "10px 0 0" },
+              "text": "On the right, you can learn what benchmark to take based on the location and benchmark of interest."
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16,
+              "line": 1.6,
+              "color": "muted",
+              "layout": { "margin": "10px 0 0" },
+              "text": "Progress on closing the income gap in these cases should be based on addressing income challenges and increasing income, rather than closing the gap, until a benchmark is accessible."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Commissioning a new benchmark",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "28px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "10px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 30,
+              "weight": 800,
+              "tracking": "tight",
+              "layout": { "margin": "0" },
+              "text": "Commissioning a new benchmark"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.55,
+              "color": "muted",
+              "layout": { "margin": "0" },
+              "children": [
+                "If ",
+                {
+                  "type": "box",
+                  "as": "strong",
+                  "color": "heading",
+                  "text": "no benchmark is available"
+                },
+                " or forthcoming, and an alternative isn’t good enough for your purposes, consider ",
+                {
+                  "type": "box",
+                  "as": "strong",
+                  "color": "heading",
+                  "text": "collaborating to commission a new one"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Pool resources"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentFaint",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Finance.png",
+                          "alt": "Pool resources",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "children": [
+                    "A ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "body",
+                      "text": "group of companies or a sector platform"
+                    },
+                    " can jointly commission a sector-wide study, e.g.:"
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "muted",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "strong",
+                          "color": "body",
+                          "text": "Coffee"
+                        },
+                        " benchmarks, commissioned by members of the International Coffee Organization (ICO)"
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "strong",
+                          "color": "body",
+                          "text": "Cocoa"
+                        },
+                        " benchmarks, commissioned by members of the World Cocoa Foundation"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Find collaborators"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentFaint",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Network.png",
+                          "alt": "Find collaborators",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "children": [
+                    "Several members of the ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "body",
+                      "text": "Living Income Community of Practice"
+                    },
+                    " are already working on benchmarks."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "children": [
+                    "Email ",
+                    {
+                      "type": "link",
+                      "href": "mailto:livingincome@isealalliance.org",
+                      "weight": 700,
+                      "text": "livingincome@isealalliance.org"
+                    },
+                    " with your ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "body",
+                      "text": "countries and crops of interest"
+                    },
+                    ". They’ll connect you with partners or share timelines for forthcoming benchmarks."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Keep it open"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentFaint",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Knowledge.png",
+                          "alt": "Keep it open",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "children": [
+                    "Only commission a benchmark ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "body",
+                      "text": "together with other stakeholders"
+                    },
+                    ", and publish it ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "body",
+                      "text": "open source"
+                    },
+                    " when complete."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "children": [
+                    "A benchmark for one company’s internal use is ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "body",
+                      "text": "expensive and not seen as valid"
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "14px 26px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "h3",
+              "size": 22,
+              "weight": 800,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "text": "Conclusion"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16,
+              "line": 1.5,
+              "color": "white",
+              "layout": { "margin": "6px 0 0" },
+              "children": [
+                "Commissioning a new study may sometimes be the best pathway, but ",
+                {
+                  "type": "box",
+                  "as": "strong",
+                  "color": "white",
+                  "text": "don’t let the lack of a benchmark delay work on improving incomes"
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "jump",
+          "screen": 11,
+          "border": "blue",
+          "surface": "blueSoft",
+          "align": "left",
+          "radius": 12,
+          "layout": {
+            "padding": "10px 16px",
+            "font": "inherit",
+            "display": "flex",
+            "alignItems": "center",
+            "justifyContent": "space-between",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 14,
+              "line": 1.4,
+              "color": "linkDark",
+              "children": [
+                {
+                  "type": "box",
+                  "as": "strong",
+                  "text": "Complying with regulation?"
+                },
+                " ."
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "size": 14,
+              "weight": 700,
+              "color": "link",
+              "layout": { "flex": "none" },
+              "text": "Skip to ‘How do I adjust LI benchmarks for inflation?’ →"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Household size (1/2)",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "How do I adjust LI benchmarks for household size? (1/2)"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,1.15fr) minmax(0,1fr)",
+            "gap": "22px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 15,
+                  "line": 1.55,
+                  "color": "body",
+                  "layout": { "margin": "0" },
+                  "children": [
+                    "Adjusting LI benchmarks for household size requires two steps: ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "1) household size adjustment"
+                    },
+                    " and ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "2) benchmark application"
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 15,
+                  "line": 1.55,
+                  "color": "body",
+                  "layout": { "margin": "0" },
+                  "children": [
+                    "There are a variety of methods for adjusting benchmarks to household size, but LICOP recommends using the ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "modified OECD equivalence scale"
+                    },
+                    " if you have data on the number of children in the households in your study."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 15,
+                  "line": 1.55,
+                  "color": "body",
+                  "layout": { "margin": "0" },
+                  "children": [
+                    "As opposed to the linear adjustment approach, equivalence scales account for ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "economies of scale"
+                    },
+                    " and different household member needs. Moving from a household of 1 to 2 does not necessarily double household costs, because some living spaces are shared."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 15,
+                  "line": 1.55,
+                  "color": "body",
+                  "layout": { "margin": "0" },
+                  "text": "To adjust a living income benchmark, calculate the ‘adult equivalents’ of the benchmark reference household and the ‘adult equivalents’ of the household in your study."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "20px 24px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Modified OECD equivalence scale"
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "accentLineThin",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "baseline",
+                    "gap": "16px",
+                    "paddingBottom": "8px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 30,
+                      "line": 1,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "none", "width": "58px" },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "weight": 700,
+                      "color": "heading",
+                      "text": "First adult"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "accentLineThin",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "baseline",
+                    "gap": "16px",
+                    "paddingBottom": "8px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 30,
+                      "line": 1,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "none", "width": "58px" },
+                      "text": "0.5"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "weight": 700,
+                      "color": "heading",
+                      "text": "Each additional adult"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "accentLineThin",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "baseline",
+                    "gap": "16px",
+                    "paddingBottom": "8px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 30,
+                      "line": 1,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "none", "width": "58px" },
+                      "text": "0.3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "weight": 700,
+                      "color": "heading",
+                      "text": "Each child"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentDark",
+                  "layout": { "marginTop": "4px" },
+                  "text": "Adult equivalency"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.45,
+                  "weight": 700,
+                  "color": "heading",
+                  "text": "1 + 0.5 × (# adults − 1) + 0.3 × (# children)"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentDark",
+                  "text": "Adjusted benchmark"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.45,
+                  "weight": 700,
+                  "color": "heading",
+                  "text": "Original benchmark × (adult equivalency of benchmark reference household ÷ adult equivalency of study household)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "size": 13.5,
+          "color": "muted",
+          "layout": { "display": "flex", "alignItems": "center", "gap": "8px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "weight": 700,
+              "color": "body",
+              "text": "Source:"
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "color": "subtle",
+              "children": [
+                "Adjusting Living Income Benchmarks for Household Size in the Cocoa Sector ",
+                {
+                  "type": "box",
+                  "as": "em",
+                  "color": "faint",
+                  "text": "[link to be provided]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Household size (2/2)",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "How do I adjust LI benchmarks for household size? (2/2)"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 15,
+          "line": 1.55,
+          "color": "body",
+          "layout": { "margin": "0" },
+          "children": [
+            "For alignment across studies, published studies should clearly label the methodological decisions made in adjusting LI benchmarks for household size, using the ",
+            {
+              "type": "box",
+              "as": "strong",
+              "color": "heading",
+              "text": "LICOP Study Template for Alignment"
+            },
+            ". The table, from the LICOP Aligned Inclusive Living Income Indicators, outlines the choice points."
+          ]
+        },
+        {
+          "type": "box",
+          "border": "line",
+          "radius": 16,
+          "layout": {
+            "overflow": "hidden",
+            "display": "flex",
+            "flexDirection": "column"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "layout": {
+                "display": "grid",
+                "gridTemplateColumns": "220px minmax(0,1fr) minmax(0,1fr)"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "11px 18px" },
+                  "text": "Choice point"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "11px 18px" },
+                  "text": "A · Less rigorous"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "11px 18px" },
+                  "text": "B · More rigorous →"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "borderBottom": "line",
+              "layout": {
+                "display": "grid",
+                "gridTemplateColumns": "220px minmax(0,1fr) minmax(0,1fr)"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "14px 18px" },
+                  "text": "Household size adjustment"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.45,
+                  "color": "body",
+                  "layout": { "padding": "14px 18px" },
+                  "text": "Proportionally / linearly, using the total number of household members"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.45,
+                  "color": "body",
+                  "layout": { "padding": "14px 18px" },
+                  "text": "Equivalency scale (Oxford OECD, modified OECD, and the square root)"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": {
+                "display": "grid",
+                "gridTemplateColumns": "220px minmax(0,1fr) minmax(0,1fr)"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "14px 18px" },
+                  "text": "Benchmark application"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.45,
+                  "color": "body",
+                  "layout": { "padding": "14px 18px" },
+                  "text": "Single adjusted benchmark used for all farming households"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.45,
+                  "color": "body",
+                  "layout": { "padding": "14px 18px" },
+                  "text": "Benchmark is adjusted to each individual household"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "16px 22px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 15.5,
+              "line": 1.55,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "strong",
+                  "text": "Benchmark application:"
+                },
+                " you can adjust the benchmark once using the size of the typical household and apply it to the full study, ",
+                { "type": "box", "as": "strong", "text": "or" },
+                " adjust the benchmark individually for each household."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "size": 13.5,
+          "color": "muted",
+          "layout": { "display": "flex", "alignItems": "center", "gap": "8px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "weight": 700,
+              "color": "body",
+              "text": "Source:"
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "color": "subtle",
+              "children": [
+                "Fairtrade Foundation: Adjusting Living Income Benchmarks for Household Size in the Cocoa Sector ",
+                {
+                  "type": "box",
+                  "as": "em",
+                  "color": "faint",
+                  "text": "[link to be provided]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Inflation",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "How do I adjust LI benchmarks for inflation?"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,1.2fr) minmax(0,1fr)",
+            "gap": "22px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 15,
+                  "line": 1.55,
+                  "color": "body",
+                  "layout": { "margin": "0" },
+                  "children": [
+                    "If you compare a living income benchmark to income data from a different year, you must adjust the benchmark to the costs of the year the income data was collected. ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "First, check with the benchmark source"
+                    },
+                    " whether it has been updated for the year needed. If so, use and cite that."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "weight": 800,
+                  "color": "accentText",
+                  "text": "If no update is available, use the country’s consumer price index (CPI):"
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "flexDirection": "column"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "layout": {
+                        "flex": "1",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "gap": "14px",
+                        "padding": "4px 0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": "round",
+                          "size": 13,
+                          "weight": 800,
+                          "surface": "accent",
+                          "color": "heading",
+                          "layout": {
+                            "flex": "none",
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "text": "1"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 15,
+                          "line": 1.45,
+                          "color": "body",
+                          "children": [
+                            "Go to ",
+                            {
+                              "type": "link",
+                              "href": "https://tradingeconomics.com/",
+                              "external": true,
+                              "color": "subtle",
+                              "layout": {
+                                "textDecoration": "underline",
+                                "textUnderlineOffset": "3px"
+                              },
+                              "text": "Trading Economics"
+                            },
+                            " and search “Consumer price index” and the country name"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "layout": {
+                        "flex": "1",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "gap": "14px",
+                        "padding": "4px 0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": "round",
+                          "size": 13,
+                          "weight": 800,
+                          "surface": "accent",
+                          "color": "heading",
+                          "layout": {
+                            "flex": "none",
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "text": "2"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 15,
+                          "line": 1.45,
+                          "color": "body",
+                          "text": "Enter a year in the calendar date range (e.g. 01/01/2020–01/01/2021)"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "layout": {
+                        "flex": "1",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "gap": "14px",
+                        "padding": "4px 0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": "round",
+                          "size": 13,
+                          "weight": 800,
+                          "surface": "accent",
+                          "color": "heading",
+                          "layout": {
+                            "flex": "none",
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "text": "3"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 15,
+                          "line": 1.45,
+                          "color": "body",
+                          "text": "Record the CPI for the month your study data was collected, and for the month the LI benchmark study data was collected"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "borderBottom": "line",
+                      "layout": {
+                        "flex": "1",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "gap": "14px",
+                        "padding": "4px 0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": "round",
+                          "size": 13,
+                          "weight": 800,
+                          "surface": "accent",
+                          "color": "heading",
+                          "layout": {
+                            "flex": "none",
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "text": "4"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 15,
+                          "line": 1.45,
+                          "color": "body",
+                          "text": "Input the two CPIs into the formula to calculate the inflation-adjusted LI benchmark"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "22px 24px",
+                "display": "flex",
+                "flexDirection": "column",
+                "justifyContent": "center",
+                "gap": "16px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Inflation-adjusted LI benchmark"
+                },
+                {
+                  "type": "box",
+                  "borderTop": "accentLineThin",
+                  "borderBottom": "accentLineThin",
+                  "color": "heading",
+                  "layout": {
+                    "padding": "22px 0",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "gap": "10px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "align": "center",
+                      "size": 16,
+                      "line": 1.25,
+                      "weight": 700,
+                      "layout": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "alignItems": "center"
+                      },
+                      "children": [
+                        { "type": "box", "as": "span", "text": "Adjusted" },
+                        { "type": "box", "as": "span", "text": "benchmark" }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 26,
+                      "weight": 700,
+                      "text": "="
+                    },
+                    {
+                      "type": "box",
+                      "align": "center",
+                      "size": 16,
+                      "line": 1.25,
+                      "weight": 700,
+                      "layout": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "alignItems": "center"
+                      },
+                      "children": [
+                        { "type": "box", "as": "span", "text": "Original" },
+                        { "type": "box", "as": "span", "text": "benchmark" }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 26,
+                      "weight": 700,
+                      "text": "×"
+                    },
+                    {
+                      "type": "box",
+                      "size": 16,
+                      "line": 1.25,
+                      "weight": 700,
+                      "align": "center",
+                      "layout": {
+                        "flex": "none",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "alignItems": "center",
+                        "gap": "6px",
+                        "whiteSpace": "nowrap"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "children": [
+                            "CPI",
+                            {
+                              "type": "box",
+                              "as": "sub",
+                              "size": 12,
+                              "text": "income study"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "surface": "dark",
+                          "layout": { "alignSelf": "stretch", "height": "2px" }
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "children": [
+                            "CPI",
+                            {
+                              "type": "box",
+                              "as": "sub",
+                              "size": 12,
+                              "text": "benchmark study"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "size": 15,
+                  "line": 1.45,
+                  "color": "heading",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "strong",
+                          "children": [
+                            "CPI",
+                            {
+                              "type": "box",
+                              "as": "sub",
+                              "size": 10.5,
+                              "text": "income study"
+                            }
+                          ]
+                        },
+                        " = CPI in the month your actual income study data was collected"
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "strong",
+                          "children": [
+                            "CPI",
+                            {
+                              "type": "box",
+                              "as": "sub",
+                              "size": 10.5,
+                              "text": "benchmark study"
+                            }
+                          ]
+                        },
+                        " = CPI in the month the original LI benchmark study data was collected"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Living wage vs living income",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Converting a living wage benchmark to a living income benchmark"
+        },
+        {
+          "type": "box",
+          "as": "span",
+          "size": 14,
+          "weight": 800,
+          "color": "accentText",
+          "text": "What are the similarities?"
+        },
+        {
+          "type": "box",
+          "border": "line",
+          "radius": 16,
+          "layout": {
+            "padding": "10px",
+            "display": "flex",
+            "justifyContent": "center",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "image",
+              "src": "/academy-content/ba/lw-li-similarities.png",
+              "alt": "Both benchmarks are built on the cost of a decent standard of living for a family in a specific time and place",
+              "layout": {
+                "maxWidth": "100%",
+                "maxHeight": "220px",
+                "objectFit": "contain",
+                "display": "block"
+              }
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "as": "span",
+          "size": 14,
+          "weight": 800,
+          "color": "accentText",
+          "text": "What are the main differences?"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "14px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "10px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": "round",
+                      "size": 12.5,
+                      "weight": 800,
+                      "surface": "accentSoft",
+                      "color": "accentInk",
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15.5,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Taxes and other deductions"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "heading",
+                  "text": "Cost of living in LW benchmarks includes taxes and other deductions."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "14px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "10px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": "round",
+                      "size": 12.5,
+                      "weight": 800,
+                      "surface": "accentSoft",
+                      "color": "accentInk",
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "2"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15.5,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Number of full-time earners"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "heading",
+                  "text": "LW benchmarks assume the cost of living is partly covered by other earners in the family, so it is divided by the number of full-time earners (FTE)."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "14px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "10px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": "round",
+                      "size": 12.5,
+                      "weight": 800,
+                      "surface": "accentSoft",
+                      "color": "accentInk",
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15.5,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Monthly vs annual"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "heading",
+                  "text": "LW benchmarks are always monthly, whereas LI benchmarks are always annual."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Conversion approaches",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Converting a living wage to a living income benchmark: two approaches"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gap": "14px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "20px 24px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "2px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13,
+                      "weight": 800,
+                      "color": "accentText",
+                      "text": "Approach 1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 20,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Using family expenses"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "flexDirection": "column"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "borderTop": "line",
+                      "layout": {
+                        "display": "flex",
+                        "alignItems": "flex-start",
+                        "gap": "14px",
+                        "padding": "12px 0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": "round",
+                          "size": 13,
+                          "weight": 800,
+                          "surface": "accent",
+                          "color": "heading",
+                          "layout": {
+                            "flex": "none",
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "text": "1"
+                        },
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 13,
+                              "weight": 800,
+                              "color": "accentText",
+                              "text": "Step 1"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 15.5,
+                              "line": 1.45,
+                              "color": "heading",
+                              "text": "Find the section for “Family expenses” in the LW benchmark report (usually in the summary table)"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "borderTop": "line",
+                      "layout": {
+                        "display": "flex",
+                        "alignItems": "flex-start",
+                        "gap": "14px",
+                        "padding": "12px 0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": "round",
+                          "size": 13,
+                          "weight": 800,
+                          "surface": "accent",
+                          "color": "heading",
+                          "layout": {
+                            "flex": "none",
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "text": "2"
+                        },
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 13,
+                              "weight": 800,
+                              "color": "accentText",
+                              "text": "Step 2"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 15.5,
+                              "line": 1.45,
+                              "color": "heading",
+                              "text": "Multiply the family expenses by 12 to convert them from monthly to annual"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "20px 24px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "2px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13,
+                      "weight": 800,
+                      "color": "accentText",
+                      "text": "Approach 2"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 20,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Reversing adjustments made for the living wage"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "flexDirection": "column"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "borderTop": "line",
+                      "layout": {
+                        "display": "flex",
+                        "alignItems": "flex-start",
+                        "gap": "14px",
+                        "padding": "12px 0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": "round",
+                          "size": 13,
+                          "weight": 800,
+                          "surface": "accent",
+                          "color": "heading",
+                          "layout": {
+                            "flex": "none",
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "text": "1"
+                        },
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 13,
+                              "weight": 800,
+                              "color": "accentText",
+                              "text": "Step 1"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 15.5,
+                              "line": 1.45,
+                              "color": "heading",
+                              "text": "Calculate the net living wage by subtracting mandatory deductions from pay (e.g. tax)"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "borderTop": "line",
+                      "layout": {
+                        "display": "flex",
+                        "alignItems": "flex-start",
+                        "gap": "14px",
+                        "padding": "12px 0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": "round",
+                          "size": 13,
+                          "weight": 800,
+                          "surface": "accent",
+                          "color": "heading",
+                          "layout": {
+                            "flex": "none",
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "text": "2"
+                        },
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 13,
+                              "weight": 800,
+                              "color": "accentText",
+                              "text": "Step 2"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 15.5,
+                              "line": 1.45,
+                              "color": "heading",
+                              "text": "Multiply by the number of full-time earners (FTE)"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "borderTop": "line",
+                      "layout": {
+                        "display": "flex",
+                        "alignItems": "flex-start",
+                        "gap": "14px",
+                        "padding": "12px 0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": "round",
+                          "size": 13,
+                          "weight": 800,
+                          "surface": "accent",
+                          "color": "heading",
+                          "layout": {
+                            "flex": "none",
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "text": "3"
+                        },
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 13,
+                              "weight": 800,
+                              "color": "accentText",
+                              "text": "Step 3"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 15.5,
+                              "line": 1.45,
+                              "color": "heading",
+                              "text": "Multiply the monthly value by 12 to represent the annual cost of living"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Sector alignment",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Sector alignment for better understanding across studies"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,1fr) minmax(0,1fr)",
+            "gap": "20px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 14.5,
+                  "line": 1.55,
+                  "color": "body",
+                  "layout": { "margin": "0" },
+                  "text": "The Living Income Community of Practice is dedicated to collectively building pathways to living income through common tools and global exchange. With more and more actors conducting studies to understand farming households’ ability to earn a living income, and a variety of valid methods for measuring current farming household income and analysing ability to reach a living income, comparison across studies can be difficult."
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 14.5,
+                  "line": 1.55,
+                  "color": "body",
+                  "layout": { "margin": "0" },
+                  "children": [
+                    "To support alignment in the sector and study comparability, LICOP has provided a ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "study overview template"
+                    },
+                    " for researchers to complete and publish alongside study results as a simple way to show methodological decisions for easier comparison across studies."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "radius": 16,
+                  "layout": {
+                    "padding": "14px 18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "8px",
+                    "minHeight": "0",
+                    "overflow": "hidden"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "layout": {
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "space-between",
+                        "gap": "10px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 17,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "LICOP Study Template for Alignment"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": 8,
+                          "surface": "accentSoft",
+                          "layout": {
+                            "flex": "none",
+                            "width": "36px",
+                            "height": "36px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "children": [
+                            {
+                              "type": "image",
+                              "src": "/academy-content/icons/Topics_Knowledge.png",
+                              "alt": "",
+                              "layout": {
+                                "width": "25px",
+                                "height": "25px",
+                                "display": "block"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14.5,
+                      "line": 1.45,
+                      "color": "heading",
+                      "children": [
+                        {
+                          "type": "link",
+                          "href": "https://www.living-income.com/fileadmin/living_income/Publications/LICOP_Study_template_for_alignment.docx",
+                          "external": true,
+                          "color": "subtle",
+                          "layout": {
+                            "textDecoration": "underline",
+                            "textUnderlineOffset": "3px"
+                          },
+                          "text": "Download the template (Word document) ↗"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "10px",
+                "display": "grid",
+                "placeItems": "center",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/academy-content/mm/study-template.png",
+                  "alt": "Preview of the LICOP Study Template for Alignment, a table of study parameters to fill in",
+                  "layout": {
+                    "maxWidth": "100%",
+                    "maxHeight": "100%",
+                    "objectFit": "contain",
+                    "display": "block"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "blueSoft",
+          "border": "blue",
+          "radius": 12,
+          "layout": {
+            "display": "flex",
+            "alignItems": "center",
+            "justifyContent": "space-between",
+            "gap": "12px",
+            "padding": "10px 16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 14,
+              "line": 1.4,
+              "color": "linkDark",
+              "children": [
+                {
+                  "type": "box",
+                  "as": "strong",
+                  "text": "Complying with regulation?"
+                },
+                " You can skip to the section on Building the Business Case."
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "size": 14,
+              "weight": 700,
+              "color": "link",
+              "layout": { "flex": "none" },
+              "text": "Building the Business Case [link to be provided] →"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

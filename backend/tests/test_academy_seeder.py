@@ -20,7 +20,6 @@ from seeder.academy import (
     seed_academy,
     sync_table_sequence,
     load_csv,
-    load_chapter_html,
     run,
     DEFAULT_TAGS,
     DEFAULT_MODULES,
@@ -198,16 +197,12 @@ class TestAcademySeederConstraintsAndIntegrity:
         for ch in chapters:
             assert ch.content_html is not None
             assert ch.estimated_minutes > 0
-            if "data-screen-label" in ch.content_html:
-                # Designed chapter: one labelled section per screen
-                assert "<section data-screen-label=" in ch.content_html
-                assert ch.content_html.rstrip().endswith("</section>")
-            else:
-                # Placeholder: chapter title and intro
-                assert "<h2>" in ch.content_html
-                assert "</h2>" in ch.content_html
-                assert "<p>" in ch.content_html
-                assert "</p>" in ch.content_html
+            # Chapter title and intro; the designed screens ship with the
+            # frontend
+            assert "<h2>" in ch.content_html
+            assert "</h2>" in ch.content_html
+            assert "<p>" in ch.content_html
+            assert "</p>" in ch.content_html
 
     def test_registered_user_non_interference(self, session: Session):
         """Verify seeder does not delete existing registered users."""
@@ -295,43 +290,6 @@ class TestAcademySeederFallbackAndStandalone:
         assert isinstance(df, pd.DataFrame)
         assert len(df) == 1
         assert df.iloc[0]["name"] == "Test"
-
-    def test_load_chapter_html(self, tmp_path, monkeypatch):
-        """load_chapter_html reads module-X-chapter-Y.html when present."""
-        chapter_dir = tmp_path / "academy_chapters"
-        chapter_dir.mkdir()
-        (chapter_dir / "module-2-chapter-1.html").write_text(
-            '\n<section data-screen-label="Intro"><h1>Hi</h1></section>\n',
-            encoding="utf-8",
-        )
-        (chapter_dir / "module-2-chapter-2.html").write_text("  \n")
-
-        monkeypatch.setattr("seeder.academy.MASTER_DIR", str(tmp_path))
-        assert load_chapter_html(2, 1) == (
-            '<section data-screen-label="Intro"><h1>Hi</h1></section>'
-        )
-        # Empty or missing files keep the placeholder
-        assert load_chapter_html(2, 2) is None
-        assert load_chapter_html(9, 9) is None
-
-    def test_seeded_chapter_uses_designed_file(
-        self, session: Session, tmp_path, monkeypatch
-    ):
-        """A designed chapter file replaces that chapter's placeholder."""
-        chapter_dir = tmp_path / "academy_chapters"
-        chapter_dir.mkdir()
-        designed = '<section data-screen-label="In this chapter"></section>'
-        (chapter_dir / "module-1-chapter-2.html").write_text(designed)
-        monkeypatch.setattr("seeder.academy.MASTER_DIR", str(tmp_path))
-
-        seed_academy(session=session)
-
-        chapters = {
-            (c.module_id, c.chapter_number): c.content_html
-            for c in session.query(AcademyChapter).all()
-        }
-        assert chapters[(1, 2)] == designed
-        assert chapters[(1, 1)].startswith("<h2>")
 
     def test_sync_table_sequence_graceful(self, session: Session):
         """sync_table_sequence handles valid and invalid table names gracefully."""

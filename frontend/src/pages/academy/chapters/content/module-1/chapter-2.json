@@ -1,0 +1,2722 @@
+{
+  "screens": [
+    {
+      "label": "In this chapter",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "20px",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.1fr)",
+        "gap": "28px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "accent",
+          "radius": 20,
+          "layout": {
+            "padding": "32px 30px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide6",
+              "color": "heading",
+              "text": "IN THIS CHAPTER"
+            },
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 34,
+              "line": 1.18,
+              "weight": 800,
+              "tracking": "tighter",
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "What is a “living income” and why is it useful?"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.6,
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Living income gives companies a shared, measurable goal. This chapter defines it, explains why benchmarks matter, and shows how the income gap is measured. It answers four questions."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "minHeight": "0",
+            "padding": "8px 8px 8px 0"
+          },
+          "children": [
+            {
+              "type": "jump",
+              "screen": 2,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "01"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "What is a living income?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 3,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "02"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How is it different from a living wage?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 6,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "03"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Why use a living income benchmark?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 9,
+              "border": "none",
+              "borderBottom": "transparent",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "04"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do we calculate the income gap?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Living income, defined",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "20px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Living income is defined as"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "display": "flex",
+            "alignItems": "center",
+            "padding": "0 40px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 36,
+              "line": 1.4,
+              "color": "heading",
+              "weight": 700,
+              "tracking": "tight",
+              "layout": { "margin": "0" },
+              "children": [
+                "The ",
+                {
+                  "type": "box",
+                  "as": "span",
+                  "color": "positive",
+                  "text": "net annual income"
+                },
+                " required for a ",
+                {
+                  "type": "box",
+                  "as": "span",
+                  "color": "positive",
+                  "text": "household"
+                },
+                " in a ",
+                {
+                  "type": "box",
+                  "as": "span",
+                  "color": "positive",
+                  "text": "particular place"
+                },
+                " to afford a basic, decent standard of living for all members of that household."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Income vs wage",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "20px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "A living income is related to, but distinct from, a living wage"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gap": "14px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 22,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Living income"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "48px",
+                        "height": "48px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Progress.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "34px",
+                            "height": "34px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 17,
+                  "line": 1.5,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "20px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "6px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Self-employed farmers (applies to whole households)"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "All sources of income from adults in a household over a year"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 22,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Living wage"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "48px",
+                        "height": "48px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Living_Wage.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "34px",
+                            "height": "34px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 17,
+                  "line": 1.5,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "20px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "6px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Hired worker (applies to an individual)"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Wages from adult earners in a household in a standard work week"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "18px 24px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 17,
+              "line": 1.55,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "children": [
+                "Both aim at the same outcome: ",
+                {
+                  "type": "box",
+                  "as": "strong",
+                  "text": "achieving a decent standard of living."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "The Living Income Story",
+      "frame": false,
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,1.75fr) minmax(0,1fr)",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "white",
+          "radius": 28,
+          "layout": {
+            "padding": "25px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "10px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center"
+              },
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/academy-content/wlm/image121.jpeg",
+                  "alt": "The Living Income Story",
+                  "layout": {
+                    "maxWidth": "100%",
+                    "maxHeight": "100%",
+                    "objectFit": "contain",
+                    "display": "block"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "size": 13.5,
+              "color": "muted",
+              "layout": {
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "weight": 700,
+                  "color": "body",
+                  "text": "Source:"
+                },
+                " Living Income Community of Practice"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "white",
+          "radius": 28,
+          "layout": {
+            "padding": "25px",
+            "overflow": "hidden",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "h3",
+              "size": 21,
+              "line": 1.35,
+              "weight": 800,
+              "layout": { "margin": "0" },
+              "text": "What does it mean to reach a living income?"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 14.5,
+              "line": 1.5,
+              "color": "muted",
+              "layout": { "margin": "0" },
+              "text": "A household’s net annual income, from primary cash crop income, other on-farm income, the value of produce consumed at home, net off-farm income and other sources, is sufficient to cover the cost of a decent standard of living for a typical household in a particular place (the Living Income Benchmark)."
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 14.5,
+              "line": 1.5,
+              "color": "body",
+              "weight": 700,
+              "layout": { "margin": "0" },
+              "text": "The Income Gap is the gap between current actual household income and the Living Income Benchmark."
+            },
+            {
+              "type": "link",
+              "href": "https://www.living-income.com/tools-resources/living-income-graphics/",
+              "external": true,
+              "size": 15,
+              "weight": 700,
+              "color": "link",
+              "layout": { "marginTop": "auto" },
+              "text": "Editable versions of these graphics ↗"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Household income sources",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "The sources that make up household income"
+        },
+        {
+          "type": "tabs",
+          "variant": "default",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.5fr)",
+            "gap": "16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "role": "tablist",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "tab",
+                  "key": "inc0",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14.5,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "Primary cash crop income"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "inc1",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "2"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14.5,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "Other on-farm income"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "inc2",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14.5,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "Value of produce consumed at home"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "inc3",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "4"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14.5,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "Net off-farm income"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "inc4",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "5"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14.5,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "Other income sources"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "inc0",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Income source 1 of 5"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Primary cash crop income"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "The total value of farm production from the primary crop (e.g., cocoa, coffee) minus the total costs of producing that crop."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "inc1",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Income source 2 of 5"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Other on-farm income"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "The total value of farm production (crops and livestock) outside of the primary crop minus the total costs of producing those crops and livestock."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "inc2",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Income source 3 of 5"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Value of produce consumed at home"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "Farming households often produce products (crops, livestock or byproducts) that they consume as food rather than sell. The value of food produced at home is included in total household income estimates to ensure accurate comparison with the living income benchmark, which includes the cost of a nutritious diet."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "inc3",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Income source 4 of 5"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Net off-farm income"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "Income coming from all economic activities other than the production of agricultural products. This is generally categorized into self-employment (ownership of a business that produces and sells goods or services) and wage employment (income received by all household members for labour with third parties)."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "inc4",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Income source 5 of 5"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Other income sources"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "Income from non-farm and non-labour sources, including public and private transfers (e.g. land rentals or sharecropping), gifts, remittances, and transfers from government, non-profit organizations, or relatives."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Why use a benchmark",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Why use a living income benchmark?"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gap": "12px",
+            "alignContent": "start"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "14px 18px",
+                "display": "flex",
+                "alignItems": "flex-start",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": "round",
+                  "surface": "accent",
+                  "color": "heading",
+                  "size": 13,
+                  "weight": 800,
+                  "layout": {
+                    "flex": "none",
+                    "width": "26px",
+                    "height": "26px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "1"
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15.5,
+                      "line": 1.4,
+                      "color": "heading",
+                      "weight": 800,
+                      "text": "Raise awareness"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.45,
+                      "color": "muted",
+                      "text": "About the income needs of farming households: how much do farming families need to earn for a decent standard of living, and is that enough?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "14px 18px",
+                "display": "flex",
+                "alignItems": "flex-start",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": "round",
+                  "surface": "accent",
+                  "color": "heading",
+                  "size": 13,
+                  "weight": 800,
+                  "layout": {
+                    "flex": "none",
+                    "width": "26px",
+                    "height": "26px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "2"
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15.5,
+                      "line": 1.4,
+                      "color": "heading",
+                      "weight": 800,
+                      "text": "Provide a goal"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.45,
+                      "color": "muted",
+                      "text": "For strategies and collective efforts to raise farmer incomes, e.g. all farming households should be earning a living income."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "14px 18px",
+                "display": "flex",
+                "alignItems": "flex-start",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": "round",
+                  "surface": "accent",
+                  "color": "heading",
+                  "size": 13,
+                  "weight": 800,
+                  "layout": {
+                    "flex": "none",
+                    "width": "26px",
+                    "height": "26px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "3"
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15.5,
+                      "line": 1.4,
+                      "color": "heading",
+                      "weight": 800,
+                      "text": "Understand the income gap"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.45,
+                      "color": "muted",
+                      "text": "How far are current farmer incomes from a living income? How much more would the average household need to earn?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "14px 18px",
+                "display": "flex",
+                "alignItems": "flex-start",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": "round",
+                  "surface": "accent",
+                  "color": "heading",
+                  "size": 13,
+                  "weight": 800,
+                  "layout": {
+                    "flex": "none",
+                    "width": "26px",
+                    "height": "26px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "4"
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15.5,
+                      "line": 1.4,
+                      "color": "heading",
+                      "weight": 800,
+                      "text": "Inform intervention strategies"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.45,
+                      "color": "muted",
+                      "text": "E.g. how much would a price increase or productivity gain reduce the gap?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "14px 18px",
+                "display": "flex",
+                "alignItems": "flex-start",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": "round",
+                  "surface": "accent",
+                  "color": "heading",
+                  "size": 13,
+                  "weight": 800,
+                  "layout": {
+                    "flex": "none",
+                    "width": "26px",
+                    "height": "26px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "5"
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15.5,
+                      "line": 1.4,
+                      "color": "heading",
+                      "weight": 800,
+                      "text": "Inform other normative benchmarks"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.45,
+                      "color": "muted",
+                      "text": "E.g. what price should buyers pay (a living income reference price)?"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "16px 22px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16,
+              "line": 1.55,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "text": "How much can the focus crop or source contribute to the achievement of a living income? Where are other interventions needed?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "A milestone",
+      "frame": false,
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,1.75fr) minmax(0,1fr)",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "white",
+          "radius": 28,
+          "layout": {
+            "padding": "25px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "10px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center"
+              },
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/academy-content/wlm/image124.png",
+                  "alt": "Living income, a milestone towards a prosperous income",
+                  "layout": {
+                    "maxWidth": "100%",
+                    "maxHeight": "100%",
+                    "objectFit": "contain",
+                    "display": "block"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "white",
+          "radius": 28,
+          "layout": {
+            "padding": "25px",
+            "overflow": "hidden",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "h3",
+              "size": 21,
+              "line": 1.35,
+              "weight": 800,
+              "layout": { "margin": "0" },
+              "text": "A milestone, not the end goal"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 14.5,
+              "line": 1.5,
+              "color": "muted",
+              "layout": { "margin": "0" },
+              "text": "A living income is more ambitious than poverty reduction, but still just a step in the right direction: from the national poverty line, through SDG 1, to a living income and onwards to a prosperous income."
+            },
+            {
+              "type": "box",
+              "borderTop": "line",
+              "layout": {
+                "marginTop": "auto",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "paddingTop": "14px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentText",
+                  "text": "What a living income does NOT deliver"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14.5,
+                  "line": 1.45,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "5px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Enough investment capital for asset accumulation"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Higher education fees, e.g. university"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Pension or retirement funds"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Quality living expenses beyond the regional average, e.g. compared to urban areas"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Ways to benchmark",
+      "frame": false,
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,1.75fr) minmax(0,1fr)",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "white",
+          "radius": 28,
+          "layout": {
+            "padding": "25px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "10px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "center"
+              },
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/academy-content/wlm/image130.png",
+                  "alt": "Income ladder for rural Nakhon Phanom, Thailand",
+                  "layout": {
+                    "maxWidth": "100%",
+                    "maxHeight": "100%",
+                    "objectFit": "contain",
+                    "display": "block"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "white",
+          "radius": 28,
+          "layout": {
+            "padding": "25px",
+            "overflow": "hidden",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "h3",
+              "size": 21,
+              "line": 1.35,
+              "weight": 800,
+              "layout": { "margin": "0" },
+              "text": "Different ways to benchmark income"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 14.5,
+              "line": 1.5,
+              "color": "muted",
+              "layout": { "margin": "0" },
+              "text": "A living income benchmark is one of several ways to understand income. It helps to see where income stands relative to several types of benchmark."
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 14.5,
+              "line": 1.5,
+              "color": "muted",
+              "layout": { "margin": "0" },
+              "text": "Poverty lines are generally lower than living income estimates and focus on basic needs baskets while living income estimates are about a basic but decent standard of living."
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 13,
+              "line": 1.5,
+              "color": "muted",
+              "layout": { "margin": "auto 0 0" },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "strong",
+                  "color": "body",
+                  "text": "Example:"
+                },
+                " rural Nakhon Phanom, in Thai Baht, December 2024. Anker Research Institute Living Income Report."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Measuring the gap",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "18px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "10px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 26,
+              "line": 1.25,
+              "weight": 800,
+              "tracking": "tight",
+              "layout": { "margin": "0" },
+              "text": "How is the living income gap measured?"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.55,
+              "color": "muted",
+              "layout": { "margin": "0" },
+              "text": "Actual household income is compared to the cost of a decent standard of living to find the gap."
+            }
+          ]
+        },
+        {
+          "type": "tabs",
+          "variant": "steps",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "role": "tablist",
+              "layout": {
+                "position": "relative",
+                "display": "grid",
+                "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "ariaHidden": "true",
+                  "surface": "line",
+                  "layout": {
+                    "position": "absolute",
+                    "left": "0",
+                    "right": "0",
+                    "top": "19px",
+                    "height": "2px"
+                  }
+                },
+                {
+                  "type": "tab",
+                  "key": "col0",
+                  "align": "center",
+                  "layout": {
+                    "position": "relative",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "alignItems": "center",
+                    "gap": "8px",
+                    "padding": "0"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 15,
+                      "weight": 800,
+                      "layout": {
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center",
+                        "boxShadow": "0 0 0 6px #ffffff"
+                      },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.35,
+                      "weight": 700,
+                      "layout": { "maxWidth": "280px" },
+                      "text": "Collect actual household income"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "col1",
+                  "align": "center",
+                  "layout": {
+                    "position": "relative",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "alignItems": "center",
+                    "gap": "8px",
+                    "padding": "0"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 15,
+                      "weight": 800,
+                      "layout": {
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center",
+                        "boxShadow": "0 0 0 6px #ffffff"
+                      },
+                      "text": "2"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.35,
+                      "weight": 700,
+                      "layout": { "maxWidth": "280px" },
+                      "text": "Compare to the Living Income Benchmark"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "col2",
+                  "align": "center",
+                  "layout": {
+                    "position": "relative",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "alignItems": "center",
+                    "gap": "8px",
+                    "padding": "0"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 15,
+                      "weight": 800,
+                      "layout": {
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center",
+                        "boxShadow": "0 0 0 6px #ffffff"
+                      },
+                      "text": "3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.35,
+                      "weight": 700,
+                      "layout": { "maxWidth": "280px" },
+                      "text": "Calculate the gap to living income"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "col0",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Step 1 of 3 · Company’s data collection"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Collect actual household income"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "Data about farmers’ actual household income is collected by the company or organization, through regular data collection or a contracted third-party study. As discussed in the measurement module, secondary data can also be used."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "col1",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Step 2 of 3 · Publicly available benchmarks"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Compare to the Living Income Benchmark"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "The benchmark is set for a particular place and is most often publicly available, conducted by established researchers not contracted by the company (Global Living Wage Coalition, etc.). If no living income benchmark exists for a region, a living wage benchmark can be converted using a standard calculation."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "col2",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Step 3 of 3 · Company or partners"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Calculate the gap to living income"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "The living income gap is calculated by the company or organization, or its partners: the net annual household income as a share of the living income benchmark earned."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Calculating the gap",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "How to calculate the income gap"
+        },
+        {
+          "type": "box",
+          "as": "span",
+          "size": 15,
+          "weight": 700,
+          "color": "accentText",
+          "layout": { "display": "flex", "alignItems": "center", "gap": "8px" },
+          "children": [
+            {
+              "type": "svg",
+              "as": "svg",
+              "attrs": {
+                "width": "15",
+                "height": "15",
+                "viewBox": "0 0 20 20",
+                "fill": "none",
+                "stroke": "currentColor",
+                "strokeWidth": "1.7",
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round",
+                "aria-hidden": "true"
+              },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "path",
+                  "attrs": { "d": "M7 3v9l2.5-2 2 4.5 2-1-2-4.5H15z" }
+                }
+              ]
+            },
+            "Click each step to build the calculation"
+          ]
+        },
+        {
+          "type": "tabs",
+          "variant": "progress",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "role": "tablist",
+              "layout": {
+                "display": "grid",
+                "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "tab",
+                  "key": "gs0",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "none",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Find a benchmark"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "gs1",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "none",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "2"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Subtract actual household income"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "gs2",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "none",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Find the gap"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "gs0",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "16px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "radius": 16,
+                  "border": "dashedAccent",
+                  "layout": {
+                    "position": "relative",
+                    "height": "130px",
+                    "display": "flex",
+                    "overflow": "hidden"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "surface": "accent",
+                      "layout": {
+                        "width": "0%",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "flex-end",
+                        "padding": "14px 0",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 28,
+                          "weight": 800,
+                          "line": 1,
+                          "color": "heading",
+                          "layout": {
+                            "padding": "0 18px",
+                            "whiteSpace": "nowrap"
+                          },
+                          "text": "$200"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 14,
+                          "weight": 800,
+                          "color": "heading",
+                          "layout": {
+                            "padding": "0 18px",
+                            "whiteSpace": "nowrap"
+                          },
+                          "text": "Actual income · 80%"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "surface": "negativeSoft",
+                      "layout": {
+                        "width": "0%",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "flex-end",
+                        "padding": "14px 0",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 28,
+                          "weight": 800,
+                          "line": 1,
+                          "color": "negativeDark",
+                          "layout": {
+                            "padding": "0 18px",
+                            "whiteSpace": "nowrap"
+                          },
+                          "text": "$50"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 14,
+                          "weight": 800,
+                          "color": "negativeDark",
+                          "layout": {
+                            "whiteSpace": "nowrap",
+                            "padding": "0 18px"
+                          },
+                          "text": "Gap · 20%"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "weight": 800,
+                      "color": "accentDark",
+                      "layout": {
+                        "position": "absolute",
+                        "top": "12px",
+                        "right": "16px"
+                      },
+                      "text": "Benchmark $250"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "minHeight": "64px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "text": "Living Income Benchmark: $250"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.5,
+                      "color": "subtle",
+                      "text": "The net annual income a household in this place needs for a decent standard of living. This is the full width of the bar."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "gs1",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "16px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "radius": 16,
+                  "border": "dashedAccent",
+                  "layout": {
+                    "position": "relative",
+                    "height": "130px",
+                    "display": "flex",
+                    "overflow": "hidden"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "surface": "accent",
+                      "layout": {
+                        "width": "80%",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "flex-end",
+                        "padding": "14px 0",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 28,
+                          "weight": 800,
+                          "line": 1,
+                          "color": "heading",
+                          "layout": {
+                            "padding": "0 18px",
+                            "whiteSpace": "nowrap"
+                          },
+                          "text": "$200"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 14,
+                          "weight": 800,
+                          "color": "heading",
+                          "layout": {
+                            "padding": "0 18px",
+                            "whiteSpace": "nowrap"
+                          },
+                          "text": "Actual income · 80%"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "surface": "negativeSoft",
+                      "layout": {
+                        "width": "0%",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "flex-end",
+                        "padding": "14px 0",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 28,
+                          "weight": 800,
+                          "line": 1,
+                          "color": "negativeDark",
+                          "layout": {
+                            "padding": "0 18px",
+                            "whiteSpace": "nowrap"
+                          },
+                          "text": "$50"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 14,
+                          "weight": 800,
+                          "color": "negativeDark",
+                          "layout": {
+                            "whiteSpace": "nowrap",
+                            "padding": "0 18px"
+                          },
+                          "text": "Gap · 20%"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "weight": 800,
+                      "color": "accentDark",
+                      "layout": {
+                        "position": "absolute",
+                        "top": "12px",
+                        "right": "16px"
+                      },
+                      "text": "Benchmark $250"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "minHeight": "64px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "text": "Actual household income: $200"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.5,
+                      "color": "subtle",
+                      "text": "The household’s current net annual income from all sources fills 80% of the benchmark."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "gs2",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "16px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "radius": 16,
+                  "border": "dashedAccent",
+                  "layout": {
+                    "position": "relative",
+                    "height": "130px",
+                    "display": "flex",
+                    "overflow": "hidden"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "surface": "accent",
+                      "layout": {
+                        "width": "80%",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "flex-end",
+                        "padding": "14px 0",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 28,
+                          "weight": 800,
+                          "line": 1,
+                          "color": "heading",
+                          "layout": {
+                            "padding": "0 18px",
+                            "whiteSpace": "nowrap"
+                          },
+                          "text": "$200"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 14,
+                          "weight": 800,
+                          "color": "heading",
+                          "layout": {
+                            "padding": "0 18px",
+                            "whiteSpace": "nowrap"
+                          },
+                          "text": "Actual income · 80%"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "surface": "negativeSoft",
+                      "layout": {
+                        "width": "20%",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "flex-end",
+                        "padding": "14px 0",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 28,
+                          "weight": 800,
+                          "line": 1,
+                          "color": "negativeDark",
+                          "layout": {
+                            "padding": "0 18px",
+                            "whiteSpace": "nowrap"
+                          },
+                          "text": "$50"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 14,
+                          "weight": 800,
+                          "color": "negativeDark",
+                          "layout": {
+                            "whiteSpace": "nowrap",
+                            "padding": "0 18px"
+                          },
+                          "text": "Gap · 20%"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "weight": 800,
+                      "color": "accentDark",
+                      "layout": {
+                        "position": "absolute",
+                        "top": "12px",
+                        "right": "16px"
+                      },
+                      "text": "Benchmark $250"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "minHeight": "64px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "text": "Living income gap: $50 (20%)"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.5,
+                      "color": "subtle",
+                      "text": "Benchmark minus actual income: $250 − $200 = $50, or 20% of the benchmark."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "16px 22px", "marginTop": "auto" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16,
+              "line": 1.55,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "children": [
+                "A household earning $200 against a $250 living income benchmark has a ",
+                {
+                  "type": "box",
+                  "as": "strong",
+                  "text": "$50 (20%) income gap"
+                },
+                ", meaning it currently earns 80% of what is needed for a living income."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

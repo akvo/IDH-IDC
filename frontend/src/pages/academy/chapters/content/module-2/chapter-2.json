@@ -1,0 +1,1592 @@
+{
+  "screens": [
+    {
+      "label": "In this chapter",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "20px",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.1fr)",
+        "gap": "28px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "accent",
+          "radius": 20,
+          "layout": {
+            "padding": "32px 30px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide6",
+              "color": "heading",
+              "text": "IN THIS CHAPTER"
+            },
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 34,
+              "line": 1.18,
+              "weight": 800,
+              "tracking": "tighter",
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Internal alignment"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.6,
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Internal alignment is essential for designing and implementing a living income strategy. This chapter answers three questions."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "minHeight": "0",
+            "padding": "8px 8px 8px 0"
+          },
+          "children": [
+            {
+              "type": "jump",
+              "screen": 2,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "01"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Who needs to be aligned, and what do they commit?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 3,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "02"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do I set up an alignment process?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 4,
+              "border": "none",
+              "borderBottom": "transparent",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "03"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do I build buy-in across the business?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Who to align",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Internal alignment is essential for designing and implementing a living income strategy"
+        },
+        {
+          "type": "box",
+          "as": "span",
+          "size": 15,
+          "weight": 700,
+          "color": "accentInk",
+          "layout": { "display": "flex", "alignItems": "center", "gap": "8px" },
+          "children": [
+            {
+              "type": "svg",
+              "as": "svg",
+              "attrs": {
+                "width": "15",
+                "height": "15",
+                "viewBox": "0 0 20 20",
+                "fill": "none",
+                "stroke": "currentColor",
+                "strokeWidth": "1.7",
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round",
+                "aria-hidden": "true"
+              },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "path",
+                  "attrs": { "d": "M7 3v9l2.5-2 2 4.5 2-1-2-4.5H15z" }
+                }
+              ]
+            },
+            "Click on each business role for details of why / how to align"
+          ]
+        },
+        {
+          "type": "tabs",
+          "variant": "default",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,0.8fr) minmax(0,1.4fr)",
+            "gap": "16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "role": "tablist",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "muted",
+                  "text": "Who"
+                },
+                {
+                  "type": "tab",
+                  "key": "role0",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "6px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 12.5,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.3,
+                      "weight": 700,
+                      "text": "C-Suite / CXO"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "role1",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "6px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 12.5,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "2"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.3,
+                      "weight": 700,
+                      "text": "Procurement"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "role2",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "6px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 12.5,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.3,
+                      "weight": 700,
+                      "text": "Sustainability"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "role3",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "6px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 12.5,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "4"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.3,
+                      "weight": 700,
+                      "text": "Finance"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "role4",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "6px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 12.5,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "5"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.3,
+                      "weight": 700,
+                      "text": "Legal"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "role5",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "6px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 12.5,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "6"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.3,
+                      "weight": 700,
+                      "text": "Sales & marketing"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "key": "role0",
+                  "border": "line",
+                  "radius": 16,
+                  "surface": "panel",
+                  "layout": {
+                    "flex": "1",
+                    "minHeight": "0",
+                    "padding": "22px 26px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px",
+                    "overflow": "auto"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13,
+                      "weight": 700,
+                      "color": "muted",
+                      "text": "Why / how to align"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 22,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "C-Suite / CXO"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.55,
+                      "color": "subtle",
+                      "text": "When presented with a compelling business case they can green light resources and promote action within the company and externally"
+                    }
+                  ]
+                },
+                {
+                  "type": "panel",
+                  "key": "role1",
+                  "border": "line",
+                  "radius": 16,
+                  "surface": "panel",
+                  "layout": {
+                    "flex": "1",
+                    "minHeight": "0",
+                    "padding": "22px 26px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px",
+                    "overflow": "auto"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13,
+                      "weight": 700,
+                      "color": "muted",
+                      "text": "Why / how to align"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 22,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Procurement"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.55,
+                      "color": "subtle",
+                      "text": "Critical to support in improving buying practices that improve or stabilize farming income through reducing volatility, sharing risk. Can be done through own procurement and work with trusted partners"
+                    }
+                  ]
+                },
+                {
+                  "type": "panel",
+                  "key": "role2",
+                  "border": "line",
+                  "radius": 16,
+                  "surface": "panel",
+                  "layout": {
+                    "flex": "1",
+                    "minHeight": "0",
+                    "padding": "22px 26px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px",
+                    "overflow": "auto"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13,
+                      "weight": 700,
+                      "color": "muted",
+                      "text": "Why / how to align"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 22,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Sustainability"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.55,
+                      "color": "subtle",
+                      "text": "Design strategy based on best practice and business risks and opportunities and coordinate implementation. Balance between compliance and impact goals."
+                    }
+                  ]
+                },
+                {
+                  "type": "panel",
+                  "key": "role3",
+                  "border": "line",
+                  "radius": 16,
+                  "surface": "panel",
+                  "layout": {
+                    "flex": "1",
+                    "minHeight": "0",
+                    "padding": "22px 26px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px",
+                    "overflow": "auto"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13,
+                      "weight": 700,
+                      "color": "muted",
+                      "text": "Why / how to align"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 22,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Finance"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.55,
+                      "color": "subtle",
+                      "text": "Ensure sufficient resources and favorable financing terms; work with investors on ESG returns and risk mitigation"
+                    }
+                  ]
+                },
+                {
+                  "type": "panel",
+                  "key": "role4",
+                  "border": "line",
+                  "radius": 16,
+                  "surface": "panel",
+                  "layout": {
+                    "flex": "1",
+                    "minHeight": "0",
+                    "padding": "22px 26px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px",
+                    "overflow": "auto"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13,
+                      "weight": 700,
+                      "color": "muted",
+                      "text": "Why / how to align"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 22,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Legal"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.55,
+                      "color": "subtle",
+                      "text": "Check on what claims can be made and how programs can be talked about"
+                    }
+                  ]
+                },
+                {
+                  "type": "panel",
+                  "key": "role5",
+                  "border": "line",
+                  "radius": 16,
+                  "surface": "panel",
+                  "layout": {
+                    "flex": "1",
+                    "minHeight": "0",
+                    "padding": "22px 26px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px",
+                    "overflow": "auto"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13,
+                      "weight": 700,
+                      "color": "muted",
+                      "text": "Why / how to align"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 22,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Sales & marketing"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.55,
+                      "color": "subtle",
+                      "text": "Understand how this work may resonate with customers; communicate value proposition to customers and stakeholders"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "An ongoing process",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Internal alignment is an ongoing process, set yourself up for success with support and structure"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 15,
+              "weight": 700,
+              "color": "accentInk",
+              "layout": {
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "svg",
+                  "attrs": {
+                    "width": "15",
+                    "height": "15",
+                    "viewBox": "0 0 20 20",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "strokeWidth": "1.7",
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round",
+                    "aria-hidden": "true"
+                  },
+                  "children": [
+                    {
+                      "type": "svg",
+                      "as": "path",
+                      "attrs": { "d": "M7 3v9l2.5-2 2 4.5 2-1-2-4.5H15z" }
+                    }
+                  ]
+                },
+                "Click a step to see the details"
+              ]
+            },
+            {
+              "type": "tabs",
+              "variant": "steps",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "16px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "role": "tablist",
+                  "layout": {
+                    "position": "relative",
+                    "display": "grid",
+                    "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "ariaHidden": "true",
+                      "surface": "line",
+                      "layout": {
+                        "position": "absolute",
+                        "left": "0",
+                        "right": "0",
+                        "top": "19px",
+                        "height": "2px"
+                      }
+                    },
+                    {
+                      "type": "tab",
+                      "key": "st0",
+                      "align": "center",
+                      "layout": {
+                        "position": "relative",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "alignItems": "center",
+                        "gap": "8px",
+                        "padding": "0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "tabNumber": true,
+                          "radius": "round",
+                          "size": 15,
+                          "weight": 800,
+                          "layout": {
+                            "width": "40px",
+                            "height": "40px",
+                            "display": "grid",
+                            "placeItems": "center",
+                            "boxShadow": "0 0 0 6px #ffffff"
+                          },
+                          "text": "1"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 14,
+                          "line": 1.35,
+                          "weight": 700,
+                          "layout": { "maxWidth": "280px" },
+                          "text": "Secure C-Suite Sponsorship"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "tab",
+                      "key": "st1",
+                      "align": "center",
+                      "layout": {
+                        "position": "relative",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "alignItems": "center",
+                        "gap": "8px",
+                        "padding": "0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "tabNumber": true,
+                          "radius": "round",
+                          "size": 15,
+                          "weight": 800,
+                          "layout": {
+                            "width": "40px",
+                            "height": "40px",
+                            "display": "grid",
+                            "placeItems": "center",
+                            "boxShadow": "0 0 0 6px #ffffff"
+                          },
+                          "text": "2"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 14,
+                          "line": 1.35,
+                          "weight": 700,
+                          "layout": { "maxWidth": "280px" },
+                          "text": "Develop a cross functional working group"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "tab",
+                      "key": "st2",
+                      "align": "center",
+                      "layout": {
+                        "position": "relative",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "alignItems": "center",
+                        "gap": "8px",
+                        "padding": "0"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "tabNumber": true,
+                          "radius": "round",
+                          "size": 15,
+                          "weight": 800,
+                          "layout": {
+                            "width": "40px",
+                            "height": "40px",
+                            "display": "grid",
+                            "placeItems": "center",
+                            "boxShadow": "0 0 0 6px #ffffff"
+                          },
+                          "text": "3"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 14,
+                          "line": 1.35,
+                          "weight": 700,
+                          "layout": { "maxWidth": "280px" },
+                          "text": "Working Group discusses the business case"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "panel",
+                  "key": "st0",
+                  "border": "line",
+                  "radius": 16,
+                  "surface": "panel",
+                  "layout": {
+                    "flex": "1",
+                    "minHeight": "0",
+                    "padding": "22px 26px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13,
+                      "weight": 700,
+                      "color": "muted",
+                      "text": "Step 1 of 3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 21,
+                      "line": 1.35,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Secure C-Suite Sponsorship of an alignment process on social impact part of your strategy (living income will be a component)"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.55,
+                      "color": "muted",
+                      "layout": { "marginTop": "auto" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "strong",
+                          "color": "body",
+                          "text": "Commitment of:"
+                        },
+                        " Resources, Time, Data, PR & accountability"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "panel",
+                  "key": "st1",
+                  "border": "line",
+                  "radius": 16,
+                  "surface": "panel",
+                  "layout": {
+                    "flex": "1",
+                    "minHeight": "0",
+                    "padding": "22px 26px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13,
+                      "weight": 700,
+                      "color": "muted",
+                      "text": "Step 2 of 3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 21,
+                      "line": 1.35,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Develop a cross functional working group."
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.55,
+                      "color": "muted",
+                      "text": "At least include procurement and sustainability and consider marketing, finance and legal."
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.55,
+                      "color": "muted",
+                      "layout": { "marginTop": "auto" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "strong",
+                          "color": "body",
+                          "text": "Commitment of:"
+                        },
+                        " Resources, Time, Data, PR & accountability"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "panel",
+                  "key": "st2",
+                  "border": "line",
+                  "radius": 16,
+                  "surface": "panel",
+                  "layout": {
+                    "flex": "1",
+                    "minHeight": "0",
+                    "padding": "22px 26px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13,
+                      "weight": 700,
+                      "color": "muted",
+                      "text": "Step 3 of 3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 21,
+                      "line": 1.35,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Working Group discusses the business case for LI, strategy options and sequencing of actions."
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.55,
+                      "color": "muted",
+                      "text": "And can share challenges and successes"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.55,
+                      "color": "muted",
+                      "layout": { "marginTop": "auto" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "strong",
+                          "color": "body",
+                          "text": "Commitment of:"
+                        },
+                        " Resources, Time, Data, PR & accountability"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Listening and adapting",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Internal alignment requires listening, adapting formats and languages and data"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+            "gridTemplateRows": "minmax(0,1fr)",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "align": "left",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "22px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "space-between"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": "round",
+                          "surface": "accent",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "heading",
+                          "layout": {
+                            "width": "30px",
+                            "height": "30px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "text": "1"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 19,
+                          "line": 1.4,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "Adapt living income language into data, KPIs, and proposals that are linked with existing programs and priorities"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "surface": "transparent",
+                          "border": "none",
+                          "size": 13.5,
+                          "weight": 700,
+                          "color": "accentInk",
+                          "layout": {
+                            "alignSelf": "flex-start",
+                            "padding": "0"
+                          },
+                          "text": "↻ Click to see an example"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "22px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "10px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Example"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 17,
+                          "line": 1.5,
+                          "color": "heading",
+                          "text": "Living Income contributes to our Net Zero and Livelihoods Commitments and helps us be compliance ready"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "align": "left",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "22px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "space-between"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": "round",
+                          "surface": "accent",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "heading",
+                          "layout": {
+                            "width": "30px",
+                            "height": "30px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "text": "2"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 19,
+                          "line": 1.4,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "Start with a pilot that has clear commercial value, gather early data and bring that back to the business"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "surface": "transparent",
+                          "border": "none",
+                          "size": 13.5,
+                          "weight": 700,
+                          "color": "accentInk",
+                          "layout": {
+                            "alignSelf": "flex-start",
+                            "padding": "0"
+                          },
+                          "text": "↻ Click to see an example"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "22px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "10px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Example"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 17,
+                          "line": 1.5,
+                          "color": "heading",
+                          "text": "Phase I showed a 10% increase in productivity and a strong adoption rate of climate resilient practices"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "align": "left",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "22px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "space-between"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": "round",
+                          "surface": "accent",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "heading",
+                          "layout": {
+                            "width": "30px",
+                            "height": "30px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "text": "3"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 19,
+                          "line": 1.4,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "To improve internal buy-in, identify partnerships and co-investment vehicles that lower the risk for the business"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "surface": "transparent",
+                          "border": "none",
+                          "size": 13.5,
+                          "weight": 700,
+                          "color": "accentInk",
+                          "layout": {
+                            "alignSelf": "flex-start",
+                            "padding": "0"
+                          },
+                          "text": "↻ Click to see an example"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "22px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "10px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Example"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 17,
+                          "line": 1.5,
+                          "color": "heading",
+                          "text": "Joining with 2 peer companies and an international donor allowed us to gather income data and design service models in a cost-efficient way"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

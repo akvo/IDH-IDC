@@ -1,10 +1,4 @@
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Button,
   ConfigProvider,
@@ -27,14 +21,10 @@ import {
   CHAPTER_API_STATUS,
   PROGRESS_STATUS,
   sanitizeHtml,
-  splitChapterScreens,
 } from "./utils";
-import {
-  handleChapterWidgetClick,
-  handleChapterWidgetHover,
-  initChapterWidgets,
-  selectChapterTab,
-} from "./utils/chapterWidgets";
+import { hasChapterContent, loadChapterContent } from "./chapters";
+import ChapterScreen from "./chapters/ChapterScreen";
+import { ChapterNavigation } from "./chapters/ChapterNavigation";
 import { routePath } from "../../components/route";
 import { useWindowDimensions } from "../../hooks";
 import "./ModuleLearningPage.scss";
@@ -68,8 +58,8 @@ const HomeIcon = () => (
 );
 
 // Module learning page (Claude Design chapter pages), the Academy's chapter
-// reader. `?chapter=<id>` opens a chapter; a chapter made of screens
-// (see splitChapterScreens) shows one screen at a time.
+// reader. `?chapter=<id>` opens a chapter. Designed chapters (./chapters)
+// show one screen at a time; others show the chapter's text from the API.
 const ModuleLearningPage = () => {
   const { moduleId } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -83,11 +73,12 @@ const ModuleLearningPage = () => {
   const [content, setContent] = useState({ chapterId: null, html: null });
   const [contentError, setContentError] = useState(null);
   const [contentReloadKey, setContentReloadKey] = useState(0);
-  // Screen shown within the current chapter; any other chapter opens on its
-  // first screen
+  // Screen shown within the current chapter (and the tab a screen jump
+  // asked for); any other chapter opens on its first screen
   const [screenPosition, setScreenPosition] = useState({
     chapterId: null,
     index: 0,
+    tab: null,
   });
   const { windowInnerWidth, windowInnerHeight } = useWindowDimensions();
   const isFluid = windowInnerWidth < FLUID_BELOW_WIDTH;
@@ -97,10 +88,8 @@ const ModuleLearningPage = () => {
     () => (content.html ? sanitizeHtml(content.html) : ""),
     [content.html]
   );
-  const screens = useMemo(
-    () => splitChapterScreens(contentHtml),
-    [contentHtml]
-  );
+  // Designed screens of the current chapter, loaded with the chapter
+  const [designed, setDesigned] = useState({ chapterId: null, data: null });
   // Latest known status per chapter, updated by this page's own saves. The
   // progress API always writes the status it is sent, so recording a view
   // must send the current one or it would undo a completion.
@@ -111,43 +100,6 @@ const ModuleLearningPage = () => {
   // Set on unmount so a save that finishes after the learner left does not
   // navigate them back or toast on another page
   const hasLeft = useRef(false);
-  // Chapter widgets (tabs, flip cards, screen jumps; see chapterWidgets).
-  // Each screen mounts its own content element, so the ref wires up every
-  // screen as it appears.
-  const goToScreenRef = useRef(() => {});
-  const widgetRoot = useRef(null);
-  // Tab a screen jump asked for, selected once its screen mounts
-  const pendingTab = useRef(null);
-  const handleWidgetClick = useCallback(
-    (event) =>
-      handleChapterWidgetClick(event, {
-        goToScreen: (index, tab) => {
-          pendingTab.current = tab;
-          goToScreenRef.current(index);
-        },
-      }),
-    []
-  );
-  const attachWidgets = useCallback(
-    (element) => {
-      const previous = widgetRoot.current;
-      previous?.removeEventListener("click", handleWidgetClick);
-      previous?.removeEventListener("mouseover", handleChapterWidgetHover);
-      previous?.removeEventListener("mouseout", handleChapterWidgetHover);
-      widgetRoot.current = element;
-      if (element) {
-        initChapterWidgets(element);
-        if (pendingTab.current) {
-          selectChapterTab(element, pendingTab.current);
-          pendingTab.current = null;
-        }
-        element.addEventListener("click", handleWidgetClick);
-        element.addEventListener("mouseover", handleChapterWidgetHover);
-        element.addEventListener("mouseout", handleChapterWidgetHover);
-      }
-    },
-    [handleWidgetClick]
-  );
 
   const chapters = module?.chapters || [];
   const chapterParam = searchParams.get("chapter");
@@ -161,6 +113,11 @@ const ModuleLearningPage = () => {
   const stepIndex = Math.max(requestedIndex, 0);
   const chapter = chapters[stepIndex];
   const chapterId = chapter?.id;
+  const isDesigned = Boolean(
+    chapter && hasChapterContent(module.order_index, chapter.chapter_number)
+  );
+  const moduleNumber = module?.order_index;
+  const chapterNumber = chapter?.chapter_number;
 
   useEffect(() => {
     // Reset too: StrictMode remounts once in development
@@ -195,7 +152,22 @@ const ModuleLearningPage = () => {
   }, [moduleId, reloadKey]);
 
   useEffect(() => {
-    if (!chapterId) {
+    if (!chapterId || !isDesigned) {
+      return;
+    }
+    let current = true;
+    setContentError(null);
+    loadChapterContent(moduleNumber, chapterNumber)
+      .then((data) => current && setDesigned({ chapterId, data }))
+      .catch((err) => current && setContentError(err.message));
+    return () => {
+      current = false;
+    };
+  }, [chapterId, isDesigned, moduleNumber, chapterNumber, contentReloadKey]);
+
+  useEffect(() => {
+    // Designed chapters ship with the app; no content to fetch
+    if (!chapterId || isDesigned) {
       return;
     }
     // Moving to another step aborts the previous chapter's request
@@ -211,7 +183,7 @@ const ModuleLearningPage = () => {
         setContentError(err.message);
       });
     return () => controller.abort();
-  }, [chapterId, contentReloadKey]);
+  }, [chapterId, isDesigned, contentReloadKey]);
 
   // Record every chapter step the learner views (Recently opened / history)
   useEffect(() => {
@@ -307,8 +279,15 @@ const ModuleLearningPage = () => {
   const isLastStep = stepIndex >= chapters.length - 1;
   const moduleLabel = `Module ${module.order_index}: ${module.title}`;
 
-  // Screens only count once this chapter's content is in
-  const chapterScreens = content.chapterId === chapterId ? screens : [];
+  // Designed screens only count once this chapter's content is in
+  const designedData =
+    isDesigned && designed.chapterId === chapterId ? designed.data : null;
+  const chapterScreens = designedData
+    ? designedData.screens.map(({ label, frame }) => ({
+        label,
+        framed: frame !== false,
+      }))
+    : [];
   const screenCount = Math.max(chapterScreens.length, 1);
   const screenIndex = Math.min(
     screenPosition.chapterId === chapterId ? screenPosition.index : 0,
@@ -318,8 +297,8 @@ const ModuleLearningPage = () => {
   const isLastScreen = screenIndex === screenCount - 1;
   const isEnd = isLastStep && isLastScreen;
 
-  const goToScreen = (index) => setScreenPosition({ chapterId, index });
-  goToScreenRef.current = goToScreen;
+  const goToScreen = (index, tab = null) =>
+    setScreenPosition({ chapterId, index, tab });
   const goToStep = (index) => setSearchParams({ chapter: chapters[index].id });
   const advance = () =>
     isLastStep ? backToOverview() : goToStep(stepIndex + 1);
@@ -363,6 +342,24 @@ const ModuleLearningPage = () => {
     isFirstScreen ? goToStep(stepIndex - 1) : goToScreen(screenIndex - 1);
 
   const renderContent = () => {
+    if (designedData) {
+      return (
+        <ChapterNavigation.Provider
+          value={{
+            goToScreen,
+            initialTab:
+              screenPosition.chapterId === chapterId
+                ? screenPosition.tab
+                : null,
+          }}
+        >
+          <ChapterScreen
+            key={`${chapter.id}-${screenIndex}`}
+            screen={designedData.screens[screenIndex]}
+          />
+        </ChapterNavigation.Provider>
+      );
+    }
     if (contentError) {
       return (
         <div className="academy-learning-content-error">
@@ -373,7 +370,7 @@ const ModuleLearningPage = () => {
         </div>
       );
     }
-    if (content.chapterId !== chapter.id) {
+    if (isDesigned || content.chapterId !== chapter.id) {
       return (
         <div data-testid="academy-chapter-content-loading">
           <Skeleton active paragraph={{ rows: 6 }} title={false} />
@@ -390,16 +387,10 @@ const ModuleLearningPage = () => {
     }
     return (
       <div
-        key={`${chapter.id}-${screenIndex}`}
-        ref={attachWidgets}
         className="academy-learning-content"
         data-testid="academy-chapter-content"
         // Sanitised: chapter content is authored HTML from the API
-        dangerouslySetInnerHTML={{
-          __html: chapterScreens.length
-            ? chapterScreens[screenIndex].html
-            : contentHtml,
-        }}
+        dangerouslySetInnerHTML={{ __html: contentHtml }}
       />
     );
   };
