@@ -8,6 +8,8 @@
 //   `data-tab-panel="key"` with the same key and hides the others. Tabs
 //   before the selected one get `data-tab-past`, for step-by-step groups
 //   (`data-tabs="steps"` or `"progress"`, styled by the learning page).
+//   A `data-tabs="hover"` group also selects on hover, starts with no tab
+//   selected and shows its `data-tab-panel=""` whenever none is.
 
 const select = (tabs, key) => {
   let past = true;
@@ -26,8 +28,11 @@ const select = (tabs, key) => {
   });
 };
 
-// Sets every tab group to its selected tab (first by default) and every
-// flip card to its front, with the roles assistive tech needs
+const isHoverGroup = (tabs) => tabs.getAttribute("data-tabs") === "hover";
+
+// Sets every tab group to its selected tab (first by default; none for a
+// hover group) and every flip card to its front, with the roles assistive
+// tech needs
 export const initChapterWidgets = (root) => {
   root.querySelectorAll("[data-tabs]").forEach((tabs) => {
     const own = Array.from(tabs.querySelectorAll("[data-tab]")).filter(
@@ -35,10 +40,9 @@ export const initChapterWidgets = (root) => {
     );
     own.forEach((tab) => tab.setAttribute("role", "tab"));
     const selected =
-      own.find((tab) => tab.getAttribute("aria-selected") === "true") || own[0];
-    if (selected) {
-      select(tabs, selected.getAttribute("data-tab"));
-    }
+      own.find((tab) => tab.getAttribute("aria-selected") === "true") ||
+      (isHoverGroup(tabs) ? null : own[0]);
+    select(tabs, selected ? selected.getAttribute("data-tab") : "");
   });
   root.querySelectorAll("[data-flip]").forEach((card) => {
     card.setAttribute("aria-pressed", "false");
@@ -69,5 +73,26 @@ export const handleChapterWidgetClick = (event, { goToScreen }) => {
   if (card) {
     const flipped = card.getAttribute("aria-pressed") !== "true";
     card.setAttribute("aria-pressed", String(flipped));
+  }
+};
+
+// Hover handler for the chapter content (mouseover and mouseout): a hover
+// tab group selects the tab under the pointer and returns to its default
+// panel when the pointer leaves the group's tabs
+export const handleChapterWidgetHover = (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  const tab = target?.closest("[data-tab]");
+  const tabs = tab?.closest("[data-tabs]");
+  if (!tabs || !isHoverGroup(tabs)) {
+    return;
+  }
+  if (event.type === "mouseover") {
+    select(tabs, tab.getAttribute("data-tab"));
+    return;
+  }
+  const next =
+    event.relatedTarget instanceof Element ? event.relatedTarget : null;
+  if (next?.closest("[data-tab]")?.closest("[data-tabs]") !== tabs) {
+    select(tabs, "");
   }
 };

@@ -1,5 +1,6 @@
 import {
   handleChapterWidgetClick,
+  handleChapterWidgetHover,
   initChapterWidgets,
 } from "../chapterWidgets";
 
@@ -113,6 +114,68 @@ describe("chapter widgets", () => {
       expect(root.querySelector('#inner [data-tab-panel="x"]').hidden).toBe(
         true
       );
+    });
+  });
+
+  describe("hover tabs", () => {
+    const hoverHtml = `
+      <div data-tabs="hover">
+        <div id="bar">
+          <button data-tab="diet"><span id="diet-label">Diet</span></button>
+          <button data-tab="house">Housing</button>
+        </div>
+        <div data-tab-panel="">Hover a part</div>
+        <div data-tab-panel="diet">Diet panel</div>
+        <div data-tab-panel="house">Housing panel</div>
+      </div>`;
+    const visible = (root) =>
+      Array.from(root.querySelectorAll("[data-tab-panel]"))
+        .filter((panel) => !panel.hidden)
+        .map((panel) => panel.textContent);
+    const hover = (type, target, relatedTarget = null) =>
+      handleChapterWidgetHover({ type, target, relatedTarget });
+
+    it("starts on the default panel with no tab selected", () => {
+      const root = mount(hoverHtml);
+      initChapterWidgets(root);
+
+      expect(visible(root)).toEqual(["Hover a part"]);
+      expect(root.querySelector('[aria-selected="true"]')).toBeNull();
+    });
+
+    it("selects on hover and returns to the default when leaving", () => {
+      const root = mount(hoverHtml);
+      initChapterWidgets(root);
+      const diet = root.querySelector("#diet-label");
+      const house = root.querySelector('[data-tab="house"]');
+
+      hover("mouseover", diet);
+      expect(visible(root)).toEqual(["Diet panel"]);
+      // Moving between parts keeps a part selected
+      hover("mouseout", diet, house);
+      expect(visible(root)).toEqual(["Diet panel"]);
+      hover("mouseover", house);
+      expect(visible(root)).toEqual(["Housing panel"]);
+      hover("mouseout", house, root.querySelector("#bar"));
+      expect(visible(root)).toEqual(["Hover a part"]);
+    });
+
+    it("selects on click for touch screens", () => {
+      const root = mount(hoverHtml);
+      initChapterWidgets(root);
+
+      click(root, '[data-tab="house"]');
+      expect(visible(root)).toEqual(["Housing panel"]);
+    });
+
+    it("leaves other tab groups alone on hover", () => {
+      const root = mount(tabsHtml);
+      initChapterWidgets(root);
+
+      hover("mouseover", root.querySelector('[data-tab="b"]'));
+      expect(root.querySelector('[data-tab-panel="a"]').hidden).toBe(false);
+      hover("mouseout", root.querySelector('[data-tab="a"]'));
+      expect(root.querySelector('[data-tab-panel="a"]').hidden).toBe(false);
     });
   });
 

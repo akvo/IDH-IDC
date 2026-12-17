@@ -339,6 +339,22 @@
       background: var(--li-accent-faint);
     }
 
+    // Hover group (e.g. the parts of a benchmark bar): each tab sets its own
+    // colours with --li-part-bg / -fg and --li-part-bg-on / -fg-on
+    [data-tabs="hover"] [data-tab] {
+      &,
+      &:hover {
+        border: 0;
+        background: var(--li-part-bg);
+        color: var(--li-part-fg);
+      }
+
+      &[aria-selected="true"] {
+        background: var(--li-part-bg-on);
+        color: var(--li-part-fg-on);
+      }
+    }
+
     // Numbered step tracker: circles on a line instead of bordered tabs
     [data-tabs="steps"] {
       [data-tab],

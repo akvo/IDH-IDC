@@ -31,6 +31,7 @@ import {
 } from "./utils";
 import {
   handleChapterWidgetClick,
+  handleChapterWidgetHover,
   initChapterWidgets,
 } from "./utils/chapterWidgets";
 import { routePath } from "../../components/route";
@@ -123,11 +124,16 @@ const ModuleLearningPage = () => {
   );
   const attachWidgets = useCallback(
     (element) => {
-      widgetRoot.current?.removeEventListener("click", handleWidgetClick);
+      const previous = widgetRoot.current;
+      previous?.removeEventListener("click", handleWidgetClick);
+      previous?.removeEventListener("mouseover", handleChapterWidgetHover);
+      previous?.removeEventListener("mouseout", handleChapterWidgetHover);
       widgetRoot.current = element;
       if (element) {
         initChapterWidgets(element);
         element.addEventListener("click", handleWidgetClick);
+        element.addEventListener("mouseover", handleChapterWidgetHover);
+        element.addEventListener("mouseout", handleChapterWidgetHover);
       }
     },
     [handleWidgetClick]
