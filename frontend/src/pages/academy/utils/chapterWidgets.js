@@ -2,7 +2,8 @@
 // Chapter HTML is sanitised, so it cannot carry scripts; it declares widgets
 // with data attributes instead and the learning page wires them up:
 //
-// - `data-go-screen="3"`: opens screen 3 of the chapter (1-based)
+// - `data-go-screen="3"`: opens screen 3 of the chapter (1-based); with
+//   `data-go-tab="key"` it also selects that tab on the screen
 // - `data-flip`: flips the card; its `data-flip-inner` child rotates
 // - `data-tabs`: a tab group; each `data-tab="key"` shows the
 //   `data-tab-panel="key"` with the same key and hides the others. Tabs
@@ -49,7 +50,20 @@ export const initChapterWidgets = (root) => {
   });
 };
 
+// Selects the tab with this key, if the content has one (a screen jump's
+// `data-go-tab`)
+export const selectChapterTab = (root, key) => {
+  const tab = Array.from(root.querySelectorAll("[data-tab]")).find(
+    (element) => element.getAttribute("data-tab") === key
+  );
+  const tabs = tab?.closest("[data-tabs]");
+  if (tabs) {
+    select(tabs, key);
+  }
+};
+
 // Click handler for the chapter content; `goToScreen` takes a 0-based index
+// and the key of a tab to select there, if any
 export const handleChapterWidgetClick = (event, { goToScreen }) => {
   const target = event.target instanceof Element ? event.target : null;
   if (!target) {
@@ -59,7 +73,7 @@ export const handleChapterWidgetClick = (event, { goToScreen }) => {
   if (jump) {
     const screen = Number(jump.getAttribute("data-go-screen"));
     if (Number.isInteger(screen) && screen > 0) {
-      goToScreen(screen - 1);
+      goToScreen(screen - 1, jump.getAttribute("data-go-tab"));
     }
     return;
   }

@@ -644,6 +644,25 @@ describe("ModuleLearningPage", () => {
       ).toHaveAttribute("aria-current", "step");
     });
 
+    it("opens the tab a screen jump asks for", async () => {
+      academyService.getChapter.mockResolvedValue({
+        id: 101,
+        content_html:
+          '<section data-screen-label="Intro"><button type="button" data-go-screen="2" data-go-tab="b">Go to B</button></section>' +
+          '<section data-screen-label="Options" data-tabs><button type="button" data-tab="a">A</button><button type="button" data-tab="b">B</button>' +
+          '<div data-tab-panel="a">Panel A</div><div data-tab-panel="b">Panel B</div></section>',
+      });
+      renderPage();
+
+      fireEvent.click(await screen.findByRole("button", { name: "Go to B" }));
+      expect(screen.getByRole("tab", { name: "B" })).toHaveAttribute(
+        "aria-selected",
+        "true"
+      );
+      expect(screen.getByText("Panel B")).toBeVisible();
+      expect(screen.getByText("Panel A")).not.toBeVisible();
+    });
+
     it("leaves out the white card for screens that draw their own", async () => {
       academyService.getChapter.mockResolvedValue({
         id: 101,

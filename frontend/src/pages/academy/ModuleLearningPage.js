@@ -33,6 +33,7 @@ import {
   handleChapterWidgetClick,
   handleChapterWidgetHover,
   initChapterWidgets,
+  selectChapterTab,
 } from "./utils/chapterWidgets";
 import { routePath } from "../../components/route";
 import { useWindowDimensions } from "../../hooks";
@@ -115,10 +116,15 @@ const ModuleLearningPage = () => {
   // screen as it appears.
   const goToScreenRef = useRef(() => {});
   const widgetRoot = useRef(null);
+  // Tab a screen jump asked for, selected once its screen mounts
+  const pendingTab = useRef(null);
   const handleWidgetClick = useCallback(
     (event) =>
       handleChapterWidgetClick(event, {
-        goToScreen: (index) => goToScreenRef.current(index),
+        goToScreen: (index, tab) => {
+          pendingTab.current = tab;
+          goToScreenRef.current(index);
+        },
       }),
     []
   );
@@ -131,6 +137,10 @@ const ModuleLearningPage = () => {
       widgetRoot.current = element;
       if (element) {
         initChapterWidgets(element);
+        if (pendingTab.current) {
+          selectChapterTab(element, pendingTab.current);
+          pendingTab.current = null;
+        }
         element.addEventListener("click", handleWidgetClick);
         element.addEventListener("mouseover", handleChapterWidgetHover);
         element.addEventListener("mouseout", handleChapterWidgetHover);

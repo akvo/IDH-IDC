@@ -2,6 +2,7 @@ import {
   handleChapterWidgetClick,
   handleChapterWidgetHover,
   initChapterWidgets,
+  selectChapterTab,
 } from "../chapterWidgets";
 
 const mount = (html) => {
@@ -201,7 +202,27 @@ describe("chapter widgets", () => {
         '<button data-go-screen="3"><span id="label">Question 2</span></button>'
       );
 
-      expect(click(root, "#label")).toHaveBeenCalledWith(2);
+      expect(click(root, "#label")).toHaveBeenCalledWith(2, null);
+    });
+
+    it("passes the tab to open with the screen", () => {
+      const root = mount(
+        '<button data-go-screen="4" data-go-tab="side1">Purchasing</button>'
+      );
+
+      expect(click(root, "button")).toHaveBeenCalledWith(3, "side1");
+    });
+
+    it("selects a tab by key", () => {
+      const root = mount(tabsHtml);
+      initChapterWidgets(root);
+
+      selectChapterTab(root, "b");
+      expect(root.querySelector('[data-tab-panel="b"]').hidden).toBe(false);
+      expect(root.querySelector('[data-tab-panel="a"]').hidden).toBe(true);
+      // Unknown keys leave the selection alone
+      selectChapterTab(root, "missing");
+      expect(root.querySelector('[data-tab-panel="b"]').hidden).toBe(false);
     });
 
     it.each(["0", "x", "1.5", ""])("ignores an invalid screen %p", (value) => {
