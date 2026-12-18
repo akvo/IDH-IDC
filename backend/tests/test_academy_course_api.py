@@ -203,7 +203,7 @@ class TestAcademyOverviewApi:
         assert metrics["total_modules"] == 6
         assert metrics["modules_completed_pct"] == 0
         assert metrics["chapters_completed"] == 0
-        assert metrics["total_chapters"] == 27
+        assert metrics["total_chapters"] == 20
         assert metrics["chapters_completed_pct"] == 0
 
         # Check modules overview list
@@ -308,7 +308,7 @@ class TestAcademyOverviewApi:
             )
             .all()
         )
-        assert len(chapters) == 27
+        assert len(chapters) == 20
 
         now = datetime.utcnow()
         for chap in chapters:
@@ -333,8 +333,8 @@ class TestAcademyOverviewApi:
         assert metrics["modules_completed"] == 6
         assert metrics["total_modules"] == 6
         assert metrics["modules_completed_pct"] == 100
-        assert metrics["chapters_completed"] == 27
-        assert metrics["total_chapters"] == 27
+        assert metrics["chapters_completed"] == 20
+        assert metrics["total_chapters"] == 20
         assert metrics["chapters_completed_pct"] == 100
 
         # All module statuses are "Completed"
