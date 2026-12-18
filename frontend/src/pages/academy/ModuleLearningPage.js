@@ -1,10 +1,19 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Button, ConfigProvider, Result, Skeleton, message } from "antd";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
-  DownloadOutlined,
-  HomeOutlined,
-  RightOutlined,
-} from "@ant-design/icons";
+  Button,
+  ConfigProvider,
+  Result,
+  Skeleton,
+  Tooltip,
+  message,
+} from "antd";
+import { DownloadOutlined } from "@ant-design/icons";
 import {
   Link,
   useNavigate,
@@ -18,12 +27,47 @@ import {
   CHAPTER_API_STATUS,
   PROGRESS_STATUS,
   sanitizeHtml,
+  splitChapterScreens,
 } from "./utils";
+import {
+  handleChapterWidgetClick,
+  initChapterWidgets,
+} from "./utils/chapterWidgets";
 import { routePath } from "../../components/route";
+import { useWindowDimensions } from "../../hooks";
 import "./ModuleLearningPage.scss";
 
-// Module learning page (Figma "learning module pages"), the Academy's chapter
-// reader. Each chapter of the module is one step; `?chapter=<id>` opens one.
+// Claude Design lays chapters out on a 1440 x 800 stage scaled to the
+// window. The global 80px header stays unscaled, so the stage here is the
+// remaining 1440 x 720, scaled by the same rule. Narrow windows get a fluid
+// layout instead, since the stage would shrink past reading size.
+const STAGE_WIDTH = 1440;
+const STAGE_HEIGHT = 720;
+const HEADER_HEIGHT = 80;
+const FLUID_BELOW_WIDTH = 1024;
+
+export const getStageScale = (width, height) =>
+  Math.min(width / STAGE_WIDTH, (height - HEADER_HEIGHT) / STAGE_HEIGHT);
+
+const HomeIcon = () => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 20 20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M3 9 10 3l7 6v8H3z" />
+    <path d="M7 14h6" />
+  </svg>
+);
+
+// Module learning page (Claude Design chapter pages), the Academy's chapter
+// reader. `?chapter=<id>` opens a chapter; a chapter made of screens
+// (see splitChapterScreens) shows one screen at a time.
 const ModuleLearningPage = () => {
   const { moduleId } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -37,10 +81,23 @@ const ModuleLearningPage = () => {
   const [content, setContent] = useState({ chapterId: null, html: null });
   const [contentError, setContentError] = useState(null);
   const [contentReloadKey, setContentReloadKey] = useState(0);
+  // Screen shown within the current chapter; any other chapter opens on its
+  // first screen
+  const [screenPosition, setScreenPosition] = useState({
+    chapterId: null,
+    index: 0,
+  });
+  const { windowInnerWidth, windowInnerHeight } = useWindowDimensions();
+  const isFluid = windowInnerWidth < FLUID_BELOW_WIDTH;
+  const stageScale = getStageScale(windowInnerWidth, windowInnerHeight);
   // Sanitised once per chapter, not on every footer/saving re-render
   const contentHtml = useMemo(
     () => (content.html ? sanitizeHtml(content.html) : ""),
     [content.html]
+  );
+  const screens = useMemo(
+    () => splitChapterScreens(contentHtml),
+    [contentHtml]
   );
   // Latest known status per chapter, updated by this page's own saves. The
   // progress API always writes the status it is sent, so recording a view
@@ -52,6 +109,29 @@ const ModuleLearningPage = () => {
   // Set on unmount so a save that finishes after the learner left does not
   // navigate them back or toast on another page
   const hasLeft = useRef(false);
+  // Chapter widgets (tabs, flip cards, screen jumps; see chapterWidgets).
+  // Each screen mounts its own content element, so the ref wires up every
+  // screen as it appears.
+  const goToScreenRef = useRef(() => {});
+  const widgetRoot = useRef(null);
+  const handleWidgetClick = useCallback(
+    (event) =>
+      handleChapterWidgetClick(event, {
+        goToScreen: (index) => goToScreenRef.current(index),
+      }),
+    []
+  );
+  const attachWidgets = useCallback(
+    (element) => {
+      widgetRoot.current?.removeEventListener("click", handleWidgetClick);
+      widgetRoot.current = element;
+      if (element) {
+        initChapterWidgets(element);
+        element.addEventListener("click", handleWidgetClick);
+      }
+    },
+    [handleWidgetClick]
+  );
 
   const chapters = module?.chapters || [];
   const chapterParam = searchParams.get("chapter");
@@ -143,9 +223,24 @@ const ModuleLearningPage = () => {
 
   const renderFrame = (content, footer = null) => (
     <ConfigProvider theme={ACADEMY_THEME}>
-      <div className="academy-learning" data-testid="academy-module-learning">
-        {content}
-        {footer}
+      <div
+        className={`academy-learning${
+          isFluid ? " academy-learning--fluid" : ""
+        }`}
+        data-testid="academy-module-learning"
+      >
+        <div
+          className="academy-learning-frame"
+          data-testid="academy-learning-frame"
+          style={
+            isFluid
+              ? null
+              : { transform: `translate(-50%, -50%) scale(${stageScale})` }
+          }
+        >
+          {content}
+          {footer}
+        </div>
         <AcademyChatbot modules={module ? [module] : null} />
       </div>
     </ConfigProvider>
@@ -194,8 +289,21 @@ const ModuleLearningPage = () => {
 
   const isFirstStep = stepIndex === 0;
   const isLastStep = stepIndex >= chapters.length - 1;
-  const moduleLabel = `Module ${module.order_index} · ${module.title}`;
+  const moduleLabel = `Module ${module.order_index}: ${module.title}`;
 
+  // Screens only count once this chapter's content is in
+  const chapterScreens = content.chapterId === chapterId ? screens : [];
+  const screenCount = Math.max(chapterScreens.length, 1);
+  const screenIndex = Math.min(
+    screenPosition.chapterId === chapterId ? screenPosition.index : 0,
+    screenCount - 1
+  );
+  const isFirstScreen = screenIndex === 0;
+  const isLastScreen = screenIndex === screenCount - 1;
+  const isEnd = isLastStep && isLastScreen;
+
+  const goToScreen = (index) => setScreenPosition({ chapterId, index });
+  goToScreenRef.current = goToScreen;
   const goToStep = (index) => setSearchParams({ chapter: chapters[index].id });
   const advance = () =>
     isLastStep ? backToOverview() : goToStep(stepIndex + 1);
@@ -228,6 +336,16 @@ const ModuleLearningPage = () => {
       });
   };
 
+  // "Next step" moves through the chapter's screens; on its last screen it
+  // completes the chapter. "Skip" jumps to the last screen, and from there
+  // moves on without completing.
+  const handleNext = () =>
+    isLastScreen ? handleNextStep() : goToScreen(screenIndex + 1);
+  const handleSkip = () =>
+    isLastScreen ? advance() : goToScreen(screenCount - 1);
+  const handlePrevious = () =>
+    isFirstScreen ? goToStep(stepIndex - 1) : goToScreen(screenIndex - 1);
+
   const renderContent = () => {
     if (contentError) {
       return (
@@ -256,9 +374,16 @@ const ModuleLearningPage = () => {
     }
     return (
       <div
+        key={`${chapter.id}-${screenIndex}`}
+        ref={attachWidgets}
         className="academy-learning-content"
+        data-testid="academy-chapter-content"
         // Sanitised: chapter content is authored HTML from the API
-        dangerouslySetInnerHTML={{ __html: contentHtml }}
+        dangerouslySetInnerHTML={{
+          __html: chapterScreens.length
+            ? chapterScreens[screenIndex].html
+            : contentHtml,
+        }}
       />
     );
   };
@@ -268,7 +393,7 @@ const ModuleLearningPage = () => {
       key: "home",
       node: (
         <Link to={routePath.academy.overview} aria-label="My overview">
-          <HomeOutlined />
+          <HomeIcon />
         </Link>
       ),
     },
@@ -281,7 +406,7 @@ const ModuleLearningPage = () => {
       key: "chapter",
       node: (
         <span className="academy-learning-crumb-current" aria-current="page">
-          {chapter.title}
+          {`Chapter ${chapter.chapter_number}: ${chapter.title}`}
         </span>
       ),
     },
@@ -294,10 +419,12 @@ const ModuleLearningPage = () => {
           {breadcrumb.map(({ key, node }, index) => (
             <li key={key}>
               {index > 0 && (
-                <RightOutlined
+                <span
                   className="academy-learning-crumb-separator"
                   aria-hidden="true"
-                />
+                >
+                  ›
+                </span>
               )}
               {node}
             </li>
@@ -335,18 +462,32 @@ const ModuleLearningPage = () => {
     );
   }
 
+  // Designed screens carry their own heading; the chapter title stays the
+  // page's h1 for assistive tech
+  const hasScreens = chapterScreens.length > 0;
+  const screenLabel = (index) => chapterScreens[index]?.label || chapter.title;
+
   return renderFrame(
     <>
       {topbar}
       <div className="academy-learning-stage">
         <article
-          className="academy-learning-card"
+          className={`academy-learning-card${
+            hasScreens ? " academy-learning-card--screen" : ""
+          }`}
           aria-labelledby="academy-learning-title"
         >
-          <span className="academy-learning-eyebrow">
-            Chapter {chapter.chapter_number}
-          </span>
-          <h1 id="academy-learning-title" className="academy-learning-title">
+          {!hasScreens && (
+            <span className="academy-learning-eyebrow">
+              Chapter {chapter.chapter_number}
+            </span>
+          )}
+          <h1
+            id="academy-learning-title"
+            className={
+              hasScreens ? "academy-learning-sr-only" : "academy-learning-title"
+            }
+          >
             {chapter.title}
           </h1>
           {renderContent()}
@@ -356,46 +497,54 @@ const ModuleLearningPage = () => {
     <footer className="academy-learning-footer">
       <div className="academy-learning-footer-start">
         <Button
-          className="academy-learning-outline"
-          disabled={saving}
-          onClick={() =>
-            isFirstStep ? backToOverview() : goToStep(stepIndex - 1)
-          }
+          className="academy-learning-previous"
+          disabled={saving || (isFirstStep && isFirstScreen)}
+          onClick={handlePrevious}
         >
-          {isFirstStep ? "Back to the overview" : "Previous"}
+          Previous
         </Button>
       </div>
-      <ol className="academy-learning-steps" aria-label="Chapters">
-        {chapters.map(({ id, title }, index) => (
-          <li key={id}>
-            <button
-              type="button"
-              disabled={saving}
-              className={`academy-learning-step${
-                index <= stepIndex ? " academy-learning-step--reached" : ""
-              }`}
-              aria-label={`Chapter ${index + 1} of ${
-                chapters.length
-              }: ${title}`}
-              aria-current={index === stepIndex ? "step" : null}
-              onClick={() => goToStep(index)}
-            />
+      <ol className="academy-learning-steps" aria-label="Screens">
+        {Array.from({ length: screenCount }, (_, index) => (
+          <li key={index}>
+            <Tooltip
+              title={`Slide ${index + 1} · ${screenLabel(index)}`}
+              overlayClassName="academy-learning-step-tooltip"
+            >
+              <button
+                type="button"
+                disabled={saving}
+                className={`academy-learning-step${
+                  index <= screenIndex ? " academy-learning-step--reached" : ""
+                }`}
+                aria-label={`Screen ${
+                  index + 1
+                } of ${screenCount}: ${screenLabel(index)}`}
+                aria-current={index === screenIndex ? "step" : null}
+                onClick={() => goToScreen(index)}
+              />
+            </Tooltip>
           </li>
         ))}
       </ol>
       <div className="academy-learning-footer-end">
-        {!isLastStep && (
+        {!isEnd && (
           <Button
             type="text"
             className="academy-learning-skip"
             disabled={saving}
-            onClick={advance}
+            onClick={handleSkip}
           >
             Skip
           </Button>
         )}
-        <Button type="primary" loading={saving} onClick={handleNextStep}>
-          {isLastStep ? "Finish module" : "Next step"}
+        <Button
+          type="primary"
+          className="academy-learning-next"
+          loading={saving}
+          onClick={handleNext}
+        >
+          {isEnd ? "Complete" : "Next step"}
         </Button>
       </div>
     </footer>
