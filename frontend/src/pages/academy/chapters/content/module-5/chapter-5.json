@@ -1585,7 +1585,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/tr/image91.png",
+                  "src": "/academy-content/tr/image91.webp",
                   "alt": "Technical Guidance excerpt. C. Track Effectiveness. Guidance Point C1: Track performance and effectiveness through meaningful KPIs. C1.1 Track and verify the effectiveness of your business’ actions to address living income, by setting outcome-oriented, time-bound, and measurable targets and metrics. Focus on tracking the behaviours and practices at your own business and that of partners that can drive better living income outcomes. C1.2 Integrate feedback from internal and external sources, including affected stakeholders, into the living income approach to learn and improve.",
                   "layout": {
                     "maxWidth": "100%",
@@ -1613,7 +1613,7 @@
       "children": [
         {
           "type": "image",
-          "src": "/academy-content/tr/image92.jpeg",
+          "src": "/academy-content/tr/image92.webp",
           "alt": "Rows of coffee plants along a red earth path at sunset",
           "radius": 20,
           "layout": {

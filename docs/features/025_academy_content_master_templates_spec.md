@@ -1,4 +1,4 @@
-# [LIACD-BE02] Academy Curriculum HTML & Glossary Master Templates — Feature Specification
+# [LIACD-BE02] Academy Curriculum & Glossary Master Templates — Feature Specification
 
 > **GitHub Issue**: Linked to Epic [#843](https://github.com/akvo/IDH-IDC/issues/843) (`[EPIC] - LI Academy` / `BE-02`), [#850](https://github.com/akvo/IDH-IDC/issues/850) (`[LIACD-006] Technical Resources & Glossary`), and [#907](https://github.com/akvo/IDH-IDC/issues/907) (`[LIACD-014] Academy resources page input`)  
 > **Target Branch**: `feature/843-academy-content-master-templates`  
@@ -36,11 +36,11 @@ The final course material is designed chapter pages (Claude Design): 20 chapters
 ## 1. Overview & 5W1H Requirements Discovery
 
 ### Purpose & Key Principle
-Complete and modernize **`BE-02`** from `docs/features/001_living_income_academy_spec.md` so IDH content editors can deliver and update final **Living Income Academy Course Material (HTML)** and **Glossary Definitions** without touching Python code, juggling relational database IDs (`tag_id`, `module_id`, `chapter_id`), or wiping active learners' course progress (`academy_user_chapter_progress`).
+Complete and modernize **`BE-02`** from `docs/features/001_living_income_academy_spec.md` so IDH content editors can update **Living Income Academy curriculum metadata** (titles, reading times, tags, intros) and **Glossary Definitions** without touching Python code, juggling relational database IDs (`tag_id`, `module_id`, `chapter_id`), or wiping active learners' course progress (`academy_user_chapter_progress`).
 
 ### 5W1H Analysis
 - **Who**:
-  - *IDH Curriculum Authors & Knowledge Managers*: Filling out the course metadata sheet, dropping per-chapter `.html` files into a clean folder, and maintaining glossary definitions independently.
+  - *IDH Curriculum Authors & Knowledge Managers*: Filling out the course metadata sheet and maintaining glossary definitions independently (designed lesson screens are frontend chapter JSON, section 0).
   - *Developers / DevOps*: Running deterministic, non-destructive seed commands (`--curriculum-only`, `--glossary-only`, `--resources-only`, or full `seeder.academy`).
   - *Active Academy Learners*: Retaining 100% of their completed/in-progress chapter records (`academy_user_chapter_progress`) across content updates.
 - **What**:
@@ -138,7 +138,7 @@ sequenceDiagram
 | `chapter_tags` | No | Semicolon-separated tag names | `Income measurement` | Split on `;`, trimmed, upserted into `academy_tag`, and linked via `academy_tag_relation(chapter_id=...)`. |
 | `intro` | Yes | Plain text | `Before building a strategy, it helps to understand...` | Stored HTML-escaped as `content_html` (`<h2>title</h2><p>intro</p>`), the fallback shown when a chapter has no designed screens. |
 
-Tag names must match the 10 catalog tags (e.g. `Climate & resilience`); unknown names, a missing `module_title` or a non-numeric number column fail the seed with the CSV line number.
+Tag names must match the 10 catalog tags (e.g. `Climate & resilience`). Unknown tag names, a missing `module_title` or `chapter_title`, a number column that is not a whole number of 1 or more, and a repeated `(module_number, chapter_number)` fail the seed with the CSV line number. Files re-saved from Excel (UTF-8 with BOM) are read as-is.
 
 #### B. Designed chapter screens
 - Ship with the frontend as `frontend/src/pages/academy/chapters/content/module-{X}/chapter-{Y}.json` (section 0); no HTML lesson files on the backend.
@@ -191,7 +191,7 @@ Tag names must match the 10 catalog tags (e.g. `Climate & resilience`); unknown 
 ### User Acceptance Criteria (UAC)
 - [x] **UAC-1.1**: IDH / content managers have a single unified `academy_curriculum.csv` to update Modules, Chapters, reading times, Tags and intros without managing relational IDs (#931).
 - [ ] **UAC-1.2**: IDH / content managers have a standalone `academy_glossary.csv` decoupled from course curriculum.
-- [ ] **UAC-1.3**: Updating chapter HTML, titles, tags, or glossary entries and re-running `python -m seeder.academy` preserves 100% of existing learners' `academy_user_chapter_progress` completion records.
+- [ ] **UAC-1.3**: Updating chapter titles, reading times, tags, intros or glossary entries and re-running `python -m seeder.academy` preserves 100% of existing learners' `academy_user_chapter_progress` completion records.
 
 ### Technical Acceptance Criteria (TAC)
 - [ ] **TAC-1.1**: `academy_curriculum.csv` (20 rows, done in #931) and `academy_glossary.csv` (13 rows) exist under `backend/source/master/` and match current curriculum counts (`6` modules, `20` chapters, `10` tags, `32` tag relations, `13` glossary terms).
@@ -229,7 +229,7 @@ All commands must be executed inside Docker via `./dc.sh exec`:
 | Task ID | Component & Description | Vibe Coding (Dev) | Automated Testing | QA & Review | Total Est. Time | Priority |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | **T-001** | **Master Templates Generation**: Export `academy_curriculum.csv` (done in #931) and standalone `academy_glossary.csv` in `backend/source/master/` | 25m | 10m | 10m | **45m (0.75h)** | Must Have |
-| **T-002** | **Normalizer & Non-Destructive Upsert Seeder**: Refactor `backend/seeder/academy.py` to split `academy_curriculum.csv`, load external `.html` with path-traversal guard, upsert without wiping `academy_user_chapter_progress`, and add `--curriculum-only` / `--glossary-only` / `--reset-progress` CLI flags | 35m | 30m | 15m | **80m (1.33h)** | Must Have |
+| **T-002** | **Normalizer & Non-Destructive Upsert Seeder**: Refactor `backend/seeder/academy.py` to upsert `academy_curriculum.csv` rows (CSV loader done in #931) without wiping `academy_user_chapter_progress`, and add `--curriculum-only` / `--glossary-only` / `--reset-progress` CLI flags | 35m | 30m | 15m | **80m (1.33h)** | Must Have |
 | **Total** | **End-to-End Delivery** | **60m** | **40m** | **25m** | **125m (~2.1h)** | — |
 
 ---
@@ -238,4 +238,4 @@ All commands must be executed inside Docker via `./dc.sh exec`:
 - [ ] TDD Red-Green-Refactor followed
 - [ ] Backend `pytest` & `flake8` clean
 - [ ] Feature spec in `docs/features/025_academy_content_master_templates_spec.md` and `task.md` synced
-- [ ] Security audit verified (path traversal blocked; inputs validated)
+- [ ] Security audit verified (CSV inputs validated; chapter renderer allowlists tags, SVG attributes and URLs)

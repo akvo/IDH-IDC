@@ -206,7 +206,7 @@
           "children": [
             {
               "type": "image",
-              "src": "/academy-content/m5/idh-influence-farmer-income.png",
+              "src": "/academy-content/m5/idh-influence-farmer-income.webp",
               "alt": "IDH graphic in two columns. Left, what companies think they can do to influence farmer income: deliver services to increase yield, and deliver services to improve quality. Right, what they actually can do to influence farmer income: commit to transparency and data sharing; invest in traceability across entire supply base; improve procurement practices (establish contracts, increase prices, shorten payment terms, etc.); ensure price increases, cash transfers and other payments are retained at farmgate; build demand and engage consumers and brands; invest in services for yield and quality improvement with attention to cost of production; support inclusive land formalization and management; support on and off-farm income diversification; proactively partner within and outside your supply chain, with government, and civil society; build targeted strategies for different farmer segments; apply a gender-lens to income strategies to optimize outcomes for the entire household.",
               "layout": {
                 "position": "absolute",

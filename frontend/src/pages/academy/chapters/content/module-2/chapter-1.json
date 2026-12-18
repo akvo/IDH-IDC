@@ -5276,7 +5276,7 @@
           "children": [
             {
               "type": "image",
-              "src": "/academy-content/prioritization-matrix-leverage.png",
+              "src": "/academy-content/prioritization-matrix-leverage.webp",
               "alt": "Matrix plotting crop and origin pairs by instance and severity of poverty (low to high) against importance to the company (low to high). Colours show whether the origin has no living income risk, enough risk to address for due diligence, or enough risk and materiality for an in-depth, place-based living income program. Stars mark where the company has high leverage to act: cashew Tanzania, coffee Ethiopia and palm oil Indonesia.",
               "radius": 16,
               "layout": {
@@ -5316,7 +5316,7 @@
           "children": [
             {
               "type": "image",
-              "src": "/academy-content/lg-fil.png",
+              "src": "/academy-content/lg-fil.webp",
               "alt": "Figure 4: High-level analysis of potential poverty-commodity hotspots based on poverty-first and commodity-first lens",
               "layout": {
                 "maxWidth": "100%",

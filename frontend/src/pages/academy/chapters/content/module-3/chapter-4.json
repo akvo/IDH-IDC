@@ -1173,7 +1173,7 @@
                   "children": [
                     {
                       "type": "image",
-                      "src": "/academy-content/src-licop.png",
+                      "src": "/academy-content/src-licop.webp",
                       "alt": "The Living Income Community of Practice",
                       "layout": {
                         "maxWidth": "100%",
@@ -1235,7 +1235,7 @@
                   "children": [
                     {
                       "type": "image",
-                      "src": "/academy-content/src-glwc.png",
+                      "src": "/academy-content/src-glwc.webp",
                       "alt": "Global Living Wage Coalition",
                       "layout": {
                         "maxWidth": "100%",
@@ -1365,7 +1365,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/bm-anker-types.png",
+                  "src": "/academy-content/bm-anker-types.webp",
                   "alt": "Comparison of Anker Benchmark Studies, Anker Sub-National Benchmark Studies and Anker Reference Values",
                   "layout": {
                     "width": "100%",
@@ -1662,7 +1662,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/reference-values-chart.png",
+                  "src": "/academy-content/reference-values-chart.webp",
                   "alt": "Reference values by geographic level and type of estimate, from poverty lines to living income estimates",
                   "layout": {
                     "width": "100%",
@@ -3181,7 +3181,7 @@
           "children": [
             {
               "type": "image",
-              "src": "/academy-content/ba/lw-li-similarities.png",
+              "src": "/academy-content/ba/lw-li-similarities.webp",
               "alt": "Both benchmarks are built on the cost of a decent standard of living for a family in a specific time and place",
               "layout": {
                 "maxWidth": "100%",
@@ -3957,7 +3957,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/mm/study-template.png",
+                  "src": "/academy-content/mm/study-template.webp",
                   "alt": "Preview of the LICOP Study Template for Alignment, a table of study parameters to fill in",
                   "layout": {
                     "maxWidth": "100%",

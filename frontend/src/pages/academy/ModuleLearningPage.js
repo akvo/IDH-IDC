@@ -74,11 +74,13 @@ const ModuleLearningPage = () => {
   const [contentError, setContentError] = useState(null);
   const [contentReloadKey, setContentReloadKey] = useState(0);
   // Screen shown within the current chapter (and the tab a screen jump
-  // asked for); any other chapter opens on its first screen
+  // asked for); any other chapter opens on its first screen. `visit` counts
+  // moves so a jump to the screen already shown still reopens it.
   const [screenPosition, setScreenPosition] = useState({
     chapterId: null,
     index: 0,
     tab: null,
+    visit: 0,
   });
   const { windowInnerWidth, windowInnerHeight } = useWindowDimensions();
   const isFluid = windowInnerWidth < FLUID_BELOW_WIDTH;
@@ -289,16 +291,24 @@ const ModuleLearningPage = () => {
       }))
     : [];
   const screenCount = Math.max(chapterScreens.length, 1);
-  const screenIndex = Math.min(
-    screenPosition.chapterId === chapterId ? screenPosition.index : 0,
-    screenCount - 1
+  const screenIndex = Math.max(
+    0,
+    Math.min(
+      screenPosition.chapterId === chapterId ? screenPosition.index : 0,
+      screenCount - 1
+    )
   );
   const isFirstScreen = screenIndex === 0;
   const isLastScreen = screenIndex === screenCount - 1;
   const isEnd = isLastStep && isLastScreen;
 
   const goToScreen = (index, tab = null) =>
-    setScreenPosition({ chapterId, index, tab });
+    setScreenPosition(({ visit }) => ({
+      chapterId,
+      index,
+      tab,
+      visit: visit + 1,
+    }));
   const goToStep = (index) => setSearchParams({ chapter: chapters[index].id });
   const advance = () =>
     isLastStep ? backToOverview() : goToStep(stepIndex + 1);
@@ -354,7 +364,7 @@ const ModuleLearningPage = () => {
           }}
         >
           <ChapterScreen
-            key={`${chapter.id}-${screenIndex}`}
+            key={`${chapter.id}-${screenIndex}-${screenPosition.visit}`}
             screen={designedData.screens[screenIndex]}
           />
         </ChapterNavigation.Provider>

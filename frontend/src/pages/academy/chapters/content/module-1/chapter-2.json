@@ -623,7 +623,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/wlm/image121.jpeg",
+                  "src": "/academy-content/wlm/image121.webp",
                   "alt": "The Living Income Story",
                   "layout": {
                     "maxWidth": "100%",
@@ -1535,7 +1535,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/wlm/image124.png",
+                  "src": "/academy-content/wlm/image124.webp",
                   "alt": "Living income, a milestone towards a prosperous income",
                   "layout": {
                     "maxWidth": "100%",
@@ -1674,7 +1674,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/wlm/image130.png",
+                  "src": "/academy-content/wlm/image130.webp",
                   "alt": "Income ladder for rural Nakhon Phanom, Thailand",
                   "layout": {
                     "maxWidth": "100%",

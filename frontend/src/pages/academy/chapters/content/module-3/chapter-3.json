@@ -6455,7 +6455,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/mm/income-components.png",
+                  "src": "/academy-content/mm/income-components.webp",
                   "alt": "Actual income built up from produce consumed at home, other on-farm income, focus crop income, off-farm income and other sources of income",
                   "layout": {
                     "maxWidth": "100%",
@@ -7680,7 +7680,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/src-licop.png",
+                  "src": "/academy-content/src-licop.webp",
                   "alt": "The Living Income Community of Practice",
                   "layout": {
                     "maxWidth": "100%",
@@ -8434,7 +8434,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/mm/licop-indicators.png",
+                  "src": "/academy-content/mm/licop-indicators.webp",
                   "alt": "LICOP key indicators table: indicators and definitions for focus crop net income and its sub-indicators, household labour days, net other on-farm income, value of food produced at home, off-farm income, other sources of income, net household income and focus crop dependency",
                   "layout": {
                     "position": "absolute",
@@ -8503,7 +8503,7 @@
           "children": [
             {
               "type": "image",
-              "src": "/academy-content/mm/licop-indicators-full.png",
+              "src": "/academy-content/mm/licop-indicators-full.webp",
               "alt": "LICOP key indicators table with indicator, definition and metrics or calculation for focus crop net income and its sub-indicators, household labour days, net other on-farm income, value of food produced at home, off-farm income, other sources of income, net household income and focus crop dependency",
               "layout": {
                 "position": "absolute",
@@ -9656,7 +9656,7 @@
                       "children": [
                         {
                           "type": "image",
-                          "src": "/academy-content/mm/img-tool.png",
+                          "src": "/academy-content/mm/img-tool.webp",
                           "alt": "Screenshot of the IDH Income Measurement Guidance Tool on a tablet",
                           "layout": {
                             "position": "absolute",
@@ -9675,7 +9675,7 @@
                       "children": [
                         {
                           "type": "image",
-                          "src": "/academy-content/mm/chis.png",
+                          "src": "/academy-content/mm/chis.webp",
                           "alt": "Cocoa pods on a tree",
                           "layout": {
                             "position": "absolute",
@@ -9694,7 +9694,7 @@
                       "children": [
                         {
                           "type": "image",
-                          "src": "/academy-content/mm/diasca.png",
+                          "src": "/academy-content/mm/diasca.webp",
                           "alt": "Cover of Farmer Actual & Living Income Indicator and Methods Guidance, 2nd edition",
                           "layout": {
                             "position": "absolute",

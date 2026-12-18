@@ -1480,7 +1480,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/mm/household.png",
+                  "src": "/academy-content/mm/household.webp",
                   "alt": "Icon of a family with a house and stacked coins",
                   "layout": {
                     "maxWidth": "100%",
@@ -2484,7 +2484,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/mm/income-components.png",
+                  "src": "/academy-content/mm/income-components.webp",
                   "alt": "Actual income is made up of net farm income, net off-farm income and other income. These break down into produce consumed at home, other on-farm income, focus crop income, net off-farm income and other sources of income.",
                   "layout": {
                     "position": "absolute",

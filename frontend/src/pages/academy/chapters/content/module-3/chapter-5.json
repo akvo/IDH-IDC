@@ -901,7 +901,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/an/gap-concept.png",
+                  "src": "/academy-content/an/gap-concept.webp",
                   "alt": "Living income benchmark compared with actual income; the difference is the income gap",
                   "layout": {
                     "maxWidth": "100%",
@@ -2100,7 +2100,7 @@
                   "children": [
                     {
                       "type": "image",
-                      "src": "/academy-content/an/baseline-endline-histogram.png",
+                      "src": "/academy-content/an/baseline-endline-histogram.webp",
                       "alt": "Histogram of household incomes at baseline and endline against the living income benchmark",
                       "layout": {
                         "height": "100%",
@@ -2170,7 +2170,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/an/baseline-endline-summary.png",
+                  "src": "/academy-content/an/baseline-endline-summary.webp",
                   "alt": "Baseline to endline: 19 percentage point increase in percent of benchmark achieved by median farmer; 5 percentage point increase in percent of farmers over the benchmark",
                   "radius": 8,
                   "layout": {
@@ -5172,7 +5172,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/an/distribution-all.png",
+                  "src": "/academy-content/an/distribution-all.webp",
                   "alt": "Income distribution for all households: 83.4% below the benchmark",
                   "layout": {
                     "maxWidth": "100%",
@@ -5196,7 +5196,7 @@
               "children": [
                 {
                   "type": "image",
-                  "src": "/academy-content/an/distribution-segments.png",
+                  "src": "/academy-content/an/distribution-segments.webp",
                   "alt": "Income distribution by farmer segment with share below each segment's benchmark",
                   "layout": {
                     "maxWidth": "100%",

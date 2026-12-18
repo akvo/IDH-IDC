@@ -676,6 +676,7 @@ describe("ModuleLearningPage", () => {
             children: [
               tab("a", "Option A"),
               tab("b", "Option B"),
+              { type: "jump", screen: 2, tab: "b", text: "Show B here" },
               panel("a", "Panel A"),
               panel("b", "Panel B"),
             ],
@@ -706,6 +707,12 @@ describe("ModuleLearningPage", () => {
       fireEvent.click(screen.getByRole("button", { name: "Previous" }));
       fireEvent.click(screen.getByRole("button", { name: "Next step" }));
       expect(screen.getByRole("tab", { name: "Option A" })).toHaveAttribute(
+        "aria-selected",
+        "true"
+      );
+      // ...and a jump to the screen already shown still opens its tab
+      fireEvent.click(screen.getByRole("button", { name: "Show B here" }));
+      expect(screen.getByRole("tab", { name: "Option B" })).toHaveAttribute(
         "aria-selected",
         "true"
       );

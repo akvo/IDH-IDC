@@ -340,21 +340,35 @@ def load_curriculum(
 
     def number(row, column, line):
         try:
-            return int(row[column])
+            value = int(row[column])
         except ValueError:
             raise ValueError(
                 f"{column} must be a number on CSV line {line}"
             ) from None
+        if value < 1:
+            raise ValueError(f"{column} must be 1 or more on CSV line {line}")
+        return value
 
-    with open(file_path, newline="", encoding="utf-8") as f:
+    # utf-8-sig also reads files re-saved from Excel, which add a BOM
+    with open(file_path, newline="", encoding="utf-8-sig") as f:
         rows = [
             ({k: (v or "").strip() for k, v in row.items()}, line)
             for line, row in enumerate(csv.DictReader(f), start=2)
         ]
 
     by_module: Dict[int, Dict[str, Any]] = {}
+    seen = set()
     for row, line in rows:
         module_id = number(row, "module_number", line)
+        chapter_number = number(row, "chapter_number", line)
+        if (module_id, chapter_number) in seen:
+            raise ValueError(
+                f"module {module_id} chapter {chapter_number} is listed "
+                f"twice (CSV line {line})"
+            )
+        seen.add((module_id, chapter_number))
+        if not row["chapter_title"]:
+            raise ValueError(f"chapter_title is empty on CSV line {line}")
         module = by_module.setdefault(
             module_id, {"id": module_id, "line": line, "chapters": []}
         )

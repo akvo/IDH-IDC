@@ -1,17 +1,26 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import ChapterScreen from "../ChapterScreen";
 import { ChapterNavigation } from "../ChapterNavigation";
 import { hasChapterContent, loadChapterContent } from "..";
 
+const Location = () => {
+  const { pathname, search } = useLocation();
+  return <output data-testid="location">{pathname + search}</output>;
+};
+
 const renderScreen = (content, navigation = {}) => {
   const goToScreen = jest.fn();
   const result = render(
-    <ChapterNavigation.Provider
-      value={{ goToScreen, initialTab: null, ...navigation }}
-    >
-      <ChapterScreen screen={{ label: "Screen", ...content }} />
-    </ChapterNavigation.Provider>
+    <MemoryRouter initialEntries={["/academy/modules/1"]}>
+      <ChapterNavigation.Provider
+        value={{ goToScreen, initialTab: null, ...navigation }}
+      >
+        <ChapterScreen screen={{ label: "Screen", ...content }} />
+      </ChapterNavigation.Provider>
+      <Location />
+    </MemoryRouter>
   );
   return { goToScreen, ...result };
 };
@@ -73,6 +82,7 @@ describe("ChapterScreen", () => {
     renderScreen({
       children: [
         { type: "image", src: "/academy-content/icons/a.png", alt: "Chart" },
+        { type: "image", src: "javascript:alert(1)", alt: "Unsafe image" },
         {
           type: "svg",
           as: "svg",
@@ -86,6 +96,11 @@ describe("ChapterScreen", () => {
           external: true,
           text: "Outer",
         },
+        {
+          type: "link",
+          href: "mailto:livingincome@isealalliance.org",
+          text: "Mail",
+        },
         { type: "link", href: "javascript:alert(1)", text: "Unsafe" },
       ],
     });
@@ -94,9 +109,14 @@ describe("ChapterScreen", () => {
       "src",
       "/academy-content/icons/a.png"
     );
+    expect(screen.queryByRole("img", { name: "Unsafe image" })).toBeNull();
     expect(document.querySelector("svg path")).toHaveAttribute("d", "M0 0h1");
-    expect(screen.getByRole("link", { name: "Inner" })).not.toHaveAttribute(
-      "target"
+    const inner = screen.getByRole("link", { name: "Inner" });
+    expect(inner).toHaveAttribute("href", "/academy/modules/3?chapter=4");
+    expect(inner).not.toHaveAttribute("target");
+    expect(screen.getByRole("link", { name: "Mail" })).toHaveAttribute(
+      "href",
+      "mailto:livingincome@isealalliance.org"
     );
     const outer = screen.getByRole("link", { name: "Outer" });
     expect(outer).toHaveAttribute("target", "_blank");
@@ -211,6 +231,35 @@ describe("ChapterScreen", () => {
     expect(goToScreen).toHaveBeenLastCalledWith(3, "side1");
   });
 
+  it("follows Academy links in the app without reloading", () => {
+    renderScreen({
+      children: [
+        { type: "link", href: "/academy/modules/3?chapter=4", text: "Inner" },
+      ],
+    });
+
+    fireEvent.click(screen.getByRole("link", { name: "Inner" }));
+    // The router took the click; a plain <a> would leave it unchanged
+    expect(screen.getByTestId("location")).toHaveTextContent(
+      "/academy/modules/3?chapter=4"
+    );
+  });
+
+  it.each([
+    ["tags", { type: "box", as: "script", text: "x" }, 'tag "script"'],
+    ["tab groups", { type: "tabs", as: "iframe" }, 'tag "iframe"'],
+    ["svg tags", { type: "svg", as: "foreignObject" }, 'tag "foreignObject"'],
+    [
+      "svg attributes",
+      { type: "svg", as: "path", attrs: { onLoad: "alert(1)" } },
+      'attribute "onLoad"',
+    ],
+  ])("refuses unsupported %s", (_, node, message) => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    expect(() => renderScreen({ children: [node] })).toThrow(message);
+    console.error.mockRestore();
+  });
+
   it("refuses unknown node types", () => {
     jest.spyOn(console, "error").mockImplementation(() => {});
     expect(() => renderScreen({ children: [{ type: "video" }] })).toThrow(
@@ -244,7 +293,11 @@ describe("designed chapters", () => {
       const chapter = await loadChapterContent(moduleNumber, chapterNumber);
       expect(chapter.screens.length).toBeGreaterThan(0);
       chapter.screens.forEach((content) => {
-        const { unmount } = render(<ChapterScreen screen={content} />);
+        const { unmount } = render(
+          <MemoryRouter>
+            <ChapterScreen screen={content} />
+          </MemoryRouter>
+        );
         expect(
           screen.getByRole("region", { name: content.label })
         ).toBeInTheDocument();

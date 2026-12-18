@@ -319,6 +319,14 @@ class TestAcademySeederFallbackAndStandalone:
                 'module 1 has two module_title values',
             ),
             ("1,Basics,,,,1,One,,,Intro\n", "estimated_minutes"),
+            ("0,Basics,,,,1,One,4,,Intro\n", "module_number must be 1 or more"),
+            ("1,Basics,,,,0,One,4,,Intro\n", "chapter_number must be 1 or more"),
+            ("1,Basics,,,,1,One,0,,Intro\n", "estimated_minutes must be 1 or"),
+            ("1,Basics,,,,1, ,4,,Intro\n", "chapter_title is empty on CSV line 2"),
+            (
+                "1,Basics,,,,1,One,4,,Intro\n1,,,,,1,Two,4,,Intro\n",
+                "module 1 chapter 1 is listed twice",
+            ),
         ],
     )
     def test_load_curriculum_rejects_bad_rows(self, tmp_path, rows, message):
@@ -327,6 +335,19 @@ class TestAcademySeederFallbackAndStandalone:
 
         with pytest.raises(ValueError, match=message):
             load_curriculum(str(csv_file))
+
+    def test_load_curriculum_reads_excel_utf8_bom(self, tmp_path):
+        """A CSV re-saved from Excel starts with a UTF-8 BOM."""
+        csv_file = tmp_path / "curriculum.csv"
+        csv_file.write_text(
+            CURRICULUM_HEADER + "1,Basics,,,,1,One,4,,Intro\n",
+            encoding="utf-8-sig",
+        )
+
+        modules, chapters, _ = load_curriculum(str(csv_file))
+
+        assert modules[0]["title"] == "Basics"
+        assert chapters[0]["title"] == "One"
 
     def test_load_csv_when_missing(self):
         """load_csv must return None when file does not exist."""
