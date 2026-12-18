@@ -1,0 +1,259 @@
+@import "../styles/tokens";
+@import "./chapter-tokens";
+
+// Chapter screens (Claude Design chapter pages) inside the learning page's
+// 1032 x 550 card. Scoped under #root .academy-learning to outrank the
+// global `#root h2 / p / span` rules.
+#root .academy-learning .chapter-screen {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  color: map-get($ct-colors, "heading");
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    text-wrap: pretty;
+  }
+
+  // Sizes come from tokens; text without one inherits its parent's
+  p,
+  span,
+  a,
+  li,
+  strong,
+  em,
+  th,
+  td {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  :is(h1, h2, h3, h4) {
+    margin: 0;
+    font-weight: 800 !important;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  a {
+    color: map-get($ct-colors, "link");
+  }
+
+  // Clipped boxes scroll when the text runs longer than the design's font,
+  // without a scrollbar cutting into rounded corners
+  [style*="overflow: hidden"],
+  [style*="overflow: auto"] {
+    overflow-y: auto !important;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  // Token classes (see tokens.js)
+  @each $name, $value in $ct-colors {
+    .ct-color-#{$name} {
+      color: $value;
+    }
+  }
+
+  @each $name, $value in $ct-surfaces {
+    .ct-bg-#{$name} {
+      background: $value;
+    }
+  }
+
+  @each $name, $value in $ct-borders {
+    .ct-b-#{$name} {
+      border: $value;
+    }
+
+    .ct-bt-#{$name} {
+      border-top: $value;
+    }
+
+    .ct-bb-#{$name} {
+      border-bottom: $value;
+    }
+  }
+
+  @each $name, $value in $ct-radii {
+    .ct-r-#{$name} {
+      border-radius: $value;
+    }
+  }
+
+  @each $name, $value in $ct-sizes {
+    .ct-fs-#{$name} {
+      font-size: $value;
+    }
+  }
+
+  @each $name, $value in $ct-weights {
+    .ct-fw-#{$name} {
+      font-weight: $value;
+    }
+  }
+
+  @each $name, $value in $ct-lines {
+    .ct-lh-#{$name} {
+      line-height: $value;
+    }
+  }
+
+  @each $name, $value in $ct-tracking {
+    .ct-ls-#{$name} {
+      letter-spacing: $value;
+    }
+  }
+
+  @each $align in (left, center, right) {
+    .ct-ta-#{$align} {
+      text-align: $align;
+    }
+  }
+
+  // Tabs: a group sets --li-accent* to recolour them
+  .chapter-tabs {
+    --li-accent: #{map-get($ct-colors, "accent")};
+    --li-accent-soft: #{map-get($ct-surfaces, "accentSoft")};
+    --li-accent-faint: #{map-get($ct-surfaces, "accentFaint")};
+    --li-accent-ink: #{map-get($ct-colors, "accentInk")};
+  }
+
+  .chapter-tab {
+    border: 1px solid map-get($ct-surfaces, "line");
+    background: #ffffff;
+    color: map-get($ct-colors, "subtle");
+
+    &:hover {
+      border-color: var(--li-accent);
+    }
+
+    &[aria-selected="true"] {
+      border-color: var(--li-accent);
+      background: var(--li-accent-soft);
+      color: map-get($ct-colors, "heading");
+    }
+  }
+
+  .chapter-tab__number {
+    background: var(--li-accent-faint);
+    color: var(--li-accent-ink);
+  }
+
+  .chapter-tab[aria-selected="true"] .chapter-tab__number {
+    background: var(--li-accent);
+    color: map-get($ct-colors, "heading");
+  }
+
+  // Steps not reached yet stay blank; reached ones keep a light fill
+  .chapter-tabs--progress {
+    .chapter-tab__number {
+      background: #ffffff;
+    }
+
+    .chapter-tab--past .chapter-tab__number {
+      background: var(--li-accent-faint);
+    }
+  }
+
+  // Numbered step tracker: circles on a line instead of bordered tabs
+  .chapter-tabs--steps {
+    .chapter-tab,
+    .chapter-tab:hover,
+    .chapter-tab[aria-selected="true"] {
+      border: 0;
+      background: none;
+      color: map-get($ct-colors, "muted");
+    }
+
+    .chapter-tab[aria-selected="true"] {
+      color: map-get($ct-colors, "heading");
+    }
+
+    .chapter-tab__number {
+      border: 2px solid map-get($ct-colors, "accentLine");
+      background: #ffffff;
+    }
+
+    .chapter-tab--past .chapter-tab__number {
+      border-color: var(--li-accent);
+      background: var(--li-accent-faint);
+    }
+
+    .chapter-tab[aria-selected="true"] .chapter-tab__number {
+      border-color: var(--li-accent);
+      background: var(--li-accent);
+    }
+  }
+
+  // Hover group (e.g. a benchmark bar): each tab sets its own colours with
+  // --li-part-bg / -fg and --li-part-bg-on / -fg-on
+  .chapter-tabs--hover .chapter-tab {
+    &,
+    &:hover {
+      border: 0;
+      background: var(--li-part-bg);
+      color: var(--li-part-fg);
+    }
+
+    &[aria-selected="true"] {
+      background: var(--li-part-bg-on);
+      color: var(--li-part-fg-on);
+    }
+  }
+
+  // Flip cards
+  .chapter-flip {
+    perspective: 1200px;
+  }
+
+  .chapter-flip__inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+
+    &--flipped {
+      transform: rotateY(180deg);
+    }
+
+    > * {
+      backface-visibility: hidden;
+    }
+  }
+
+  .chapter-jump:hover {
+    background: var(--li-accent-soft, #{map-get($ct-surfaces, "accentSoft")});
+  }
+
+  :is(.chapter-tab, .chapter-flip, .chapter-jump):focus-visible {
+    outline: 2px solid $academy-learning-accent;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chapter-flip__inner {
+      transition: none;
+    }
+  }
+}

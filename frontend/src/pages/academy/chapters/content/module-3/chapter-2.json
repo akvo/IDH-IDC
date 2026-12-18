@@ -1,0 +1,3478 @@
+{
+  "screens": [
+    {
+      "label": "In this chapter",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "20px",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.1fr)",
+        "gap": "28px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "accent",
+          "radius": 20,
+          "layout": {
+            "padding": "32px 30px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide6",
+              "color": "heading",
+              "text": "IN THIS CHAPTER"
+            },
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 30,
+              "line": 1.18,
+              "weight": 800,
+              "tracking": "tighter",
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Step 1A: Data collection: portfolio-wide measurement"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.6,
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "For origin-raw material combinations where you will not run a baseline study, you can still build a clear picture of living income risk. This chapter shows how to use existing data, stakeholder engagement and modelling to estimate household income and compare it to a benchmark. It answers four questions."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "minHeight": "0",
+            "padding": "8px 8px 8px 0"
+          },
+          "children": [
+            {
+              "type": "jump",
+              "screen": 4,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "01"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do I approach origins without a baseline study?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 5,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "02"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Which data do I need?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 6,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "03"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Where can I find existing data?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 9,
+              "border": "none",
+              "borderBottom": "transparent",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "04"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do I calculate income and compare it to a benchmark?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Chapter Essentials",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "22px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Chapter Essentials"
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "10px 20px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 13.5,
+              "line": 1.5,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "text": "Use existing data, stakeholder engagement and modelling to assess living income risk across your portfolio."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gridTemplateRows": "repeat(2,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Actions"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Action.png",
+                          "alt": "Actions",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13,
+                  "line": 1.35,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "1px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Identify key indicators"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Determine what data you already have access to that can inform relevant key indicators"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Conduct key informant interviews and/or focus group discussions to fill in any data gaps or validate data you have found"
+                    },
+                    { "type": "box", "as": "li", "text": "Document findings" }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Partnerships"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Partnerships.png",
+                          "alt": "Partnerships",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13,
+                  "line": 1.35,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "1px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Most companies will rely on several partnerships to collect data."
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Lean on upstream partners closer to the farmgate to provide contextual information and, in some cases, data points"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Data"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Data.png",
+                          "alt": "Data",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "line": 1.35,
+                  "color": "accentDark",
+                  "text": "In this process you will collect a number of different data points for use in analysis:"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13,
+                  "line": 1.35,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "1px"
+                  },
+                  "children": [
+                    { "type": "box", "as": "li", "text": "Income drivers" },
+                    { "type": "box", "as": "li", "text": "Actual income" },
+                    { "type": "box", "as": "li", "text": "Living Income" }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "12px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Tools and resources"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Tools.png",
+                          "alt": "Tools and resources",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13,
+                  "line": 1.35,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "1px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Actual Income Measurement FAQ (LICOP, 2025)"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Adding value with smallholder data (SPVO, 2025)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Due diligence call-out",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "alignItems": "center",
+            "gap": "10px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide6",
+              "color": "muted",
+              "border": "dashedFaint",
+              "radius": "pill",
+              "layout": { "padding": "4px 12px" },
+              "text": "[TO BE PROVIDED]"
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Due diligence call-out"
+        },
+        {
+          "type": "box",
+          "border": "dashedLineThick",
+          "radius": 16,
+          "align": "center",
+          "layout": {
+            "flex": "1",
+            "display": "grid",
+            "placeItems": "center",
+            "padding": "24px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "tracking": "wide5",
+                  "color": "faint",
+                  "text": "PLACEHOLDER SLIDE"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16,
+                  "color": "muted",
+                  "layout": { "fontStyle": "italic" },
+                  "text": "[Due diligence call-out to be provided. The source marks this as “a good place for a due diligence call out”.]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "High-risk origins",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "How to approach measurement for high-risk origins where you will not conduct a baseline assessment?"
+        },
+        {
+          "type": "box",
+          "surface": "accent",
+          "radius": 16,
+          "layout": {
+            "padding": "14px 20px",
+            "display": "flex",
+            "alignItems": "center",
+            "gap": "16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "radius": 8,
+              "surface": "accentSoft",
+              "layout": {
+                "flex": "none",
+                "width": "44px",
+                "height": "44px",
+                "display": "grid",
+                "placeItems": "center"
+              },
+              "children": [
+                {
+                  "type": "image",
+                  "src": "/academy-content/icons/Topics_Target.png",
+                  "alt": "",
+                  "layout": {
+                    "width": "30px",
+                    "height": "30px",
+                    "display": "block"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 15.5,
+              "line": 1.5,
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "children": [
+                "For origin-raw material combinations that are ",
+                {
+                  "type": "box",
+                  "as": "strong",
+                  "text": "lower on the priority list"
+                },
+                ", you will assess what data you can access and build out a process to use that data to monitor farming households’ living income risk and progress."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+            "gap": "12px",
+            "alignItems": "stretch"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": "round",
+                      "surface": "accent",
+                      "size": 14,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": {
+                        "flex": "none",
+                        "width": "32px",
+                        "height": "32px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "line": 1.25,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "All income drivers, less rigour"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 14.5,
+                  "line": 1.55,
+                  "color": "body",
+                  "layout": { "margin": "0" },
+                  "text": "You will still need to account for all of the income drivers, but may do so without accounting for all of the sub-indicators. You will do this with less rigorous data and modelling where possible."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "padding": "16px 20px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "layout": {
+                        "display": "flex",
+                        "alignItems": "center",
+                        "gap": "12px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": "round",
+                          "surface": "accent",
+                          "size": 14,
+                          "weight": 800,
+                          "color": "heading",
+                          "layout": {
+                            "flex": "none",
+                            "width": "32px",
+                            "height": "32px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "text": "2"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 17,
+                          "line": 1.25,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "Start with what you have"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "p",
+                      "size": 14.5,
+                      "line": 1.55,
+                      "color": "body",
+                      "layout": { "margin": "0" },
+                      "text": "Your first step will be to assess what data you already have access to. You will mostly focus on what data you can collect about the focus crop."
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "layout": { "padding": "0 20px 16px" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "p",
+                      "size": 14.5,
+                      "line": 1.55,
+                      "color": "body",
+                      "layout": { "margin": "0" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "strong",
+                          "color": "heading",
+                          "text": "Bonus:"
+                        },
+                        " not only will this help you to monitor living income risk and progress, these are the same data points that allow you to better understand production patterns and supply chain risks."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": "round",
+                      "surface": "accent",
+                      "size": 14,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": {
+                        "flex": "none",
+                        "width": "32px",
+                        "height": "32px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "line": 1.25,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Balance rigour with resources"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 14.5,
+                  "line": 1.55,
+                  "color": "body",
+                  "layout": { "margin": "0" },
+                  "text": "How much effort this takes depends on your capacity and how much data you collect directly. Refer back to your use case (see ‘Determine your use case, starting point and capacity’) to keep the purpose of the study central to your design and ensure you are optimising cost by balancing rigor with resources."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "What data you need",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "What data do you need? Income drivers"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 13.5,
+          "line": 1.55,
+          "color": "body",
+          "layout": { "margin": "0" },
+          "children": [
+            "You will need to assess all the income drivers. Depending on the context and your use case, you may use more or less rigorous data collection for different income drivers. You saw these income drivers in Basics of income measurement. ",
+            {
+              "type": "box",
+              "as": "strong",
+              "color": "heading",
+              "text": "What is different here:"
+            },
+            " for portfolio-wide measurement, the colours show which sub-indicators you need, which are helpful and which you can do without. You will start by assessing what data exists, beginning with the necessary and helpful indicators."
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,0.8fr)",
+            "gridTemplateRows": "auto auto minmax(0,1fr) auto",
+            "gap": "6px 4px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "layout": {
+                "gridColumn": "1",
+                "gridRow": "1",
+                "display": "flex",
+                "justifyContent": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentSoft",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "height": "44px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/an/driver-land.svg",
+                      "alt": "",
+                      "layout": {
+                        "width": "31px",
+                        "height": "31px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "align": "center",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide3",
+              "color": "heading",
+              "layout": { "gridColumn": "1", "gridRow": "2" },
+              "text": "LAND"
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "align": "center",
+              "size": 20,
+              "weight": 800,
+              "color": "accentText",
+              "layout": {
+                "gridColumn": "2",
+                "gridRow": "1 / 3",
+                "alignSelf": "center"
+              },
+              "text": "×"
+            },
+            {
+              "type": "box",
+              "borderTop": "line",
+              "layout": {
+                "gridColumn": "1",
+                "gridRow": "3",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "5px",
+                "paddingTop": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "surface": "accent",
+                  "color": "heading",
+                  "weight": 700,
+                  "radius": 6,
+                  "layout": { "padding": "3px 6px" },
+                  "text": "Land area in crop"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "color": "body",
+                  "text": "Total farm area"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "color": "body",
+                  "text": "Use/management"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "color": "faint",
+                  "text": "Ownership"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": {
+                "gridColumn": "3",
+                "gridRow": "1",
+                "display": "flex",
+                "justifyContent": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentSoft",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "height": "44px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/an/driver-volume.svg",
+                      "alt": "",
+                      "layout": {
+                        "width": "31px",
+                        "height": "31px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "align": "center",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide3",
+              "color": "heading",
+              "layout": { "gridColumn": "3", "gridRow": "2" },
+              "text": "VOLUME"
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "align": "center",
+              "size": 20,
+              "weight": 800,
+              "color": "accentText",
+              "layout": {
+                "gridColumn": "4",
+                "gridRow": "1 / 3",
+                "alignSelf": "center"
+              },
+              "text": "×"
+            },
+            {
+              "type": "box",
+              "borderTop": "line",
+              "layout": {
+                "gridColumn": "3",
+                "gridRow": "3",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "5px",
+                "paddingTop": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "surface": "accent",
+                  "color": "heading",
+                  "weight": 700,
+                  "radius": 6,
+                  "layout": { "padding": "3px 6px" },
+                  "text": "Production and yield (production / land size)"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "color": "body",
+                  "text": "Crop loss"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "color": "faint",
+                  "text": "Differentiation for sale (quality and/or processing)"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": {
+                "gridColumn": "5",
+                "gridRow": "1",
+                "display": "flex",
+                "justifyContent": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentSoft",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "height": "44px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/an/driver-price.svg",
+                      "alt": "",
+                      "layout": {
+                        "width": "31px",
+                        "height": "31px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "align": "center",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide3",
+              "color": "heading",
+              "layout": { "gridColumn": "5", "gridRow": "2" },
+              "text": "PRICE"
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "align": "center",
+              "size": 20,
+              "weight": 800,
+              "color": "accentText",
+              "layout": {
+                "gridColumn": "6",
+                "gridRow": "1 / 3",
+                "alignSelf": "center"
+              },
+              "text": "−"
+            },
+            {
+              "type": "box",
+              "borderTop": "line",
+              "layout": {
+                "gridColumn": "5",
+                "gridRow": "3",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "5px",
+                "paddingTop": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "surface": "accent",
+                  "color": "heading",
+                  "weight": 700,
+                  "radius": 6,
+                  "layout": { "padding": "3px 6px" },
+                  "text": "Market/base price at farmgate"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "color": "body",
+                  "text": "Premium"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "color": "faint",
+                  "text": "Consideration for differentiation across quality and/or processing"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": {
+                "gridColumn": "7",
+                "gridRow": "1",
+                "display": "flex",
+                "justifyContent": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentSoft",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "height": "44px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/an/driver-cost.svg",
+                      "alt": "",
+                      "layout": {
+                        "width": "31px",
+                        "height": "31px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "align": "center",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide3",
+              "color": "heading",
+              "layout": { "gridColumn": "7", "gridRow": "2" },
+              "text": "COST OF PRODUCTION"
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "align": "center",
+              "size": 20,
+              "weight": 800,
+              "color": "accentText",
+              "layout": {
+                "gridColumn": "8",
+                "gridRow": "1 / 3",
+                "alignSelf": "center"
+              },
+              "text": "+"
+            },
+            {
+              "type": "box",
+              "borderTop": "line",
+              "layout": {
+                "gridColumn": "7",
+                "gridRow": "3",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "5px",
+                "paddingTop": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "surface": "accent",
+                  "color": "heading",
+                  "weight": 700,
+                  "radius": 6,
+                  "layout": { "padding": "3px 6px" },
+                  "text": "Costs associated with focus crop production"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "color": "body",
+                  "text": "Processing and transportation costs"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "color": "body",
+                  "text": "Labour cost"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "color": "body",
+                  "text": "Machinery & equipment (depreciation)"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": {
+                "gridColumn": "9",
+                "gridRow": "1",
+                "display": "flex",
+                "justifyContent": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentSoft",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "height": "44px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/an/driver-diversified.svg",
+                      "alt": "",
+                      "layout": {
+                        "width": "31px",
+                        "height": "31px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "align": "center",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide3",
+              "color": "heading",
+              "layout": { "gridColumn": "9", "gridRow": "2" },
+              "text": "DIVERSIFIED INCOME"
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "align": "center",
+              "size": 20,
+              "weight": 800,
+              "color": "accentText",
+              "layout": {
+                "gridColumn": "10",
+                "gridRow": "1 / 3",
+                "alignSelf": "center"
+              },
+              "text": "="
+            },
+            {
+              "type": "box",
+              "borderTop": "line",
+              "layout": {
+                "gridColumn": "9",
+                "gridRow": "3",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "5px",
+                "paddingTop": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "surface": "accent",
+                  "color": "heading",
+                  "weight": 700,
+                  "radius": 6,
+                  "layout": { "padding": "3px 6px" },
+                  "text": "Percent of net household income not coming from focus crop"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "color": "body",
+                  "text": "Other net on-farm income (non-focus crop), value of food produced at home"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "color": "faint",
+                  "text": "Net off-farm income"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "align": "center",
+                  "color": "faint",
+                  "text": "Other income (e.g. public and private transfers/transactions, gifts, remittances)"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": {
+                "gridColumn": "11",
+                "gridRow": "1",
+                "display": "flex",
+                "justifyContent": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentSoft",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "height": "44px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/an/driver-household.svg",
+                      "alt": "",
+                      "layout": {
+                        "width": "31px",
+                        "height": "31px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "align": "center",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide3",
+              "color": "heading",
+              "layout": { "gridColumn": "11", "gridRow": "2" },
+              "text": "HOUSEHOLD INCOME"
+            },
+            {
+              "type": "box",
+              "borderTop": "accentThick",
+              "align": "center",
+              "size": 12.5,
+              "weight": 800,
+              "tracking": "wide5",
+              "color": "accentText",
+              "layout": {
+                "gridColumn": "1 / 8",
+                "gridRow": "4",
+                "paddingTop": "4px"
+              },
+              "text": "FOCUS CROP"
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "size": 12.5,
+          "color": "body",
+          "layout": { "display": "flex", "flexWrap": "wrap", "gap": "16px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "layout": {
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 3,
+                  "surface": "accent",
+                  "layout": { "width": "14px", "height": "14px" }
+                },
+                "Necessary to collect in some form"
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "layout": {
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 3,
+                  "border": "body",
+                  "layout": { "width": "14px", "height": "14px" }
+                },
+                "Helpful to have if available"
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "color": "faint",
+              "layout": {
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 3,
+                  "border": "lineDark",
+                  "surface": "grey",
+                  "layout": { "width": "14px", "height": "14px" }
+                },
+                "Likely not available; assessment can be done without"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Assess existing data",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Assess what data you have access to"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,0.85fr) minmax(0,1.3fr)",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 13.5,
+                  "line": 1.55,
+                  "color": "body",
+                  "layout": { "margin": "0" },
+                  "children": [
+                    "Start with ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "company records and certification data"
+                    },
+                    " to see what data exists to fulfil relevant indicators. This will be the most up-to-date and specific data that you will have access to. This may be your own data or data from supplier partners."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 13.5,
+                  "line": 1.55,
+                  "color": "body",
+                  "layout": { "margin": "0" },
+                  "children": [
+                    "For any remaining data points, see if you can access relevant data points through ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "color": "heading",
+                      "text": "secondary data"
+                    },
+                    ". If that’s not possible, you can ask supplier partners or those on the ground to make estimates as a placeholder. You can also consider doing a brief study with a few focus group discussions with farmers or key informant interviews with stakeholders on the ground to inform other data points.*"
+                  ]
+                },
+                {
+                  "type": "box",
+                  "surface": "positive",
+                  "radius": 16,
+                  "layout": { "padding": "12px 20px" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "p",
+                      "size": 13.5,
+                      "line": 1.5,
+                      "color": "white",
+                      "layout": { "margin": "0" },
+                      "text": "This should be updated annually. This data can also be used for due diligence monitoring."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "grid",
+                    "gridTemplateColumns": "130px minmax(0,1fr) minmax(0,1fr)",
+                    "gridTemplateRows": "auto repeat(6,minmax(0,1fr))",
+                    "gap": "6px 10px",
+                    "flex": "1",
+                    "minHeight": "0"
+                  },
+                  "children": [
+                    { "type": "box", "as": "span" },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 12.5,
+                      "weight": 800,
+                      "color": "accentText",
+                      "text": "Type of data"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 12.5,
+                      "weight": 800,
+                      "color": "accentText",
+                      "text": "Example"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "navy",
+                      "radius": 12,
+                      "align": "center",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "white",
+                      "layout": {
+                        "gridRow": "2 / 8",
+                        "gridColumn": "1",
+                        "display": "grid",
+                        "placeItems": "center",
+                        "padding": "10px"
+                      },
+                      "text": "Driver of Net Household Income"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "accent",
+                      "color": "heading",
+                      "border": "accent",
+                      "radius": 10,
+                      "size": 13.5,
+                      "line": 1.25,
+                      "weight": 800,
+                      "layout": {
+                        "gridColumn": "2",
+                        "gridRow": "2",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "padding": "4px 12px"
+                      },
+                      "text": "Secondary data"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "accentSoft",
+                      "color": "heading",
+                      "border": "accentLineThin",
+                      "radius": 10,
+                      "size": 13,
+                      "line": 1.25,
+                      "layout": {
+                        "gridColumn": "3",
+                        "gridRow": "2",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "padding": "4px 12px"
+                      },
+                      "text": "Country or regional studies"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "accent",
+                      "color": "heading",
+                      "border": "accent",
+                      "radius": 10,
+                      "size": 13.5,
+                      "line": 1.25,
+                      "weight": 800,
+                      "layout": {
+                        "gridColumn": "2",
+                        "gridRow": "3",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "padding": "4px 12px"
+                      },
+                      "text": "Existing data"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "accentSoft",
+                      "color": "heading",
+                      "border": "accentLineThin",
+                      "radius": 10,
+                      "size": 13,
+                      "line": 1.25,
+                      "layout": {
+                        "gridColumn": "3",
+                        "gridRow": "3",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "padding": "4px 12px"
+                      },
+                      "text": "Company records or certification data"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "accent",
+                      "color": "heading",
+                      "border": "accent",
+                      "radius": 10,
+                      "size": 13.5,
+                      "line": 1.25,
+                      "weight": 800,
+                      "layout": {
+                        "gridColumn": "2",
+                        "gridRow": "4",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "padding": "4px 12px"
+                      },
+                      "text": "Modelled results"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "accentSoft",
+                      "color": "heading",
+                      "border": "accentLineThin",
+                      "radius": 10,
+                      "size": 13,
+                      "line": 1.25,
+                      "layout": {
+                        "gridColumn": "3",
+                        "gridRow": "4",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "padding": "4px 12px"
+                      },
+                      "text": "Expert interviews or focus group discussions"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "greySoft",
+                      "color": "faint",
+                      "border": "line",
+                      "radius": 10,
+                      "size": 13.5,
+                      "line": 1.25,
+                      "weight": 800,
+                      "layout": {
+                        "gridColumn": "2",
+                        "gridRow": "5 / span 2",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "padding": "4px 12px"
+                      },
+                      "text": "Self-reported (recall survey)"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "white",
+                      "color": "faint",
+                      "border": "line",
+                      "radius": 10,
+                      "size": 13,
+                      "line": 1.25,
+                      "layout": {
+                        "gridColumn": "3",
+                        "gridRow": "5",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "padding": "4px 12px"
+                      },
+                      "text": "High-level question(s)"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "white",
+                      "color": "faint",
+                      "border": "line",
+                      "radius": 10,
+                      "size": 13,
+                      "line": 1.25,
+                      "layout": {
+                        "gridColumn": "3",
+                        "gridRow": "6",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "padding": "4px 12px"
+                      },
+                      "text": "Comprehensive questions (detailed)"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "greySoft",
+                      "color": "faint",
+                      "border": "line",
+                      "radius": 10,
+                      "size": 13.5,
+                      "line": 1.25,
+                      "weight": 800,
+                      "layout": {
+                        "gridColumn": "2",
+                        "gridRow": "7",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "padding": "4px 12px"
+                      },
+                      "text": "Self-reported (record keeping)"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "white",
+                      "color": "faint",
+                      "border": "line",
+                      "radius": 10,
+                      "size": 13,
+                      "line": 1.25,
+                      "layout": {
+                        "gridColumn": "3",
+                        "gridRow": "7",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "padding": "4px 12px"
+                      },
+                      "text": "Farmer field books (detailed)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "size": 12.5,
+          "line": 1.45,
+          "color": "muted",
+          "text": "* Sources of information and the date the data was collected should always be documented for future reference for easier updating and better understanding of the confidence in the data."
+        }
+      ]
+    },
+    {
+      "label": "Types of data: examples",
+      "tabs": "default",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "20px 22px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "alignItems": "baseline",
+            "justifyContent": "space-between",
+            "gap": "16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 24,
+              "line": 1.25,
+              "weight": 800,
+              "tracking": "tight",
+              "layout": { "margin": "0" },
+              "text": "Types of data for portfolio-wide measurement"
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "size": 13,
+              "weight": 700,
+              "color": "accentText",
+              "layout": { "flex": "none" },
+              "text": "Click each example to see where to find this data"
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,0.95fr) minmax(0,1.25fr)",
+            "gap": "14px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "layout": {
+                "display": "grid",
+                "gridTemplateColumns": "80px 112px minmax(0,1fr)",
+                "gridTemplateRows": "repeat(3,minmax(0,1fr))",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "surface": "navy",
+                  "radius": 12,
+                  "align": "center",
+                  "size": 13,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "white",
+                  "layout": {
+                    "gridColumn": "1",
+                    "gridRow": "1 / 4",
+                    "display": "grid",
+                    "placeItems": "center",
+                    "padding": "8px"
+                  },
+                  "text": "Driver of Net Household Income"
+                },
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "radius": 10,
+                  "size": 14,
+                  "line": 1.25,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": {
+                    "gridColumn": "2",
+                    "gridRow": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "padding": "8px 12px"
+                  },
+                  "text": "Secondary data"
+                },
+                {
+                  "type": "tab",
+                  "key": "dt0",
+                  "align": "left",
+                  "radius": 10,
+                  "layout": {
+                    "gridColumn": "3",
+                    "gridRow": "1",
+                    "borderWidth": "1.5px",
+                    "borderStyle": "solid",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "8px",
+                    "padding": "8px 12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 700,
+                      "color": "heading",
+                      "text": "Country or regional studies"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "weight": 800,
+                      "color": "accentText",
+                      "layout": { "flex": "none" },
+                      "text": "→"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "radius": 10,
+                  "size": 14,
+                  "line": 1.25,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": {
+                    "gridColumn": "2",
+                    "gridRow": "2",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "padding": "8px 12px"
+                  },
+                  "text": "Existing data"
+                },
+                {
+                  "type": "tab",
+                  "key": "dt1",
+                  "align": "left",
+                  "radius": 10,
+                  "layout": {
+                    "gridColumn": "3",
+                    "gridRow": "2",
+                    "borderWidth": "1.5px",
+                    "borderStyle": "solid",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "8px",
+                    "padding": "8px 12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 700,
+                      "color": "heading",
+                      "text": "Company records or certification data"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "weight": 800,
+                      "color": "accentText",
+                      "layout": { "flex": "none" },
+                      "text": "→"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "radius": 10,
+                  "size": 14,
+                  "line": 1.25,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": {
+                    "gridColumn": "2",
+                    "gridRow": "3",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "padding": "8px 12px"
+                  },
+                  "text": "Modelled results"
+                },
+                {
+                  "type": "tab",
+                  "key": "dt2",
+                  "align": "left",
+                  "radius": 10,
+                  "layout": {
+                    "gridColumn": "3",
+                    "gridRow": "3",
+                    "borderWidth": "1.5px",
+                    "borderStyle": "solid",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "8px",
+                    "padding": "8px 12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 700,
+                      "color": "heading",
+                      "text": "Expert interviews or focus group discussions"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "weight": 800,
+                      "color": "accentText",
+                      "layout": { "flex": "none" },
+                      "text": "→"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accentSoft",
+              "border": "accentLineThin",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "panel",
+                  "key": "dt0",
+                  "children": [
+                    {
+                      "type": "box",
+                      "layout": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "8px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12,
+                          "weight": 800,
+                          "tracking": "wide5",
+                          "color": "accentText",
+                          "text": "SECONDARY DATA"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 18,
+                          "line": 1.3,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "Country or regional studies"
+                        },
+                        {
+                          "type": "box",
+                          "borderTop": "accentLineThin",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "7px",
+                            "paddingTop": "10px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "p",
+                              "size": 13,
+                              "line": 1.45,
+                              "color": "body",
+                              "layout": { "margin": "0" },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "strong",
+                                  "color": "heading",
+                                  "text": "Country or regional studies:"
+                                },
+                                " In some cases you are able to find country or regional studies that are specific to your focus crop and geography. If these studies are slightly outdated, but still less than 3-5 years old, you can use expert interviews with people on the ground to try to understand if and how the study results have changed. For cost of production in particular, you could also adjust for inflation to apply how general costs have changed."
+                              ]
+                            },
+                            {
+                              "type": "box",
+                              "as": "p",
+                              "size": 13,
+                              "line": 1.45,
+                              "color": "body",
+                              "layout": { "margin": "0" },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "strong",
+                                  "color": "heading",
+                                  "text": "Producing country government:"
+                                },
+                                " sharing of national, ministry-level and local statistics with data validation"
+                              ]
+                            },
+                            {
+                              "type": "box",
+                              "as": "p",
+                              "size": 13,
+                              "line": 1.45,
+                              "color": "body",
+                              "layout": { "margin": "0" },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "strong",
+                                  "color": "heading",
+                                  "text": "Donors and multilateral institutions:"
+                                },
+                                " datasets and project evaluation data"
+                              ]
+                            },
+                            {
+                              "type": "box",
+                              "as": "p",
+                              "size": 13,
+                              "line": 1.45,
+                              "color": "body",
+                              "layout": { "margin": "0" },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "strong",
+                                  "color": "heading",
+                                  "text": "Academia, researchers and NGOs:"
+                                },
+                                " datasets, models and primary research"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "panel",
+                  "key": "dt1",
+                  "children": [
+                    {
+                      "type": "box",
+                      "layout": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "8px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12,
+                          "weight": 800,
+                          "tracking": "wide5",
+                          "color": "accentText",
+                          "text": "EXISTING DATA"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 18,
+                          "line": 1.3,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "Company records or certification data"
+                        },
+                        {
+                          "type": "box",
+                          "borderTop": "accentLineThin",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "7px",
+                            "paddingTop": "10px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "p",
+                              "size": 13,
+                              "line": 1.45,
+                              "color": "body",
+                              "layout": { "margin": "0" },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "strong",
+                                  "color": "heading",
+                                  "text": "Company records:"
+                                },
+                                " Use specific supply chain data that your company collects on the ground or ask for specific supply chain data from supplier partners. Supplier partners may be willing to provide you with medians or averages for specific indicators. If you are investing in a farmer programme, your implementing partner should be able to provide you with data around that intervention and corresponding results. Some supplier partners offer value-added services that provide more access to data, specifically around living income. Pulling on data that is collected for EUDR can also give you access to more data, such as land size."
+                              ]
+                            },
+                            {
+                              "type": "box",
+                              "as": "p",
+                              "size": 13,
+                              "line": 1.45,
+                              "color": "body",
+                              "layout": { "margin": "0" },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "strong",
+                                  "color": "heading",
+                                  "text": "Traders and manufacturers:"
+                                },
+                                " farmer/management information systems, sustainability project evaluations and facilitation of farmer engagement"
+                              ]
+                            },
+                            {
+                              "type": "box",
+                              "as": "p",
+                              "size": 13,
+                              "line": 1.45,
+                              "color": "body",
+                              "layout": { "margin": "0" },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "strong",
+                                  "color": "heading",
+                                  "text": "Buyers:"
+                                },
+                                " farmer/management information systems and sustainability project evaluations"
+                              ]
+                            },
+                            {
+                              "type": "box",
+                              "as": "p",
+                              "size": 13,
+                              "line": 1.45,
+                              "color": "body",
+                              "layout": { "margin": "0" },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "strong",
+                                  "color": "heading",
+                                  "text": "Certification data:"
+                                },
+                                " Certification bodies can provide data that can help you to understand some basic farmer information, including mapping of supply chains with traceability to the necessary geographical level"
+                              ]
+                            },
+                            {
+                              "type": "box",
+                              "as": "p",
+                              "size": 13,
+                              "line": 1.45,
+                              "color": "body",
+                              "layout": { "margin": "0" },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "strong",
+                                  "color": "heading",
+                                  "text": "Certification data:"
+                                },
+                                " farmer datasets, audits, evaluations"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "panel",
+                  "key": "dt2",
+                  "children": [
+                    {
+                      "type": "box",
+                      "layout": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "8px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12,
+                          "weight": 800,
+                          "tracking": "wide5",
+                          "color": "accentText",
+                          "text": "MODELLED RESULTS"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 18,
+                          "line": 1.3,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "Expert interviews or focus group discussions"
+                        },
+                        {
+                          "type": "box",
+                          "borderTop": "accentLineThin",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "7px",
+                            "paddingTop": "10px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "p",
+                              "size": 13,
+                              "line": 1.45,
+                              "color": "body",
+                              "layout": { "margin": "0" },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "strong",
+                                  "color": "heading",
+                                  "text": "Expert Interviews:"
+                                },
+                                " Interviewing key stakeholders who are closer to the ground can help to fill holes in data or validate what you have found in country or regional studies if it is not current or for a slightly different region. These may include your own agronomists on the ground, a supplier partner, or a representative from a local organisation that works on your focus crop. This data can then be applied to the whole population (which is why it is labelled modelled results)."
+                              ]
+                            },
+                            {
+                              "type": "box",
+                              "as": "p",
+                              "size": 13,
+                              "line": 1.45,
+                              "color": "body",
+                              "layout": { "margin": "0" },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "strong",
+                                  "color": "heading",
+                                  "text": "Focus Group Discussions:"
+                                },
+                                " If you feel you need more rigorous information to inform decision-making, you can hire a local organisation to conduct a few focus group discussions around a specific topic. This can help to understand key indicators, provide data that is more specific to your supply chain, provide data that is useful for understanding different types or “segments” of farmers, and is helpful in uncovering challenges to productivity and income generation that can be addressed through programmes."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Example: existing data",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Example of how you may work through income drivers to find existing data"
+        },
+        {
+          "type": "box",
+          "border": "line",
+          "radius": 14,
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "overflow": "hidden",
+            "display": "flex",
+            "flexDirection": "column"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "layout": {
+                "display": "grid",
+                "gridTemplateColumns": "120px 170px minmax(0,1.3fr) minmax(0,1fr)"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "8px 12px" },
+                  "text": "Income driver"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "8px 12px" },
+                  "text": "Sub-indicator"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "8px 12px" },
+                  "text": "Data source / year"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "8px 12px" },
+                  "text": "Other considerations"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "borderTop": "line",
+              "layout": {
+                "flex": "1",
+                "display": "grid",
+                "gridTemplateColumns": "120px 170px minmax(0,1.3fr) minmax(0,1fr)",
+                "alignItems": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "heading",
+                  "weight": 800,
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Land"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Land area in crop"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Company records / certification data, 2026"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" }
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "borderTop": "line",
+              "layout": {
+                "flex": "1",
+                "display": "grid",
+                "gridTemplateColumns": "120px 170px minmax(0,1.3fr) minmax(0,1fr)",
+                "alignItems": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "heading",
+                  "weight": 800,
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Volume"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Yield"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Company records, 2026"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "If possible, try to ascertain key challenges for productivity from regional studies and/or with key informant interviews with supplier partners or your own staff on the ground."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "borderTop": "line",
+              "layout": {
+                "flex": "1",
+                "display": "grid",
+                "gridTemplateColumns": "120px 170px minmax(0,1.3fr) minmax(0,1fr)",
+                "alignItems": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "heading",
+                  "weight": 800,
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Price"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Price at farmgate"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Company records, 2026"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" }
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "borderTop": "line",
+              "layout": {
+                "flex": "1",
+                "display": "grid",
+                "gridTemplateColumns": "120px 170px minmax(0,1.3fr) minmax(0,1fr)",
+                "alignItems": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "heading",
+                  "weight": 800,
+                  "layout": { "padding": "6px 12px" }
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Premium"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Certification data, 2026"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" }
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "borderTop": "line",
+              "layout": {
+                "flex": "1",
+                "display": "grid",
+                "gridTemplateColumns": "120px 170px minmax(0,1.3fr) minmax(0,1fr)",
+                "alignItems": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "heading",
+                  "weight": 800,
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Cost of Production"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Costs associated with focus crop production"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Regional study on cost of production from two years ago, adjusted for inflation and validated by supplier partner (key informant interview). Income Study of Cocoa Producing Households in Ghana, 2024."
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Consider a few focus group discussions to understand how cost of production differs across different segments of farmers and how this affects profitability as a precursor to possible intervention investment"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "borderTop": "line",
+              "layout": {
+                "flex": "1",
+                "display": "grid",
+                "gridTemplateColumns": "120px 170px minmax(0,1.3fr) minmax(0,1fr)",
+                "alignItems": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "heading",
+                  "weight": 800,
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Diversified income"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Percent of net household income not coming from focus crop"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" },
+                  "text": "Regional study, validated by supplier partner (key informant interview) that mentions typical percentage of income coming from focus crop. Income Study of Cocoa Producing Households in Ghana, 2024. This will be modelled with net income from focus crop to round out income to net household income."
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "line": 1.3,
+                  "color": "body",
+                  "layout": { "padding": "6px 12px" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Net household income",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Calculate net household income"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 15,
+          "line": 1.55,
+          "color": "body",
+          "layout": { "margin": "0" },
+          "children": [
+            "Once you have data on your income drivers, you will calculate net household income using the below formula. ",
+            {
+              "type": "box",
+              "as": "strong",
+              "color": "heading",
+              "text": "Ensure you are transparent about data sources and the confidence you have in the data."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/academy-content/an/income-drivers.webp",
+          "alt": "Land × Volume × Price − Cost of production (focus crop) + Diversified income = Household income",
+          "radius": 12,
+          "layout": {
+            "flex": "none",
+            "alignSelf": "center",
+            "maxWidth": "100%",
+            "maxHeight": "140px",
+            "width": "auto",
+            "height": "auto",
+            "objectFit": "contain",
+            "display": "block"
+          }
+        },
+        {
+          "type": "box",
+          "surface": "accent",
+          "radius": 16,
+          "layout": {
+            "padding": "14px 20px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "8px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 13.5,
+              "line": 1.45,
+              "color": "heading",
+              "text": "*If you are using a percentage of net household income to understand diversified income, instead of adding a raw value here you will calculate diversified income using the focus crop income and percent of net household income using the formula below."
+            },
+            {
+              "type": "box",
+              "borderTop": "accentLineThin",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "paddingTop": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "heading",
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "text": "Net household income"
+                    },
+                    " = Focus crop income ÷ (percent of income from focus crop ÷ 100) = Focus crop income × (100 ÷ percent of income from focus crop)"
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "text": "Once you have net household income, the value of all other income is just the remainder:"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "heading",
+                  "children": [
+                    { "type": "box", "as": "strong", "text": "Other income" },
+                    " = Net household income − Focus crop income"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Comparing to a benchmark",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Comparing to a living income benchmark"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,1.3fr) minmax(0,1fr)",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 15,
+                  "line": 1.55,
+                  "color": "body",
+                  "layout": { "margin": "0" },
+                  "text": "Once you have an estimate of net household income, you can compare it to a regionally appropriate living income benchmark. Note that depending on the detail of the data that you are able to obtain, you will have more or less confidence in the result and the estimate will be more or less specific to the supply chain."
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 15,
+                  "line": 1.55,
+                  "color": "body",
+                  "layout": { "margin": "0" },
+                  "text": "Comparing to a benchmark with a very high-level estimate of household income will help you to have a better understanding of your supply chain and monitor living income risk. As your data becomes more detailed and specific to your supply chain, you can be more confident in the result."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "radius": 16,
+                  "layout": {
+                    "padding": "14px 18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "8px",
+                    "minHeight": "0",
+                    "overflow": "hidden"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "layout": {
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "space-between",
+                        "gap": "10px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 17,
+                          "weight": 800,
+                          "color": "heading",
+                          "text": "Adjusting the benchmark"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "radius": 8,
+                          "surface": "accentSoft",
+                          "layout": {
+                            "flex": "none",
+                            "width": "36px",
+                            "height": "36px",
+                            "display": "grid",
+                            "placeItems": "center"
+                          },
+                          "children": [
+                            {
+                              "type": "image",
+                              "src": "/academy-content/icons/Topics_Target.png",
+                              "alt": "",
+                              "layout": {
+                                "width": "25px",
+                                "height": "25px",
+                                "display": "block"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "as": "p",
+                      "size": 14.5,
+                      "line": 1.55,
+                      "color": "heading",
+                      "layout": { "margin": "0" },
+                      "text": "While any benchmark can be adjusted for the current year, you can only adjust a benchmark to the household size of the farming household population if you have that figure."
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "surface": "positive",
+                  "radius": 16,
+                  "layout": { "padding": "12px 20px" },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "p",
+                      "size": 14.5,
+                      "line": 1.5,
+                      "color": "white",
+                      "layout": { "margin": "0" },
+                      "children": [
+                        "For more information, see ",
+                        {
+                          "type": "box",
+                          "as": "strong",
+                          "text": "Step 2: Identify and adjust the living income benchmark"
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "link",
+          "href": "/academy/modules/3?chapter=4",
+          "layout": { "textDecoration": "none" },
+          "children": [
+            {
+              "type": "box",
+              "surface": "blueSoft",
+              "border": "blue",
+              "radius": 12,
+              "layout": {
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "gap": "12px",
+                "padding": "10px 16px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.4,
+                  "color": "linkDark",
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "text": "Complying with regulation?"
+                    },
+                    " You can skip Step 1B."
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "weight": 700,
+                  "color": "link",
+                  "layout": { "flex": "none" },
+                  "text": "Go to Step 2: Identify and adjust the living income benchmark →"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

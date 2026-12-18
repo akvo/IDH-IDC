@@ -1,0 +1,3743 @@
+{
+  "screens": [
+    {
+      "label": "In this chapter",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "20px",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.1fr)",
+        "gap": "28px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "accent",
+          "radius": 20,
+          "layout": {
+            "padding": "32px 30px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide6",
+              "color": "heading",
+              "text": "IN THIS CHAPTER"
+            },
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 34,
+              "line": 1.18,
+              "weight": 800,
+              "tracking": "tighter",
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Living income and other impact areas"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.6,
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Living income is not the only goal and outcome of investments in smallholder supply chains. Joint household decision making, norms and values that promote women/children/minority rights, health, and environmental resilience are examples of other important aspects which can be enabled by a living income but are not guaranteed."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "minHeight": "0",
+            "padding": "8px 8px 8px 0"
+          },
+          "children": [
+            {
+              "type": "jump",
+              "screen": 3,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "01"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Why do incomes need to be more, stable and equitable?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 4,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "02"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How does higher income build resilience?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 6,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "03"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Which practices increase and stabilize income?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 8,
+              "border": "none",
+              "borderBottom": "transparent",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "04"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Why does gender matter for living income?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Resources",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Resources"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gridTemplateRows": "repeat(2,minmax(0,1fr))",
+            "gap": "14px"
+          },
+          "children": [
+            {
+              "type": "link",
+              "href": "https://www.living-income.com/",
+              "external": true,
+              "color": "inherit",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "textDecoration": "none",
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentText",
+                  "text": "Report"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "The Importance of Gender Equality for Living Incomes in Smallholder Farming Communities"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "muted",
+                  "text": "Anker Research Institute and the Living Income Community of Practice. A framework to move from gender-blind to gender-transformative approaches."
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "weight": 700,
+                  "color": "accentText",
+                  "layout": {
+                    "marginTop": "auto",
+                    "textDecoration": "underline"
+                  },
+                  "text": "living-income.com ↗"
+                }
+              ]
+            },
+            {
+              "type": "link",
+              "href": "https://www.kit.nl/institute/publication/addressing-the-income-child-labour-gender-nexus/",
+              "external": true,
+              "color": "inherit",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "textDecoration": "none",
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentText",
+                  "text": "Report"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Addressing the income – child labour – gender nexus"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "muted",
+                  "text": "KIT. Maps evidence for high-potential approaches that address poverty and child labour at the same time."
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "weight": 700,
+                  "color": "accentText",
+                  "layout": {
+                    "marginTop": "auto",
+                    "textDecoration": "underline"
+                  },
+                  "text": "kit.nl ↗"
+                }
+              ]
+            },
+            {
+              "type": "link",
+              "href": "https://sustainablefoodlab.org/fostering-resilience-regenerative-agriculture-and-living-income/",
+              "external": true,
+              "color": "inherit",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "textDecoration": "none",
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentText",
+                  "text": "Report"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Fostering Resilience: Living Income and Regenerative Agriculture"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "muted",
+                  "text": "TechnoServe and Sustainable Food Lab. How environmental resilience, practice adoption and farmer income relate, modelled across seven coffee origins."
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "weight": 700,
+                  "color": "accentText",
+                  "layout": {
+                    "marginTop": "auto",
+                    "textDecoration": "underline"
+                  },
+                  "text": "sustainablefoodlab.org ↗"
+                }
+              ]
+            },
+            {
+              "type": "link",
+              "href": "https://www.icocoffee.org/wp-content/uploads/2022/11/ICO-Gender-Transformative-Tracker.pdf",
+              "external": true,
+              "color": "inherit",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "textDecoration": "none",
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentText",
+                  "text": "Tool"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Gender Transformative Tracker"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.45,
+                  "color": "muted",
+                  "text": "Developed by Oxfam Business Advisory Service for the International Coffee Organization (ICO)."
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "weight": 700,
+                  "color": "accentText",
+                  "layout": {
+                    "marginTop": "auto",
+                    "textDecoration": "underline"
+                  },
+                  "text": "icocoffee.org ↗"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "More, stable, equitable",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 24,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Beyond closing the gap, a living income approach should enable stable and equitable incomes"
+        },
+        {
+          "type": "tabs",
+          "variant": "default",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "14px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "role": "tablist",
+              "layout": {
+                "display": "grid",
+                "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "tab",
+                  "key": "mse0",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "none",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "10px",
+                    "padding": "14px 18px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "weight": 800,
+                      "text": "More income"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "mse1",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "none",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "10px",
+                    "padding": "14px 18px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "2"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "weight": 800,
+                      "text": "Stable income"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "mse2",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "none",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "10px",
+                    "padding": "14px 18px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "weight": 800,
+                      "text": "Equitable income"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "mse0",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "More income for women and men to alleviate poverty towards a living income"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Key variables of interest"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 15,
+                  "line": 1.55,
+                  "color": "muted",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "6px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Net annual household income"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Income gap / gap reduction compared to annual benchmarks"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Level of / opportunities for value addition and/or value creation"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Resource-use efficiency"
+                    },
+                    { "type": "box", "as": "li", "text": "Income drivers" }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "mse1",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Stable income to be resilient against shocks and other risks throughout and over the years"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Key variables of interest"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 15,
+                  "line": 1.55,
+                  "color": "muted",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "6px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Seasonality and cashflow"
+                    },
+                    { "type": "box", "as": "li", "text": "Price volatility" },
+                    { "type": "box", "as": "li", "text": "Payment timing" },
+                    { "type": "box", "as": "li", "text": "Indebtedness" },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Hunger, no cash & lean months"
+                    },
+                    { "type": "box", "as": "li", "text": "Risk mitigation" },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Variety of income sources"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "mse2",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Equitable income so men, women and youth have equal chances at a better income, without harming the environment, communities or future generations"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "Key variables of interest"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 15,
+                  "line": 1.55,
+                  "color": "muted",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "6px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Distribution of income, (access to) resources, and labor investment (versus rewards) across populations, e.g. gender, age, households, communities"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Trade-offs and synergies between socio-economic improvements and environmental improvement and/or destruction"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Resiliency",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Living income is an essential enabler and outcome of resiliency"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gap": "14px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Living income"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Progress.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14.5,
+                  "line": 1.5,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "An annual indicator of economic resiliency with a globally-comparable methodology"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Resiliency"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Integrated_Sustainability.png",
+                          "alt": "",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14.5,
+                  "line": 1.5,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Includes social, environmental, and economic outcomes over varying time periods, making it difficult to quantify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "border": "line",
+          "radius": 16,
+          "layout": {
+            "padding": "16px 20px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "8px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 17,
+              "weight": 800,
+              "color": "heading",
+              "text": "Both"
+            },
+            {
+              "type": "box",
+              "as": "ul",
+              "size": 14.5,
+              "line": 1.5,
+              "color": "muted",
+              "layout": {
+                "margin": "0",
+                "paddingLeft": "18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "4px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "li",
+                  "text": "Require multi-pronged, multi-actor strategies"
+                },
+                {
+                  "type": "box",
+                  "as": "li",
+                  "text": "Compound over time (income and resiliency enable more income and resiliency)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "16px 22px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16,
+              "line": 1.55,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "text": "A household that can financially absorb a bad year is one that can continue investing in the practices that will close and stabilize the income gap over time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Income and resilience",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "children": [
+            "Higher income leads to resilience for ",
+            {
+              "type": "box",
+              "as": "span",
+              "color": "accentText",
+              "text": "the farmer"
+            },
+            " and ",
+            {
+              "type": "box",
+              "as": "span",
+              "color": "accentText",
+              "text": "companies"
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,0.9fr) 28px minmax(0,1.2fr) 28px minmax(0,1fr) 28px minmax(0,1fr)",
+            "gridTemplateRows": "auto minmax(0,1fr) minmax(0,1fr)",
+            "gap": "10px"
+          },
+          "children": [
+            { "type": "box", "as": "span" },
+            { "type": "box", "as": "span" },
+            {
+              "type": "box",
+              "as": "span",
+              "size": 13,
+              "weight": 800,
+              "color": "accentText",
+              "text": "Farmers invest in"
+            },
+            { "type": "box", "as": "span" },
+            {
+              "type": "box",
+              "as": "span",
+              "size": 13,
+              "weight": 800,
+              "color": "accentText",
+              "text": "Outcome"
+            },
+            { "type": "box", "as": "span" },
+            {
+              "type": "box",
+              "as": "span",
+              "size": 13,
+              "weight": 800,
+              "color": "accentText",
+              "text": "Result"
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "gridRow": "2 / 4",
+                "padding": "20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "justifyContent": "center",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentSoft",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "height": "44px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/icons/Topics_Finance.png",
+                      "alt": "",
+                      "layout": {
+                        "width": "30px",
+                        "height": "30px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Farmers with higher net household income"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.45,
+                  "color": "heading",
+                  "text": "are better able to invest in their farms and households"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "color": "accent",
+              "layout": {
+                "gridRow": "2 / 4",
+                "display": "grid",
+                "placeItems": "center"
+              },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "svg",
+                  "attrs": {
+                    "width": "22",
+                    "height": "22",
+                    "viewBox": "0 0 20 20",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "strokeWidth": "2",
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "type": "svg",
+                      "as": "path",
+                      "attrs": { "d": "M4 10h12" }
+                    },
+                    {
+                      "type": "svg",
+                      "as": "path",
+                      "attrs": { "d": "M11 5l5 5-5 5" }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "justifyContent": "center",
+                "gap": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14.5,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Practices that benefit the environment"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Climate resilient practices"
+                    },
+                    { "type": "box", "as": "li", "text": "Crop insurance" },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Household healthcare and education"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "color": "accent",
+              "layout": { "display": "grid", "placeItems": "center" },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "svg",
+                  "attrs": {
+                    "width": "22",
+                    "height": "22",
+                    "viewBox": "0 0 20 20",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "strokeWidth": "2",
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "type": "svg",
+                      "as": "path",
+                      "attrs": { "d": "M4 10h12" }
+                    },
+                    {
+                      "type": "svg",
+                      "as": "path",
+                      "attrs": { "d": "M11 5l5 5-5 5" }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "justifyContent": "center",
+                "gap": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15.5,
+                  "line": 1.4,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Farmer resilience improves"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "color": "accent",
+              "layout": { "display": "grid", "placeItems": "center" },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "svg",
+                  "attrs": {
+                    "width": "22",
+                    "height": "22",
+                    "viewBox": "0 0 20 20",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "strokeWidth": "2",
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "type": "svg",
+                      "as": "path",
+                      "attrs": { "d": "M4 10h12" }
+                    },
+                    {
+                      "type": "svg",
+                      "as": "path",
+                      "attrs": { "d": "M11 5l5 5-5 5" }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "positive",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "justifyContent": "center",
+                "gap": "4px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "white",
+                  "text": "For the farmer"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "white",
+                  "children": [
+                    "Resilient farmers are better able to ",
+                    {
+                      "type": "box",
+                      "as": "strong",
+                      "text": "continue investing"
+                    },
+                    " in their farms"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "justifyContent": "center",
+                "gap": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14.5,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Practices to increase productivity"
+                    },
+                    { "type": "box", "as": "li", "text": "Higher quality" }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "color": "accent",
+              "layout": { "display": "grid", "placeItems": "center" },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "svg",
+                  "attrs": {
+                    "width": "22",
+                    "height": "22",
+                    "viewBox": "0 0 20 20",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "strokeWidth": "2",
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "type": "svg",
+                      "as": "path",
+                      "attrs": { "d": "M4 10h12" }
+                    },
+                    {
+                      "type": "svg",
+                      "as": "path",
+                      "attrs": { "d": "M11 5l5 5-5 5" }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "justifyContent": "center",
+                "gap": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15.5,
+                  "line": 1.4,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Farmers more likely to continue growing the focus crop"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "color": "accent",
+              "layout": { "display": "grid", "placeItems": "center" },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "svg",
+                  "attrs": {
+                    "width": "22",
+                    "height": "22",
+                    "viewBox": "0 0 20 20",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "strokeWidth": "2",
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "type": "svg",
+                      "as": "path",
+                      "attrs": { "d": "M4 10h12" }
+                    },
+                    {
+                      "type": "svg",
+                      "as": "path",
+                      "attrs": { "d": "M11 5l5 5-5 5" }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "positive",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "justifyContent": "center",
+                "gap": "4px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "white",
+                  "text": "For companies"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "white",
+                  "children": [
+                    "Supply is ",
+                    { "type": "box", "as": "strong", "text": "more secure" },
+                    ", and reputational and legal risks lower"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Practices",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Many of the same practices that increase farmer income also help stabilize it"
+        },
+        {
+          "type": "box",
+          "border": "line",
+          "radius": 16,
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "overflow": "hidden",
+            "display": "flex",
+            "flexDirection": "column"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "layout": {
+                "display": "grid",
+                "gridTemplateColumns": "minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "12px 18px" },
+                  "text": "Practice"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "12px 18px" },
+                  "text": "Increase income"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "12px 18px" },
+                  "text": "Stabilize income"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "borderBottom": "line",
+              "layout": {
+                "flex": "1",
+                "display": "grid",
+                "gridTemplateColumns": "minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)",
+                "alignItems": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Professionalized farm management"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Improve efficiency"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Improve planning and cost control"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "borderBottom": "line",
+              "layout": {
+                "flex": "1",
+                "display": "grid",
+                "gridTemplateColumns": "minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)",
+                "alignItems": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Access to finance (savings + credit)"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Enable investment in productivity"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Provide a safety net"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "borderBottom": "line",
+              "layout": {
+                "flex": "1",
+                "display": "grid",
+                "gridTemplateColumns": "minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)",
+                "alignItems": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Regenerative agriculture"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Increase target crop and total farm yields"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Improve climate resilience of the agricultural system"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "borderBottom": "line",
+              "layout": {
+                "flex": "1",
+                "display": "grid",
+                "gridTemplateColumns": "minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)",
+                "alignItems": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Diversified incomes"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Fully utilize household labor to generate income"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Buffer against price volatility and seasonal cash flow gaps"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "borderBottom": "transparent",
+              "layout": {
+                "flex": "1",
+                "display": "grid",
+                "gridTemplateColumns": "minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)",
+                "alignItems": "center"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Stable pricing and contracting"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Improve farmer confidence to invest in productivity"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": { "padding": "8px 18px" },
+                  "text": "Protect against market shocks"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "size": 13.5,
+          "color": "muted",
+          "layout": { "display": "flex", "alignItems": "center", "gap": "8px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "weight": 700,
+              "color": "body",
+              "text": "Source:"
+            },
+            {
+              "type": "link",
+              "href": "https://sustainablefoodlab.org/fostering-resilience-regenerative-agriculture-and-living-income/",
+              "external": true,
+              "color": "subtle",
+              "layout": { "textUnderlineOffset": "3px" },
+              "text": "Fostering Resilience: Living Income and Regenerative Agriculture"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Regenerative agriculture",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Regenerative agriculture practices build income and resilience"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,0.9fr) 28px minmax(0,1.5fr)",
+            "gap": "10px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentText",
+                  "text": "Examples of regenerative practices"
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "surface": "accent",
+                      "color": "heading",
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.35,
+                      "weight": 700,
+                      "color": "heading",
+                      "text": "Integrated pest management"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "surface": "accent",
+                      "color": "heading",
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "2"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.35,
+                      "weight": 700,
+                      "color": "heading",
+                      "text": "New varieties / renovation"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "surface": "accent",
+                      "color": "heading",
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.35,
+                      "weight": 700,
+                      "color": "heading",
+                      "text": "Integrated livestock management"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "transparent",
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "surface": "accent",
+                      "color": "heading",
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "4"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "line": 1.35,
+                      "weight": 700,
+                      "color": "heading",
+                      "text": "Cover crops and shade trees"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "color": "accent",
+              "layout": { "display": "grid", "placeItems": "center" },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "svg",
+                  "attrs": {
+                    "width": "22",
+                    "height": "22",
+                    "viewBox": "0 0 20 20",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "strokeWidth": "2",
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "type": "svg",
+                      "as": "path",
+                      "attrs": { "d": "M4 10h12" }
+                    },
+                    {
+                      "type": "svg",
+                      "as": "path",
+                      "attrs": { "d": "M11 5l5 5-5 5" }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": {
+                "display": "grid",
+                "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+                "gridTemplateRows": "auto minmax(0,1fr) auto minmax(0,1fr)",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentText",
+                  "layout": { "gridColumn": "1 / 3" },
+                  "text": "Farmer income"
+                },
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "radius": 14,
+                  "layout": {
+                    "padding": "14px 18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "6px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Income from primary crop"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 14.5,
+                      "line": 1.4,
+                      "color": "heading",
+                      "layout": { "margin": "0", "paddingLeft": "18px" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Increased yield"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Reduced input costs"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "radius": 14,
+                  "layout": {
+                    "padding": "14px 18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "6px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 16,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "Other on-farm income"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 14.5,
+                      "line": 1.4,
+                      "color": "heading",
+                      "layout": { "margin": "0", "paddingLeft": "18px" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Sale of livestock"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Sale of food crops or timber"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentText",
+                  "layout": { "gridColumn": "1 / 3" },
+                  "text": "Farmer resilience"
+                },
+                {
+                  "type": "box",
+                  "border": "line",
+                  "radius": 14,
+                  "size": 16,
+                  "line": 1.4,
+                  "weight": 700,
+                  "color": "heading",
+                  "layout": {
+                    "padding": "14px 18px",
+                    "display": "flex",
+                    "alignItems": "center"
+                  },
+                  "text": "Climate resilient farm and ecosystem"
+                },
+                {
+                  "type": "box",
+                  "border": "line",
+                  "radius": 14,
+                  "size": 16,
+                  "line": 1.4,
+                  "weight": 700,
+                  "color": "heading",
+                  "layout": {
+                    "padding": "14px 18px",
+                    "display": "flex",
+                    "alignItems": "center"
+                  },
+                  "text": "Diversified income within and between years"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "14px 22px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16,
+              "line": 1.5,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "children": [
+                "Farmer income and resilience ",
+                {
+                  "type": "box",
+                  "as": "strong",
+                  "text": "enable regenerative practice adoption and maintenance."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "size": 13.5,
+          "color": "muted",
+          "layout": { "display": "flex", "alignItems": "center", "gap": "8px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "weight": 700,
+              "color": "body",
+              "text": "Source:"
+            },
+            {
+              "type": "link",
+              "href": "https://sustainablefoodlab.org/fostering-resilience-regenerative-agriculture-and-living-income/",
+              "external": true,
+              "color": "subtle",
+              "layout": { "textUnderlineOffset": "3px" },
+              "text": "Fostering Resilience: Living Income and Regenerative Agriculture"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Gender",
+      "frame": false,
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,1.75fr) minmax(0,1fr)",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "white",
+          "radius": 28,
+          "layout": {
+            "padding": "25px",
+            "display": "flex",
+            "alignItems": "center",
+            "justifyContent": "center",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "image",
+              "src": "/academy-content/wlm/image141.webp",
+              "alt": "The spectrum from gender-blind to gender-transformative approaches",
+              "layout": {
+                "maxWidth": "100%",
+                "maxHeight": "100%",
+                "objectFit": "contain",
+                "display": "block"
+              }
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "white",
+          "radius": 28,
+          "layout": {
+            "padding": "25px",
+            "overflow": "hidden",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "10px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "h3",
+              "size": 21,
+              "line": 1.35,
+              "weight": 800,
+              "layout": { "margin": "0" },
+              "text": "Gender"
+            },
+            {
+              "type": "box",
+              "size": 14,
+              "line": 1.5,
+              "color": "muted",
+              "layout": { "margin": "0" },
+              "children": [
+                {
+                  "type": "box",
+                  "text": "Women make up around 38% of the global agricultural workforce, and in many countries depend on agriculture more than men for their livelihoods. Yet, they face greater barriers, such as to accessing land, education, and digital technicals, alongside disproportionate unpaid care responsibilities and mobility constraints, limiting their participating in paid labor and training. "
+                },
+                {
+                  "type": "box",
+                  "text": "When developing a living income strategy, it is pertinent to engage women in farming households meaningfully to understand their needs, preferences, and constraints. "
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "size": 14,
+              "line": 1.45,
+              "color": "body",
+              "weight": 700,
+              "text": "Living income strategies strengthen women’s economic empowerment if they:"
+            },
+            {
+              "type": "box",
+              "as": "ul",
+              "size": 13.5,
+              "line": 1.45,
+              "color": "muted",
+              "layout": {
+                "margin": "0",
+                "paddingLeft": "18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "3px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "li",
+                  "text": "Treat women as a key stakeholder group and target resources to their needs"
+                },
+                {
+                  "type": "box",
+                  "as": "li",
+                  "text": "Involve women and women’s organisations in design, engaging men as part of the solution"
+                },
+                {
+                  "type": "box",
+                  "as": "li",
+                  "text": "Use gender analysis and sex-disaggregated data"
+                }
+              ]
+            },
+            {
+              "type": "link",
+              "href": "https://www.living-income.com/fileadmin/user_upload/2_ARI_LICOP_Gender_and_LI_Briefing_Paper_2025.pdf",
+              "external": true,
+              "size": 14.5,
+              "weight": 700,
+              "layout": { "marginTop": "auto" },
+              "text": "Gender Equality for Living Incomes ↗"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Gender-transformative design",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "From gender-blind to gender-transformative design"
+        },
+        {
+          "type": "box",
+          "as": "span",
+          "size": 15,
+          "weight": 700,
+          "color": "accentText",
+          "layout": { "display": "flex", "alignItems": "center", "gap": "8px" },
+          "children": [
+            {
+              "type": "svg",
+              "as": "svg",
+              "attrs": {
+                "width": "15",
+                "height": "15",
+                "viewBox": "0 0 20 20",
+                "fill": "none",
+                "stroke": "currentColor",
+                "strokeWidth": "1.7",
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round",
+                "aria-hidden": "true"
+              },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "path",
+                  "attrs": { "d": "M7 3v9l2.5-2 2 4.5 2-1-2-4.5H15z" }
+                }
+              ]
+            },
+            "Click a stage to see what it looks like across the programme"
+          ]
+        },
+        {
+          "type": "tabs",
+          "variant": "default",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "role": "tablist",
+              "layout": {
+                "display": "grid",
+                "gridTemplateColumns": "repeat(4,minmax(0,1fr))",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "tab",
+                  "key": "gt0",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "none",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "10px",
+                    "padding": "10px 14px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 12.5,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.3,
+                      "weight": 800,
+                      "text": "Gender blind"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "gt1",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "none",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "10px",
+                    "padding": "10px 14px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 12.5,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "2"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.3,
+                      "weight": 800,
+                      "text": "Gender aware"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "gt2",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "none",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "10px",
+                    "padding": "10px 14px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 12.5,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.3,
+                      "weight": 800,
+                      "text": "Gender responsive"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "gt3",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "none",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "10px",
+                    "padding": "10px 14px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 12.5,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "26px",
+                        "height": "26px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "4"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.3,
+                      "weight": 800,
+                      "text": "Gender transformative"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "gt0",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "overflow": "hidden",
+                "display": "flex",
+                "flexDirection": "column"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "layout": {
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13.5,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "9px 18px" },
+                      "text": "Area"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13.5,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "9px 18px" },
+                      "text": "Gender blind"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Strategy & resourcing"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        { "type": "box", "as": "li", "text": "None" }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Measurement & analysis"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "No assessment of gender differences"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Design & implementation"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "No consideration of the different needs and perspectives of women and men"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "transparent",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Evaluation of effectiveness"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "No gender analysis"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "gt1",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "overflow": "hidden",
+                "display": "flex",
+                "flexDirection": "column"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "layout": {
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13.5,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "9px 18px" },
+                      "text": "Area"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13.5,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "9px 18px" },
+                      "text": "Gender aware"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Strategy & resourcing"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Partner with organizations with gender expertise"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Measurement & analysis"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Use existing resources to understand gender context in sourcing locations"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Use gender-aware methodologies and gender-disaggregated data to measure living income gaps"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Design & implementation"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Promote access to inputs and finance for women farmers"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Ensure unpaid family labour and wage workers are included in training on good agricultural practices"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "transparent",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Evaluation of effectiveness"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Use gender-aware methodologies and gender-disaggregated data to measure effectiveness of living income interventions"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "gt2",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "overflow": "hidden",
+                "display": "flex",
+                "flexDirection": "column"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "layout": {
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13.5,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "9px 18px" },
+                      "text": "Area"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13.5,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "9px 18px" },
+                      "text": "Gender responsive"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Strategy & resourcing"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Build internal knowledge, capacity and leadership on gender"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Develop a gender strategy that covers the living income programme"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Ensure adequate budget for gender-related activities"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Measurement & analysis"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Explore gender and power dynamics, and economic opportunities and challenges for women and men in sourcing locations"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Conduct a full assessment of gender-related risks, including potential negative impacts of living income interventions"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Design & implementation"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Design living income interventions based on gender analysis and in dialogue with women, men, girls and boys"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Support gender mainstreaming in producer organizations and promote women’s participation and leadership"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Support women to engage in economic activities that are profitable and attractive to them"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Engage with men and community leaders to ensure recognition of women’s work and joint decisions on household income use"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "transparent",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Evaluation of effectiveness"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Develop gender-responsive monitoring, evaluation and learning systems to track results and improve living income programmes"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Evaluate the impact of gender interventions on household incomes and income security"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "gt3",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "overflow": "hidden",
+                "display": "flex",
+                "flexDirection": "column"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "surface": "accent",
+                  "layout": {
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13.5,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "9px 18px" },
+                      "text": "Area"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 13.5,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "9px 18px" },
+                      "text": "Gender transformative"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Strategy & resourcing"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Collaborate with others to address root causes of gender inequality and low incomes"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Support development of sector-wide gender-transformative living income strategies"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Measurement & analysis"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Measure the time household members spend on different types of work, and returns on investment from different economic activities"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Include the value of unpaid work in costs of production and pricing systems"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "line",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Design & implementation"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Support women to organize and address challenges collectively"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Engage with men, women and communities to tackle harmful gender norms and stereotypes, and enable more equal gender roles and relations in households"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Address gender inequalities in access to land and other assets"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Enable access to labour-saving technologies and childcare services"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Enable access to social security and health insurance schemes"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Support the professionalization of labour services, and living wages and equal pay for workers on smallholder farms"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderBottom": "transparent",
+                  "layout": {
+                    "flex": "1 1 auto",
+                    "display": "grid",
+                    "gridTemplateColumns": "200px minmax(0,1fr)",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.3,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "padding": "5px 18px" },
+                      "text": "Evaluation of effectiveness"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 13,
+                      "line": 1.3,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "padding": "5px 18px 5px 34px",
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(1,minmax(0,1fr))",
+                        "columnGap": "28px",
+                        "rowGap": "2px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Assess impacts of living income interventions on gender inequality and use findings to improve programme design and resourcing"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "size": 13.5,
+          "color": "muted",
+          "layout": { "display": "flex", "alignItems": "center", "gap": "8px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "weight": 700,
+              "color": "body",
+              "text": "Source:"
+            },
+            {
+              "type": "link",
+              "href": "https://www.living-income.com/fileadmin/user_upload/2_ARI_LICOP_Gender_and_LI_Briefing_Paper_2025.pdf",
+              "external": true,
+              "color": "subtle",
+              "layout": { "textUnderlineOffset": "3px" },
+              "text": "The Importance of Gender Equality for Living Incomes in Smallholder Farming Communities"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

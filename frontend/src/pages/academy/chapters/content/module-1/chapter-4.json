@@ -1,0 +1,4292 @@
+{
+  "screens": [
+    {
+      "label": "In this chapter",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "20px",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.1fr)",
+        "gap": "28px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "accent",
+          "radius": 20,
+          "layout": {
+            "padding": "32px 30px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide6",
+              "color": "heading",
+              "text": "IN THIS CHAPTER"
+            },
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 34,
+              "line": 1.18,
+              "weight": 800,
+              "tracking": "tighter",
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "The living income movement"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.6,
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "A growing movement of companies, governments, sector platforms, NGOs and researchers is working to close income gaps. This chapter shows how the movement has evolved, who is involved, and the role each actor plays. It answers four questions."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "minHeight": "0",
+            "padding": "8px 8px 8px 0"
+          },
+          "children": [
+            {
+              "type": "jump",
+              "screen": 2,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "01"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How has the living income movement evolved?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 3,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "02"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Which sector initiatives focus on living income?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 5,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "03"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Which institutions are developing this work?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 6,
+              "border": "none",
+              "borderBottom": "transparent",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "04"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Who are the stakeholders and what are their roles?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Movement stages",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "18px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Stages of the living income movement"
+        },
+        {
+          "type": "tabs",
+          "variant": "steps",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "role": "tablist",
+              "layout": {
+                "position": "relative",
+                "display": "grid",
+                "gridTemplateColumns": "repeat(6,minmax(0,1fr))",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "ariaHidden": "true",
+                  "surface": "line",
+                  "layout": {
+                    "position": "absolute",
+                    "left": "0",
+                    "right": "0",
+                    "top": "19px",
+                    "height": "2px"
+                  }
+                },
+                {
+                  "type": "tab",
+                  "key": "mv0",
+                  "align": "center",
+                  "layout": {
+                    "position": "relative",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "alignItems": "center",
+                    "gap": "8px",
+                    "padding": "0"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 15,
+                      "weight": 800,
+                      "layout": {
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center",
+                        "boxShadow": "0 0 0 6px #ffffff"
+                      },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "2015"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "mv1",
+                  "align": "center",
+                  "layout": {
+                    "position": "relative",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "alignItems": "center",
+                    "gap": "8px",
+                    "padding": "0"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 15,
+                      "weight": 800,
+                      "layout": {
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center",
+                        "boxShadow": "0 0 0 6px #ffffff"
+                      },
+                      "text": "2"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "2017"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "mv2",
+                  "align": "center",
+                  "layout": {
+                    "position": "relative",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "alignItems": "center",
+                    "gap": "8px",
+                    "padding": "0"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 15,
+                      "weight": 800,
+                      "layout": {
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center",
+                        "boxShadow": "0 0 0 6px #ffffff"
+                      },
+                      "text": "3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "2018–2019"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "mv3",
+                  "align": "center",
+                  "layout": {
+                    "position": "relative",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "alignItems": "center",
+                    "gap": "8px",
+                    "padding": "0"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 15,
+                      "weight": 800,
+                      "layout": {
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center",
+                        "boxShadow": "0 0 0 6px #ffffff"
+                      },
+                      "text": "4"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "2020–2021"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "mv4",
+                  "align": "center",
+                  "layout": {
+                    "position": "relative",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "alignItems": "center",
+                    "gap": "8px",
+                    "padding": "0"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 15,
+                      "weight": 800,
+                      "layout": {
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center",
+                        "boxShadow": "0 0 0 6px #ffffff"
+                      },
+                      "text": "5"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "2022–2024"
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "mv5",
+                  "align": "center",
+                  "layout": {
+                    "position": "relative",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "alignItems": "center",
+                    "gap": "8px",
+                    "padding": "0"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 15,
+                      "weight": 800,
+                      "layout": {
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center",
+                        "boxShadow": "0 0 0 6px #ffffff"
+                      },
+                      "text": "6"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "line": 1.35,
+                      "weight": 700,
+                      "text": "2024–present"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "mv0",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "2015"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "From living wage to living income"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "Creating space for the living income discussion. LICOP is formed."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "mv1",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "2017"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Development of the living income concept"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "Clarity and consensus on the core elements of living income."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "mv2",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "2018–2019"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Foundational resources"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "Measurement, benchmarks (application of the Anker methodology to living income), and strategies to close gaps."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "mv3",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "2020–2021"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Building momentum"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "Key institutions take up the concept (toolkits, roadmaps for companies and governments) and strategic partnerships; building alignment between existing initiatives."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "mv4",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "2022–2024"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Scaling and bringing in more voices"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "Strategy support, maintaining alignment, expanding awareness to new geographies, crops and actors. Regional living income conferences in LATAM and West Africa."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "mv5",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "flex": "1",
+                "minHeight": "0",
+                "padding": "22px 26px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 700,
+                  "color": "muted",
+                  "text": "2024–present"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 21,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Expand reach and strengthen impact"
+                },
+                {
+                  "type": "box",
+                  "as": "p",
+                  "size": 16,
+                  "line": 1.6,
+                  "color": "muted",
+                  "layout": { "margin": "0" },
+                  "text": "Expand living income awareness. Deepen collaboration with global institutions to drive systemic solutions. LICOP as central authority on living income, leading the development and consolidation of tools, benchmarks and methodologies, and supporting uptake by multilaterals."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Sector initiatives",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Sector (commodity-specific) initiatives with some focus on living income"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(5,minmax(0,1fr))",
+            "gridTemplateRows": "repeat(3,minmax(0,1fr))",
+            "gap": "10px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 14,
+              "layout": {
+                "gridRow": "1 / 4",
+                "padding": "14px 16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Cocoa"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "5px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Côte d’Ivoire Ghana Cocoa Initiative (G)"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "ICCO Strategic Action Plan"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "EU Sustainable Cocoa Initiative (G)"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Alliance on Living Income in Cocoa"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "World Cocoa Foundation (I)"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "EU platforms (Swiss, Belgian, German, Dutch in particular)"
+                    },
+                    { "type": "box", "as": "li", "text": "VOICE Network (C)" },
+                    { "type": "box", "as": "li", "text": "Cocoa Coalition" }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden",
+                "gridRow": "1 / 3"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Coffee"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "ICO Coffee Public Private Task Force"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Global Coffee Platform"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Sustainable Coffee Challenge"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "German Retailer Initiative, Coffee"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Vanilla / Spices"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Sustainable Vanilla Initiative (I)"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Sustainable Spice Initiative"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Tea"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Ethical Tea Partnership*"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Cotton"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Better Cotton Initiative"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Fruit"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "World Banana Forum*"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "German & Dutch Retailer Initiatives (Banana)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Palm"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "RSPO, Solidaridad, IDH"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Tobacco"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Sustainable Tobacco Partnership (I)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Cashew"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Africa Cashew Alliance; MOVE ComCashew"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Waste"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Fair Circularity Initiative"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Seafood"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "New studies on income improvement strategies"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "as": "span",
+          "size": 13,
+          "line": 1.4,
+          "color": "muted",
+          "children": [
+            "All multistakeholder unless ",
+            { "type": "box", "as": "strong", "color": "body", "text": "(G)" },
+            " government only, ",
+            { "type": "box", "as": "strong", "color": "body", "text": "(I)" },
+            " industry only, ",
+            { "type": "box", "as": "strong", "color": "body", "text": "(C)" },
+            " civil society only. ",
+            { "type": "box", "as": "strong", "color": "body", "text": "*" },
+            " Living wage → living income."
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Strengthened sector work",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Examples of strengthened sector work"
+        },
+        {
+          "type": "box",
+          "as": "span",
+          "size": 15,
+          "weight": 700,
+          "color": "accentText",
+          "layout": { "display": "flex", "alignItems": "center", "gap": "8px" },
+          "children": [
+            {
+              "type": "svg",
+              "as": "svg",
+              "attrs": {
+                "width": "15",
+                "height": "15",
+                "viewBox": "0 0 20 20",
+                "fill": "none",
+                "stroke": "currentColor",
+                "strokeWidth": "1.7",
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round",
+                "aria-hidden": "true"
+              },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "path",
+                  "attrs": { "d": "M7 3v9l2.5-2 2 4.5 2-1-2-4.5H15z" }
+                }
+              ]
+            },
+            "Click an initiative to see its ambition and work"
+          ]
+        },
+        {
+          "type": "tabs",
+          "variant": "default",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,0.85fr) minmax(0,1.4fr)",
+            "gap": "16px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "role": "tablist",
+              "layout": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "children": [
+                {
+                  "type": "tab",
+                  "key": "sw0",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "1"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "layout": { "display": "block" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "1px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 12.5,
+                              "weight": 800,
+                              "color": "accentText",
+                              "text": "Cocoa"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 15.5,
+                              "line": 1.3,
+                              "weight": 800,
+                              "text": "Swiss Platform for Sustainable Cocoa"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "sw1",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "2"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "layout": { "display": "block" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "1px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 12.5,
+                              "weight": 800,
+                              "color": "accentText",
+                              "text": "Coffee"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 15.5,
+                              "line": 1.3,
+                              "weight": 800,
+                              "text": "Global Coffee Platform"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "sw2",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "3"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "layout": { "display": "block" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "1px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 12.5,
+                              "weight": 800,
+                              "color": "accentText",
+                              "text": "Coffee"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 15.5,
+                              "line": 1.3,
+                              "weight": 800,
+                              "text": "International Coffee Organization"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tab",
+                  "key": "sw3",
+                  "radius": 14,
+                  "layout": {
+                    "flex": "1",
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "12px",
+                    "padding": "12px 16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "tabNumber": true,
+                      "radius": "round",
+                      "size": 13,
+                      "weight": 800,
+                      "layout": {
+                        "flex": "none",
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "text": "4"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "layout": { "display": "block" },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "1px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 12.5,
+                              "weight": 800,
+                              "color": "accentText",
+                              "text": "Cotton"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 15.5,
+                              "line": 1.3,
+                              "weight": 800,
+                              "text": "Better Cotton Initiative"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "sw0",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "24px 28px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentText",
+                  "text": "Cocoa"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 22,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Swiss Platform for Sustainable Cocoa"
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "weight": 800,
+                      "color": "accent",
+                      "text": "2030 ambition"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "line": 1.5,
+                      "color": "heading",
+                      "text": "All cocoa farmers with viable farm sizes and sustainable yields earn at least a living income."
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderTop": "line",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px",
+                    "paddingTop": "14px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "What they are doing"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 16,
+                      "line": 1.5,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "paddingLeft": "20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Collective ambition and agreed-upon KPIs and reporting requirements"
+                        },
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Shared income gap assessments in key origins with CHIS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "sw1",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "24px 28px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentText",
+                  "text": "Coffee"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 22,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Global Coffee Platform"
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "weight": 800,
+                      "color": "accent",
+                      "text": "2030 ambition"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "line": 1.5,
+                      "color": "heading",
+                      "text": "Transformational change on prosperity for more than one million smallholder farmers."
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderTop": "line",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px",
+                    "paddingTop": "14px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "What they are doing"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 16,
+                      "line": 1.5,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "paddingLeft": "20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Living income strategies in 5 coffee origins, aiming to close the income gap by 25%"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "sw2",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "24px 28px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentText",
+                  "text": "Coffee"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 22,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "International Coffee Organization"
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "weight": 800,
+                      "color": "accent",
+                      "text": "2030 ambition"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "line": 1.5,
+                      "color": "heading",
+                      "text": "A sustainable and prosperous future for coffee producers and the sector as a whole."
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderTop": "line",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px",
+                    "paddingTop": "14px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "What they are doing"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 16,
+                      "line": 1.5,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "paddingLeft": "20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "Commitments to develop national living income action plans, common data systems for costs of production and benchmarks, and PPPs"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "key": "sw3",
+              "border": "line",
+              "radius": 16,
+              "surface": "panel",
+              "layout": {
+                "padding": "24px 28px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "14px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 13,
+                  "weight": 800,
+                  "color": "accentText",
+                  "text": "Cotton"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 22,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Better Cotton Initiative"
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "weight": 800,
+                      "color": "accent",
+                      "text": "2030 ambition"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "line": 1.5,
+                      "color": "heading",
+                      "text": "Sustainably increase the net income and resilience of two million cotton farmers and workers."
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "borderTop": "line",
+                  "layout": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px",
+                    "paddingTop": "14px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 14,
+                      "weight": 800,
+                      "color": "heading",
+                      "text": "What they are doing"
+                    },
+                    {
+                      "type": "box",
+                      "as": "ul",
+                      "size": 16,
+                      "line": 1.5,
+                      "color": "body",
+                      "layout": {
+                        "margin": "0",
+                        "paddingLeft": "20px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "li",
+                          "text": "2030 Roadmap with quantitative income and resilience targets"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Multilateral and government",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Multilateral and government institutions developing work on living income"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(5,minmax(0,1fr))",
+            "gridTemplateRows": "repeat(2,minmax(0,1fr))",
+            "gap": "10px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "UN Global Compact · Forward Faster"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Guidance for living income / living wage corporate commitments"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "FAO"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Research on benchmarking and income measurement"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Income gap study, Cameroon"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Regional Learning Dialogue"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "OECD"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Living income / living wage technical handbook for due diligence"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Netherlands, Germany, Belgium, Luxembourg"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "European ‘like-minded’ government group on living income / living wage"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Decent Work Coalition · IFAD"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Connecting the decent work agenda with living income"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "ILO"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Published living wage methodology"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Works with countries to estimate living wages"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Drafting policy paper on living income"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Côte d’Ivoire Ghana Cocoa Initiative"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Economic Pact, Living Income Differential"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "African Regional Standard"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "European Union"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    { "type": "box", "as": "li", "text": "EUDR, CSDDD, CSRD" },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Multiple investments and programmes for smallholder origins"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "UK FCDO · UKSCI"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "UK Sustainable Commodities Initiative, led by Efeca"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Living income working group"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 14,
+              "layout": {
+                "padding": "12px 14px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "6px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "UNDP"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Developed the Multidimensional Poverty Index"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Exploring links between living income and the MPI"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Stakeholder groups",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "The living income movement spans all types of stakeholders"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(5,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentSoft",
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "layout": {
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "block",
+                        "backgroundImage": "url(/academy-content/icons/Topics_Partnerships.png)",
+                        "backgroundSize": "contain",
+                        "backgroundRepeat": "no-repeat",
+                        "backgroundPosition": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Multistakeholder organizations"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "16px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    { "type": "box", "as": "li", "text": "WBCSD" },
+                    { "type": "box", "as": "li", "text": "UNDP, FAO, ILO" },
+                    { "type": "box", "as": "li", "text": "OECD, IFC" },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "World Benchmarking Alliance"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentSoft",
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "layout": {
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "block",
+                        "backgroundImage": "url(/academy-content/icons/Topics_Network.png)",
+                        "backgroundSize": "contain",
+                        "backgroundRepeat": "no-repeat",
+                        "backgroundPosition": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "NGOs"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "16px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Fairtrade, Rikolto, IDH"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "TechnoServe, Heifer International"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Rainforest Alliance, Solidaridad"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Conservation International"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentSoft",
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "layout": {
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "block",
+                        "backgroundImage": "url(/academy-content/icons/Topics_Trade.png)",
+                        "backgroundSize": "contain",
+                        "backgroundRepeat": "no-repeat",
+                        "backgroundPosition": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Sector groups"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "16px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    { "type": "box", "as": "li", "text": "Farmer federations" },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Sustainable Coffee Challenge"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "ICO living income workstream"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Alliance for Living Income in Cocoa"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentSoft",
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "layout": {
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "block",
+                        "backgroundImage": "url(/academy-content/icons/Topics_Target.png)",
+                        "backgroundSize": "contain",
+                        "backgroundRepeat": "no-repeat",
+                        "backgroundPosition": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Governments"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "16px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Ministries of Agriculture and Finance"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "UN Decent Work Coalition"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Côte d’Ivoire Ghana Cocoa Initiative"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Mexico Public Private Task Force"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 16px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentSoft",
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "layout": {
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "block",
+                        "backgroundImage": "url(/academy-content/icons/Buildings_Supplier.png)",
+                        "backgroundSize": "contain",
+                        "backgroundRepeat": "no-repeat",
+                        "backgroundPosition": "center"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Private sector"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 13.5,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "16px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "4px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Sustainable Vanilla Initiative"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "IDH Living Income Roadmap"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Farmer organizations"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "16px 22px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16,
+              "line": 1.55,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "children": [
+                "These organizations play ",
+                {
+                  "type": "box",
+                  "as": "strong",
+                  "text": "different and critical roles"
+                },
+                " in supporting the conditions for farmers to thrive."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Roles",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Every actor has a role"
+        },
+        {
+          "type": "box",
+          "as": "span",
+          "size": 15,
+          "weight": 700,
+          "color": "accentText",
+          "layout": { "display": "flex", "alignItems": "center", "gap": "8px" },
+          "children": [
+            {
+              "type": "svg",
+              "as": "svg",
+              "attrs": {
+                "width": "15",
+                "height": "15",
+                "viewBox": "0 0 20 20",
+                "fill": "none",
+                "stroke": "currentColor",
+                "strokeWidth": "1.7",
+                "strokeLinecap": "round",
+                "strokeLinejoin": "round",
+                "aria-hidden": "true"
+              },
+              "children": [
+                {
+                  "type": "svg",
+                  "as": "path",
+                  "attrs": { "d": "M7 3v9l2.5-2 2 4.5 2-1-2-4.5H15z" }
+                }
+              ]
+            },
+            "Who takes on each role? Click a role to see who"
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(4,minmax(0,1fr))",
+            "gridTemplateRows": "repeat(2,minmax(0,1fr))",
+            "gap": "10px"
+          },
+          "children": [
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "14px 16px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "8px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "alignItems": "flex-start",
+                            "justifyContent": "space-between",
+                            "gap": "8px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 16.5,
+                              "line": 1.3,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "Legislate"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "radius": 8,
+                              "surface": "accentSoft",
+                              "layout": {
+                                "flex": "none",
+                                "width": "36px",
+                                "height": "36px",
+                                "display": "grid",
+                                "placeItems": "center"
+                              },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "span",
+                                  "layout": {
+                                    "width": "24px",
+                                    "height": "24px",
+                                    "display": "block",
+                                    "backgroundImage": "url(/academy-content/icons/Topics_Improved_Sector_Governance.png)",
+                                    "backgroundSize": "contain",
+                                    "backgroundRepeat": "no-repeat",
+                                    "backgroundPosition": "center"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": { "marginTop": "auto" },
+                          "text": "↻ Click to see who"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "10px 12px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Legislate"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "line": 1.35,
+                          "color": "heading",
+                          "text": "European Union"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "14px 16px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "8px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "alignItems": "flex-start",
+                            "justifyContent": "space-between",
+                            "gap": "8px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 16.5,
+                              "line": 1.3,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "Influence legislation"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "radius": 8,
+                              "surface": "accentSoft",
+                              "layout": {
+                                "flex": "none",
+                                "width": "36px",
+                                "height": "36px",
+                                "display": "grid",
+                                "placeItems": "center"
+                              },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "span",
+                                  "layout": {
+                                    "width": "24px",
+                                    "height": "24px",
+                                    "display": "block",
+                                    "backgroundImage": "url(/academy-content/icons/Topics_Civil_Society.png)",
+                                    "backgroundSize": "contain",
+                                    "backgroundRepeat": "no-repeat",
+                                    "backgroundPosition": "center"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": { "marginTop": "auto" },
+                          "text": "↻ Click to see who"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "10px 12px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Influence legislation"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "line": 1.35,
+                          "color": "heading",
+                          "text": "Cocoa Coalition · Commodity trade associations · Civil society"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "14px 16px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "8px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "alignItems": "flex-start",
+                            "justifyContent": "space-between",
+                            "gap": "8px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 16.5,
+                              "line": 1.3,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "Convene for dialogue & action"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "radius": 8,
+                              "surface": "accentSoft",
+                              "layout": {
+                                "flex": "none",
+                                "width": "36px",
+                                "height": "36px",
+                                "display": "grid",
+                                "placeItems": "center"
+                              },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "span",
+                                  "layout": {
+                                    "width": "24px",
+                                    "height": "24px",
+                                    "display": "block",
+                                    "backgroundImage": "url(/academy-content/icons/Topics_Partnerships.png)",
+                                    "backgroundSize": "contain",
+                                    "backgroundRepeat": "no-repeat",
+                                    "backgroundPosition": "center"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": { "marginTop": "auto" },
+                          "text": "↻ Click to see who"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "10px 12px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Convene for dialogue & action"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "line": 1.35,
+                          "color": "heading",
+                          "text": "UN Global Compact · WBCSD · Commodity platforms (ISCOs, ICO, GCP, SVI, WBF, BCI)"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "14px 16px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "8px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "alignItems": "flex-start",
+                            "justifyContent": "space-between",
+                            "gap": "8px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 16.5,
+                              "line": 1.3,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "Influence action decisions"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "radius": 8,
+                              "surface": "accentSoft",
+                              "layout": {
+                                "flex": "none",
+                                "width": "36px",
+                                "height": "36px",
+                                "display": "grid",
+                                "placeItems": "center"
+                              },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "span",
+                                  "layout": {
+                                    "width": "24px",
+                                    "height": "24px",
+                                    "display": "block",
+                                    "backgroundImage": "url(/academy-content/icons/Topics_Network.png)",
+                                    "backgroundSize": "contain",
+                                    "backgroundRepeat": "no-repeat",
+                                    "backgroundPosition": "center"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": { "marginTop": "auto" },
+                          "text": "↻ Click to see who"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "10px 12px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Influence action decisions"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "line": 1.35,
+                          "color": "heading",
+                          "text": "Leading companies · Civil society · Large origin or consuming governments"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "14px 16px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "8px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "alignItems": "flex-start",
+                            "justifyContent": "space-between",
+                            "gap": "8px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 16.5,
+                              "line": 1.3,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "Research & knowledge generation"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "radius": 8,
+                              "surface": "accentSoft",
+                              "layout": {
+                                "flex": "none",
+                                "width": "36px",
+                                "height": "36px",
+                                "display": "grid",
+                                "placeItems": "center"
+                              },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "span",
+                                  "layout": {
+                                    "width": "24px",
+                                    "height": "24px",
+                                    "display": "block",
+                                    "backgroundImage": "url(/academy-content/icons/Topics_Knowledge.png)",
+                                    "backgroundSize": "contain",
+                                    "backgroundRepeat": "no-repeat",
+                                    "backgroundPosition": "center"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": { "marginTop": "auto" },
+                          "text": "↻ Click to see who"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "10px 12px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Research & knowledge generation"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "line": 1.35,
+                          "color": "heading",
+                          "text": "KIT · Wageningen University & Research · IMPACT Institute · COSA · Anker Research Institute"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "14px 16px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "8px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "alignItems": "flex-start",
+                            "justifyContent": "space-between",
+                            "gap": "8px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 16.5,
+                              "line": 1.3,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "Develop standards & guidance"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "radius": 8,
+                              "surface": "accentSoft",
+                              "layout": {
+                                "flex": "none",
+                                "width": "36px",
+                                "height": "36px",
+                                "display": "grid",
+                                "placeItems": "center"
+                              },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "span",
+                                  "layout": {
+                                    "width": "24px",
+                                    "height": "24px",
+                                    "display": "block",
+                                    "backgroundImage": "url(/academy-content/icons/Topics_Reporting.png)",
+                                    "backgroundSize": "contain",
+                                    "backgroundRepeat": "no-repeat",
+                                    "backgroundPosition": "center"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": { "marginTop": "auto" },
+                          "text": "↻ Click to see who"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "10px 12px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Develop standards & guidance"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "line": 1.35,
+                          "color": "heading",
+                          "text": "IDH · Living Income Community of Practice · WBCSD · GIZ · DIASCA · WageIndicator / Wage Map · Anker Research Institute · OECD · FAO · ILO · UNDP · Responsible Contracting Project · Fairtrade International"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "14px 16px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "8px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "alignItems": "flex-start",
+                            "justifyContent": "space-between",
+                            "gap": "8px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 16.5,
+                              "line": 1.3,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "Implement LI programs"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "radius": 8,
+                              "surface": "accentSoft",
+                              "layout": {
+                                "flex": "none",
+                                "width": "36px",
+                                "height": "36px",
+                                "display": "grid",
+                                "placeItems": "center"
+                              },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "span",
+                                  "layout": {
+                                    "width": "24px",
+                                    "height": "24px",
+                                    "display": "block",
+                                    "backgroundImage": "url(/academy-content/icons/Topics_Replanting.png)",
+                                    "backgroundSize": "contain",
+                                    "backgroundRepeat": "no-repeat",
+                                    "backgroundPosition": "center"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": { "marginTop": "auto" },
+                          "text": "↻ Click to see who"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "10px 12px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Implement LI programs"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "line": 1.35,
+                          "color": "heading",
+                          "text": "Leading companies · Farmer organizations · Development NGOs and standards · PPPs"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "14px 16px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "8px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "layout": {
+                            "display": "flex",
+                            "alignItems": "flex-start",
+                            "justifyContent": "space-between",
+                            "gap": "8px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 16.5,
+                              "line": 1.3,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "Fund LI programs"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "radius": 8,
+                              "surface": "accentSoft",
+                              "layout": {
+                                "flex": "none",
+                                "width": "36px",
+                                "height": "36px",
+                                "display": "grid",
+                                "placeItems": "center"
+                              },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "as": "span",
+                                  "layout": {
+                                    "width": "24px",
+                                    "height": "24px",
+                                    "display": "block",
+                                    "backgroundImage": "url(/academy-content/icons/Topics_Finance.png)",
+                                    "backgroundSize": "contain",
+                                    "backgroundRepeat": "no-repeat",
+                                    "backgroundPosition": "center"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 700,
+                          "color": "accentText",
+                          "layout": { "marginTop": "auto" },
+                          "text": "↻ Click to see who"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "10px 12px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "4px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Fund LI programs"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 12.5,
+                          "line": 1.35,
+                          "color": "heading",
+                          "text": "Multilaterals · Governments · Companies"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "14px 22px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 15.5,
+              "line": 1.55,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "children": [
+                "Achieving living incomes requires every actor to move from ",
+                {
+                  "type": "box",
+                  "as": "strong",
+                  "text": "transactional engagement to transformative action"
+                },
+                ", and greater clarity on these roles is urgently needed."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

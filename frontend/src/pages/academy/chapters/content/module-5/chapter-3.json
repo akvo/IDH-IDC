@@ -1,0 +1,1134 @@
+{
+  "screens": [
+    {
+      "label": "In this chapter",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "20px",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.1fr)",
+        "gap": "28px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "accent",
+          "radius": 20,
+          "layout": {
+            "padding": "32px 30px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide6",
+              "color": "heading",
+              "text": "IN THIS CHAPTER"
+            },
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 34,
+              "line": 1.18,
+              "weight": 800,
+              "tracking": "tighter",
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Scale solutions"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.6,
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Determine which mechanisms for living income can be scaled across the portfolio of your company’s raw material sourcing. This chapter answers four questions."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "minHeight": "0",
+            "padding": "8px 8px 8px 0"
+          },
+          "children": [
+            {
+              "type": "jump",
+              "screen": 2,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "01"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do I decide which interventions can be scaled?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 3,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "02"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do I assess impact and replicability?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 4,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "03"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do I assess operational viability?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 5,
+              "border": "none",
+              "borderBottom": "transparent",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "04"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do I assess cost-effectiveness?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Scale solutions",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "14px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Scale solutions"
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "14px 22px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16,
+              "line": 1.5,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "children": [
+                { "type": "box", "as": "strong", "text": "Goal:" },
+                " determine which mechanisms for living income can be scaled across the portfolio of your company’s raw material sourcing"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 15,
+          "line": 1.55,
+          "color": "muted",
+          "layout": { "margin": "0" },
+          "text": "To determine what interventions can be scaled, they must be evaluated from an impact, operational and cost effectiveness perspective."
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "grid",
+            "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": "round",
+                  "surface": "accent",
+                  "color": "heading",
+                  "size": 13,
+                  "weight": 800,
+                  "layout": {
+                    "flex": "none",
+                    "width": "26px",
+                    "height": "26px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "1"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Impact"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.5,
+                  "color": "muted",
+                  "text": "To what extent has the intervention contributed to improving the amount of farmers’ income (net profitability) and/or the stability of farmers incomes?"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": "round",
+                  "surface": "accent",
+                  "color": "heading",
+                  "size": 13,
+                  "weight": 800,
+                  "layout": {
+                    "flex": "none",
+                    "width": "26px",
+                    "height": "26px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "2"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Operations"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.5,
+                  "color": "muted",
+                  "text": "Consider the operational model of the pilot: could this model be scaled as is? If not what aspects would need to be changed? What is within your company’s control to decide?"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": "round",
+                  "surface": "accent",
+                  "color": "heading",
+                  "size": 13,
+                  "weight": 800,
+                  "layout": {
+                    "flex": "none",
+                    "width": "26px",
+                    "height": "26px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "3"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "line": 1.35,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Cost effectiveness"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.5,
+                  "color": "muted",
+                  "text": "Calculate the amount of income gains against the cost per farmer of the intervention. What aspects of the interventions were cost-effective, and what aspects might need to change to become cost effective to implement at scale?"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Impact and replicability",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "22px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Assess Impact, Operational Viability and Costs"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 15.5,
+          "line": 1.5,
+          "color": "muted",
+          "layout": { "margin": "0" },
+          "text": "Below are considerations for assessing the ROI on impact and replicability"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,0.85fr) minmax(0,1.05fr) minmax(0,1.25fr)",
+            "gridTemplateRows": "minmax(0,1fr)",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "surface": "white",
+              "layout": {
+                "padding": "18px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Impact"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "body",
+                  "text": "Consider the outcome results on incomes over the time period of the pilot. Which interventions offered the biggest gains in farm incomes, and which resulted in smoothing out income flows throughout the year, or decreasing risk or volatility faced by farmers? Consider whether there were complementary impact results."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "18px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Example"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "text": "Year 2 of the project saw a market price increase, which resulted in high incomes however this is out of the company’s control and thus not easily replicated."
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "text": "The effort to improve quality, offer a quality premium at farmgate and subsidize part of the fertilizer costs was both impactful and replicable."
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "text": "VSLAs often offer the complementary benefit of helping to smooth incomes, and provide families a source of funds for education or health care, addressing important human rights issues."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "role": "group",
+              "layout": {
+                "minHeight": "0",
+                "display": "grid",
+                "gridTemplateColumns": "20px minmax(0,1fr)",
+                "gridTemplateRows": "minmax(0,1fr) 18px",
+                "gap": "6px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "weight": 800,
+                  "tracking": "wide6",
+                  "color": "muted",
+                  "align": "center",
+                  "layout": {
+                    "gridColumn": "1",
+                    "gridRow": "1",
+                    "writingMode": "vertical-rl",
+                    "transform": "rotate(180deg)"
+                  },
+                  "text": "IMPACT"
+                },
+                {
+                  "type": "box",
+                  "layout": {
+                    "gridColumn": "2",
+                    "gridRow": "1",
+                    "position": "relative",
+                    "minHeight": "0",
+                    "display": "grid",
+                    "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+                    "gridTemplateRows": "repeat(2,minmax(0,1fr))",
+                    "gap": "22px",
+                    "padding": "16px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "ariaHidden": "true",
+                      "surface": "lineDark",
+                      "layout": {
+                        "position": "absolute",
+                        "left": "8px",
+                        "right": "8px",
+                        "top": "50%",
+                        "height": "4px",
+                        "marginTop": "-2px"
+                      }
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "ariaHidden": "true",
+                      "surface": "lineDark",
+                      "layout": {
+                        "position": "absolute",
+                        "top": "8px",
+                        "bottom": "8px",
+                        "left": "50%",
+                        "width": "4px",
+                        "marginLeft": "-2px"
+                      }
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "ariaHidden": "true",
+                      "layout": {
+                        "position": "absolute",
+                        "left": "50%",
+                        "top": "0",
+                        "marginLeft": "-8px",
+                        "borderLeft": "8px solid transparent",
+                        "borderRight": "8px solid transparent",
+                        "borderBottom": "11px solid #D0D5DD"
+                      }
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "ariaHidden": "true",
+                      "layout": {
+                        "position": "absolute",
+                        "left": "50%",
+                        "bottom": "0",
+                        "marginLeft": "-8px",
+                        "borderLeft": "8px solid transparent",
+                        "borderRight": "8px solid transparent",
+                        "borderTop": "11px solid #D0D5DD"
+                      }
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "ariaHidden": "true",
+                      "layout": {
+                        "position": "absolute",
+                        "top": "50%",
+                        "left": "0",
+                        "marginTop": "-8px",
+                        "borderTop": "8px solid transparent",
+                        "borderBottom": "8px solid transparent",
+                        "borderRight": "11px solid #D0D5DD"
+                      }
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "ariaHidden": "true",
+                      "layout": {
+                        "position": "absolute",
+                        "top": "50%",
+                        "right": "0",
+                        "marginTop": "-8px",
+                        "borderTop": "8px solid transparent",
+                        "borderBottom": "8px solid transparent",
+                        "borderLeft": "11px solid #D0D5DD"
+                      }
+                    },
+                    {
+                      "type": "box",
+                      "surface": "accent",
+                      "radius": 16,
+                      "align": "center",
+                      "size": 13,
+                      "line": 1.4,
+                      "weight": 700,
+                      "color": "heading",
+                      "layout": {
+                        "padding": "10px",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "position": "relative",
+                        "minHeight": "0",
+                        "overflow": "hidden"
+                      },
+                      "text": "Price Increases in world market → high income gains"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "accent",
+                      "radius": 16,
+                      "align": "center",
+                      "size": 13,
+                      "line": 1.4,
+                      "weight": 700,
+                      "color": "heading",
+                      "layout": {
+                        "padding": "10px",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "position": "relative",
+                        "minHeight": "0",
+                        "overflow": "hidden"
+                      },
+                      "text": "Quality Premiums plus lowered fertilizer costs → high income gains"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "accent",
+                      "radius": 16,
+                      "align": "center",
+                      "size": 13,
+                      "line": 1.4,
+                      "weight": 700,
+                      "color": "heading",
+                      "layout": {
+                        "padding": "10px",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "position": "relative",
+                        "minHeight": "0",
+                        "overflow": "hidden"
+                      },
+                      "text": "Income diversification short term project → low income gains, case specific"
+                    },
+                    {
+                      "type": "box",
+                      "surface": "accent",
+                      "radius": 16,
+                      "align": "center",
+                      "size": 13,
+                      "line": 1.4,
+                      "weight": 700,
+                      "color": "heading",
+                      "layout": {
+                        "padding": "10px",
+                        "display": "flex",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "position": "relative",
+                        "minHeight": "0",
+                        "overflow": "hidden"
+                      },
+                      "text": "VSLAs to build savings → low but steady increase in capacity to invest and earn over time"
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 12,
+                  "weight": 800,
+                  "tracking": "wide6",
+                  "color": "muted",
+                  "align": "center",
+                  "layout": { "gridColumn": "2", "gridRow": "2" },
+                  "text": "REPLICABILITY"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Operational viability",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "22px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Assess Impact, Operational Viability and Costs"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 15.5,
+          "line": 1.5,
+          "color": "muted",
+          "layout": { "margin": "0" },
+          "text": "Below are considerations to assess operational viability for scaling"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "minmax(0,1fr) minmax(0,1.15fr)",
+            "gridTemplateRows": "minmax(0,1fr)",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "surface": "white",
+              "layout": {
+                "padding": "18px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Operations"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "6px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Reflect on how your company managed the pilot. Was it managed in house by your field staff?"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Was it co-sponsored and outsourced to a 3rd party? Was the time required from your staff reasonable?"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "What would it mean for staff costs to have a similar effort launched across your entire smallholder supply chain of this intervention?"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Would it be appropriate to employ across different raw material supply chains?"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Did your staff learn valuable skills and/or increase the quality of supply chain relationships as results of implementation?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "18px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Example"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "text": "Company’s own agronomists worked with farmers and their families to plant more climate resilient, productive varieties. The program was high touch to ensure farmers trusted the science behind the new variety. It required new knowledge from the staff and additional field time."
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "text": "A scaled model of this would use lead farmers who were successful in the pilot to be the champions to reach other farmers in the supply shed. Company staff roles would transition to advisors of lead farmers. In this case trust was built between staff and farmers, which has value for supply resilience and becoming the buyer of choice for those farmers in supply constrained periods."
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14,
+                  "line": 1.5,
+                  "color": "heading",
+                  "text": "Partnerships with government and research institutions can also be a mechanism for scaling. If you have evidence through a proof of concept pilot, these data can be used to pitch a broader partnership in which costs of scaling can be shared."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Cost-effectiveness",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "22px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Assess Impact, Operational Viability and Costs"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 15.5,
+          "line": 1.5,
+          "color": "muted",
+          "layout": { "margin": "0" },
+          "text": "Below are considerations to assess cost-effectiveness for scaling"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gridTemplateRows": "minmax(0,1fr)",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "surface": "white",
+              "layout": {
+                "padding": "18px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Cost effectiveness"
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 15,
+                  "line": 1.5,
+                  "color": "body",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "8px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "If possible, calculate the cost per farmer of the pilot intervention. Break out costs by development costs (which would not be incurred in scaling), communication costs (which can be adapted and shared with partners) and Monitoring & Evaluation costs (which should reduce per farmer as total number of farmers increase), and finally implementation costs."
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "How could the program be rolled out to twice the number of farmers? 5x? 10x?"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Are there still aspects to be tested that are better done at a small scale? And other that are ready to be scaled?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "18px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Example"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 15,
+                  "line": 1.5,
+                  "color": "heading",
+                  "text": "The pilot was completed in a consortium of peer companies in collaboration with a NGO and government ministry. The results show that the income diversification component was very successful and primarily driven by access to finance and business training. A cost effective scale approach would be to develop a larger initiative with financial institutions to provide continued financing, while the company funds the business training. The program could be rolled out as cohorts."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

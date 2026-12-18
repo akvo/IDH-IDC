@@ -1,0 +1,1863 @@
+{
+  "screens": [
+    {
+      "label": "In this chapter",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "20px",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,0.9fr) minmax(0,1.1fr)",
+        "gap": "28px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "surface": "accent",
+          "radius": 20,
+          "layout": {
+            "padding": "32px 30px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px",
+            "minHeight": "0"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 12,
+              "weight": 800,
+              "tracking": "wide6",
+              "color": "heading",
+              "text": "IN THIS CHAPTER"
+            },
+            {
+              "type": "box",
+              "as": "h2",
+              "size": 30,
+              "line": 1.18,
+              "weight": 800,
+              "tracking": "tighter",
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Lessons Learned / Sector Insights"
+            },
+            {
+              "type": "box",
+              "as": "p",
+              "size": 16.5,
+              "line": 1.6,
+              "color": "heading",
+              "layout": { "margin": "0" },
+              "text": "Sharing what worked, and what did not, helps the whole sector move faster towards living incomes. This chapter covers why and how to share learnings, a simple case study template, and key considerations for your type of company. It answers three questions."
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "layout": {
+            "display": "flex",
+            "flexDirection": "column",
+            "minHeight": "0",
+            "padding": "8px 8px 8px 0"
+          },
+          "children": [
+            {
+              "type": "jump",
+              "screen": 3,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "01"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "Why share learnings, and how?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 4,
+              "border": "none",
+              "borderBottom": "line",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "02"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "How do I write a case study?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            },
+            {
+              "type": "jump",
+              "screen": 5,
+              "border": "none",
+              "borderBottom": "transparent",
+              "surface": "none",
+              "layout": {
+                "flex": "1",
+                "width": "100%",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "22px",
+                "padding": "0 8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 26,
+                  "weight": 800,
+                  "color": "accent",
+                  "layout": {
+                    "flex": "none",
+                    "width": "44px",
+                    "fontVariantNumeric": "tabular-nums"
+                  },
+                  "text": "03"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 20,
+                  "line": 1.3,
+                  "weight": 800,
+                  "color": "heading",
+                  "layout": { "flex": "1", "minWidth": "0" },
+                  "text": "What should I consider for my type of company?"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "ariaHidden": "true",
+                  "radius": "round",
+                  "border": "accentLine",
+                  "color": "accentText",
+                  "size": 17,
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "→"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Essentials: Lessons learned",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "22px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Essentials: Lessons learned / sector insights"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gridTemplateRows": "repeat(2,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Actions"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Action.png",
+                          "alt": "Actions",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Collect and share key insights"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Gather and share learnings, concrete results, failures and best practice"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Partnerships"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Partnerships.png",
+                          "alt": "Partnerships",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Join living income communities and multi-stakeholder coalitions in addition to your project/location/value chain-specific partnerships"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Data"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Data.png",
+                          "alt": "Data",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "All results including data and qualitative successes, failures and “why”"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 20px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px",
+                "minHeight": "0",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "layout": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "space-between",
+                    "gap": "12px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 17,
+                      "weight": 800,
+                      "color": "heading",
+                      "layout": { "flex": "1", "minWidth": "0" },
+                      "text": "Tools and resources"
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": 8,
+                      "surface": "accentSoft",
+                      "layout": {
+                        "flex": "none",
+                        "width": "40px",
+                        "height": "40px",
+                        "display": "grid",
+                        "placeItems": "center"
+                      },
+                      "children": [
+                        {
+                          "type": "image",
+                          "src": "/academy-content/icons/Topics_Tools.png",
+                          "alt": "Tools and resources",
+                          "layout": {
+                            "width": "28px",
+                            "height": "28px",
+                            "display": "block"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "ul",
+                  "size": 14,
+                  "line": 1.4,
+                  "color": "heading",
+                  "layout": {
+                    "margin": "0",
+                    "paddingLeft": "18px",
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "3px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "LICOP website, publications and webinars"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "IDH Living Income Roadmap"
+                    },
+                    {
+                      "type": "box",
+                      "as": "li",
+                      "text": "Aligned Inclusive Living Income Narrative and Indicators (LICOP, 2024)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Sharing learnings",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "10px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Why and how to share learnings"
+        },
+        {
+          "type": "box",
+          "as": "p",
+          "size": 14.5,
+          "line": 1.5,
+          "color": "body",
+          "layout": { "margin": "0" },
+          "text": "Sharing results, including what did not work, helps the whole sector move faster."
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+            "gridTemplateRows": "minmax(0,1fr)",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "align": "left",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "22px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "space-between"
+                      },
+                      "children": [
+                        { "type": "box", "as": "span" },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 22,
+                          "line": 1.3,
+                          "weight": 800,
+                          "color": "heading",
+                          "align": "center",
+                          "text": "Why share your learnings?"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "weight": 700,
+                          "color": "accentText",
+                          "text": "↻ Click to see the answer"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "16px 18px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "7px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "Why share"
+                        },
+                        {
+                          "type": "box",
+                          "as": "ul",
+                          "size": 13.5,
+                          "line": 1.42,
+                          "color": "heading",
+                          "layout": {
+                            "margin": "0",
+                            "paddingLeft": "18px",
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "4px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "It is an ongoing process, not only something for the end of a programme."
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Limited resources go further when others can build on your results."
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "It builds alignment across sectors."
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Others learn from your experience, and you from theirs."
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Data becomes easier to find, compare and validate."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "align": "left",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "22px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "space-between"
+                      },
+                      "children": [
+                        { "type": "box", "as": "span" },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 22,
+                          "line": 1.3,
+                          "weight": 800,
+                          "color": "heading",
+                          "align": "center",
+                          "text": "What should you share, and with whom?"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "weight": 700,
+                          "color": "accentText",
+                          "text": "↻ Click to see the answer"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "16px 18px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "7px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "What to share, with whom"
+                        },
+                        {
+                          "type": "box",
+                          "borderTop": "accentLineThin",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px",
+                            "paddingTop": "7px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 13,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "Internally"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 13.5,
+                              "line": 1.42,
+                              "color": "heading",
+                              "text": "Results and what to adjust, continue or scale."
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "borderTop": "accentLineThin",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px",
+                            "paddingTop": "7px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 13,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "Partners and farmers"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 13.5,
+                              "line": 1.42,
+                              "color": "heading",
+                              "text": "Findings in a format they can use (see Sharing results: close the loop with participants)."
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "borderTop": "accentLineThin",
+                          "layout": {
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "2px",
+                            "paddingTop": "7px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 13,
+                              "weight": 800,
+                              "color": "heading",
+                              "text": "The sector"
+                            },
+                            {
+                              "type": "box",
+                              "as": "span",
+                              "size": 13.5,
+                              "line": 1.42,
+                              "color": "heading",
+                              "text": "Case studies, including what did not work and why, cost per farmer, and data where it can be shared."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "flip",
+              "border": "none",
+              "surface": "none",
+              "align": "left",
+              "layout": {
+                "padding": "0",
+                "width": "100%",
+                "height": "100%",
+                "display": "block",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "flipInner",
+                  "children": [
+                    {
+                      "type": "box",
+                      "border": "line",
+                      "radius": 16,
+                      "surface": "white",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "padding": "22px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "justifyContent": "space-between"
+                      },
+                      "children": [
+                        { "type": "box", "as": "span" },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 22,
+                          "line": 1.3,
+                          "weight": 800,
+                          "color": "heading",
+                          "align": "center",
+                          "text": "Where can you share your learnings?"
+                        },
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13.5,
+                          "weight": 700,
+                          "color": "accentText",
+                          "text": "↻ Click to see the answer"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "box",
+                      "radius": 16,
+                      "surface": "accent",
+                      "layout": {
+                        "position": "absolute",
+                        "inset": "0",
+                        "backfaceVisibility": "hidden",
+                        "transform": "rotateY(180deg)",
+                        "padding": "16px 18px",
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "7px",
+                        "overflow": "hidden"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "as": "span",
+                          "size": 13,
+                          "weight": 800,
+                          "color": "accentDark",
+                          "text": "How you can share"
+                        },
+                        {
+                          "type": "box",
+                          "as": "ul",
+                          "size": 13,
+                          "line": 1.42,
+                          "color": "heading",
+                          "layout": {
+                            "margin": "0",
+                            "paddingLeft": "18px",
+                            "display": "flex",
+                            "flexDirection": "column",
+                            "gap": "4px"
+                          },
+                          "children": [
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "LICOP webinars"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "LICOP / IDH living income summits"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Other sustainability conferences and events"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Publish reports (study results, evaluations, case studies)"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "LICOP website: publications and case studies"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Commodity and sector platforms (see sector initiatives in the introduction)"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Your sustainability report and website"
+                            },
+                            {
+                              "type": "box",
+                              "as": "li",
+                              "text": "Peer learning groups and pre-competitive coalitions"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "size": 12.5,
+          "line": 1.45,
+          "color": "muted",
+          "text": "See also: Share a case study (next slide)."
+        }
+      ]
+    },
+    {
+      "label": "Case study template",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "24px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Share a case study: a simple template"
+        },
+        {
+          "type": "box",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+            "gridTemplateRows": "repeat(2,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentFaint",
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/icons/Topics_Enabling_Environment.png",
+                      "alt": "",
+                      "layout": {
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Context"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.45,
+                  "color": "body",
+                  "text": "Crop, origin, farmer groups and the living income gap at baseline."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentFaint",
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/icons/Topics_Partnerships.png",
+                      "alt": "",
+                      "layout": {
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Approach"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.45,
+                  "color": "body",
+                  "text": "Interventions, partners and how they were bundled."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentFaint",
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/icons/Topics_Progress.png",
+                      "alt": "",
+                      "layout": {
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Results"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.45,
+                  "color": "body",
+                  "text": "Income driver changes and the share of the benchmark earned (inclusive indicators)."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentFaint",
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/icons/Topics_Knowledge.png",
+                      "alt": "",
+                      "layout": {
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Lessons"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.45,
+                  "color": "body",
+                  "text": "What worked, what did not, and why."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentFaint",
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/icons/Topics_Finance.png",
+                      "alt": "",
+                      "layout": {
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Costs"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.45,
+                  "color": "body",
+                  "text": "Cost per farmer, and what changes at scale (see Scale solutions)."
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "border": "line",
+              "radius": 16,
+              "layout": {
+                "padding": "16px 18px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "8px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "radius": 8,
+                  "surface": "accentFaint",
+                  "layout": {
+                    "flex": "none",
+                    "width": "40px",
+                    "height": "40px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "image",
+                      "src": "/academy-content/icons/Topics_Action.png",
+                      "alt": "",
+                      "layout": {
+                        "width": "28px",
+                        "height": "28px",
+                        "display": "block"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 17,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Next steps"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 14.5,
+                  "line": 1.45,
+                  "color": "body",
+                  "text": "What you will adjust, continue or scale."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": { "padding": "12px 20px" },
+          "children": [
+            {
+              "type": "box",
+              "as": "p",
+              "size": 14.5,
+              "line": 1.5,
+              "color": "white",
+              "layout": { "margin": "0" },
+              "text": "Use the same structure each time so case studies can be compared across programmes and companies."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Key considerations",
+      "tabs": "default",
+      "layout": {
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "22px 25px",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "12px"
+      },
+      "children": [
+        {
+          "type": "box",
+          "as": "h2",
+          "size": 26,
+          "line": 1.25,
+          "weight": 800,
+          "tracking": "tight",
+          "layout": { "margin": "0" },
+          "text": "Key considerations by type of company and raw material"
+        },
+        {
+          "type": "box",
+          "as": "span",
+          "size": 14,
+          "weight": 700,
+          "color": "accentText",
+          "layout": { "display": "flex", "alignItems": "center", "gap": "8px" },
+          "text": "Click each tab to compare"
+        },
+        {
+          "type": "box",
+          "layout": { "display": "flex", "gap": "8px" },
+          "children": [
+            {
+              "type": "tab",
+              "key": "kc0",
+              "align": "left",
+              "radius": 12,
+              "layout": {
+                "flex": "1",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "10px",
+                "borderWidth": "1px",
+                "borderStyle": "solid",
+                "padding": "10px 14px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "tabNumber": true,
+                  "radius": "round",
+                  "size": 12.5,
+                  "weight": 800,
+                  "layout": {
+                    "flex": "none",
+                    "width": "26px",
+                    "height": "26px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "1"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16,
+                  "weight": 800,
+                  "text": "Business model"
+                }
+              ]
+            },
+            {
+              "type": "tab",
+              "key": "kc1",
+              "align": "left",
+              "radius": 12,
+              "layout": {
+                "flex": "1",
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "10px",
+                "borderWidth": "1px",
+                "borderStyle": "solid",
+                "padding": "10px 14px"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "tabNumber": true,
+                  "radius": "round",
+                  "size": 12.5,
+                  "weight": 800,
+                  "layout": {
+                    "flex": "none",
+                    "width": "26px",
+                    "height": "26px",
+                    "display": "grid",
+                    "placeItems": "center"
+                  },
+                  "text": "2"
+                },
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 16,
+                  "weight": 800,
+                  "text": "Place in chain"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "panel",
+          "key": "kc0",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "18px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Niche market"
+                },
+                {
+                  "type": "box",
+                  "borderTop": "accentLineThin",
+                  "layout": {
+                    "display": "flex",
+                    "gap": "10px",
+                    "alignItems": "flex-start",
+                    "paddingTop": "8px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": "round",
+                      "surface": "dark",
+                      "layout": {
+                        "flex": "none",
+                        "width": "7px",
+                        "height": "7px",
+                        "marginTop": "8px"
+                      }
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.5,
+                      "color": "heading",
+                      "text": "Emphasis on story telling"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "18px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Commodity market"
+                },
+                {
+                  "type": "box",
+                  "borderTop": "accentLineThin",
+                  "layout": {
+                    "display": "flex",
+                    "gap": "10px",
+                    "alignItems": "flex-start",
+                    "paddingTop": "8px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": "round",
+                      "surface": "dark",
+                      "layout": {
+                        "flex": "none",
+                        "width": "7px",
+                        "height": "7px",
+                        "marginTop": "8px"
+                      }
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.5,
+                      "color": "heading",
+                      "text": "Emphasis on scale / impact"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "panel",
+          "key": "kc1",
+          "layout": {
+            "flex": "1",
+            "minHeight": "0",
+            "display": "grid",
+            "gridTemplateColumns": "repeat(2,minmax(0,1fr))",
+            "gap": "12px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "18px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Upstream actors"
+                },
+                {
+                  "type": "box",
+                  "borderTop": "accentLineThin",
+                  "layout": {
+                    "display": "flex",
+                    "gap": "10px",
+                    "alignItems": "flex-start",
+                    "paddingTop": "8px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": "round",
+                      "surface": "dark",
+                      "layout": {
+                        "flex": "none",
+                        "width": "7px",
+                        "height": "7px",
+                        "marginTop": "8px"
+                      }
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.5,
+                      "color": "heading",
+                      "text": "More visible, external-facing reports. Stronger board / stakeholder / public scrutiny"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "surface": "accent",
+              "radius": 16,
+              "layout": {
+                "padding": "18px 22px",
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px",
+                "minHeight": "0"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "as": "span",
+                  "size": 19,
+                  "weight": 800,
+                  "color": "heading",
+                  "text": "Downstream actors"
+                },
+                {
+                  "type": "box",
+                  "borderTop": "accentLineThin",
+                  "layout": {
+                    "display": "flex",
+                    "gap": "10px",
+                    "alignItems": "flex-start",
+                    "paddingTop": "8px"
+                  },
+                  "children": [
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "radius": "round",
+                      "surface": "dark",
+                      "layout": {
+                        "flex": "none",
+                        "width": "7px",
+                        "height": "7px",
+                        "marginTop": "8px"
+                      }
+                    },
+                    {
+                      "type": "box",
+                      "as": "span",
+                      "size": 15,
+                      "line": 1.5,
+                      "color": "heading",
+                      "text": "Results are used to attract more business, gain leadership within sector"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "surface": "positive",
+          "radius": 16,
+          "layout": {
+            "padding": "10px 18px",
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "3px"
+          },
+          "children": [
+            {
+              "type": "box",
+              "as": "span",
+              "size": 14,
+              "weight": 800,
+              "color": "white",
+              "text": "Other considerations: Organisational maturity / leverage"
+            },
+            {
+              "type": "box",
+              "as": "span",
+              "size": 13,
+              "line": 1.4,
+              "color": "white",
+              "text": "Companies with more mature living income programmes and more leverage in their supply chains can report more detailed, public results. Companies just starting out may focus on internal reporting and on progress in income drivers."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
